@@ -13,137 +13,286 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Taiyeba Boutique">
 <meta name="twitter:description" content="Saree, three-piece, two-piece &amp; burqa — Cash on Delivery all over Bangladesh.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%230b5136'/%3E%3Ctext x='50' y='66' font-size='52' text-anchor='middle' fill='%23d4af37' font-family='Georgia,serif'%3ET%3C/text%3E%3C/svg%3E">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Store","name":"Taiyeba Boutique","url":"https://delowarpt.github.io/taiyeba-boutique/","description":"Women's saree, three-piece, two-piece and burqa online shop with Cash on Delivery in Bangladesh.","currenciesAccepted":"BDT","paymentAccepted":"Cash on Delivery"}
 </script>
 <style>
-:root{--bg:#fdf6f4;--blush:#f4d6d0;--rose:#b76e79;--gold:#c5a04a;--ink:#4a3740;--green:#0b5136;--card:#fff}
+:root{--bg:#ffffff;--soft:#faf7f2;--ink:#141414;--mut:#6f6a63;--line:#e7e1d8;--gold:#b08d3e;--gold2:#c5a04a;--green:#0b5136;--rose:#141414;--blush:#f3ede3;--card:#fff}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--ink)}
-header{position:sticky;top:0;z-index:50;background:#fff;border-bottom:2px solid var(--gold);display:flex;align-items:center;gap:10px;padding:10px 14px}
-.logo{width:44px;height:44px;border-radius:50%;background:var(--green);color:#d4af37;display:flex;align-items:center;justify-content:center;font-family:Georgia,serif;font-size:24px;border:2px solid var(--gold);flex:none}
-.brand{cursor:pointer;background:none;border:none;text-align:left;color:var(--ink)}
-.brand b{font-family:Georgia,serif;font-size:20px;display:block}
-.brand span{font-size:11px;color:var(--rose);letter-spacing:1px;text-transform:uppercase}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+.serif{font-family:'Playfair Display',Georgia,serif}
+.announce{background:#141414;color:#f5efe4;text-align:center;font-size:11px;letter-spacing:2.5px;text-transform:uppercase;padding:9px 12px}
+.announce b{color:var(--gold2);font-weight:600}
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:14px 22px;transition:box-shadow .25s}
+header.scrolled{box-shadow:0 6px 24px rgba(20,20,20,.07)}
+.hnav{display:flex;gap:26px}
+.hnav button{background:none;border:none;font:inherit;font-size:12px;letter-spacing:2px;text-transform:uppercase;cursor:pointer;color:var(--ink);padding:4px 0;border-bottom:1px solid transparent}
+.hnav button:hover{border-color:var(--gold)}
+.brand{cursor:pointer;background:none;border:none;text-align:center;color:var(--ink);justify-self:center}
+.brand .logo{width:38px;height:38px;border-radius:50%;background:var(--green);color:#d4af37;display:inline-flex;align-items:center;justify-content:center;font-family:'Playfair Display',Georgia,serif;font-size:20px;border:1px solid var(--gold2);vertical-align:middle;margin-right:10px}
+.brand b{font-family:'Playfair Display',Georgia,serif;font-size:24px;font-weight:600;letter-spacing:3px;text-transform:uppercase;vertical-align:middle}
+.brand span.sub{display:block;font-size:9px;letter-spacing:4px;text-transform:uppercase;color:var(--gold);margin-top:2px}
+.hright{display:flex;gap:8px;justify-self:end}
+.iconbtn{background:none;border:none;font:inherit;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;color:var(--ink);padding:8px 10px}
+.iconbtn:hover{color:var(--gold)}
 .spacer{flex:1}
-.iconbtn{background:var(--blush);border:1px solid var(--gold);border-radius:20px;padding:8px 14px;cursor:pointer;font-weight:600;color:var(--ink)}
-.hero{background:linear-gradient(135deg,var(--blush),#fbeae6);text-align:center;padding:34px 16px}
-.hero h1{font-family:Georgia,serif;font-size:30px}
-.hero p{margin:8px 0 14px;color:#7a5a63}
-.search{max-width:480px;margin:0 auto;display:flex}
-.search input{flex:1;padding:12px 16px;border:1px solid var(--gold);border-radius:24px;font-size:15px}
-.trust{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:12px}
-.trust span{background:#fff;border:1px solid var(--blush);border-radius:20px;padding:7px 14px;font-size:13px;font-weight:600}
-.cats{display:flex;gap:8px;overflow-x:auto;padding:6px 14px 12px;scrollbar-width:none}
-.cats button{flex:none;border:1px solid var(--gold);background:#fff;border-radius:20px;padding:8px 16px;cursor:pointer;font-weight:600;color:var(--ink)}
-.cats button.on{background:var(--rose);color:#fff;border-color:var(--rose)}
-main{max-width:1100px;margin:0 auto;padding:0 14px 60px}
-h2.sec{font-family:Georgia,serif;margin:18px 0 12px}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.hero{display:grid;grid-template-columns:1fr 1fr;min-height:78vh;background:var(--soft)}
+.hero-copy{display:flex;flex-direction:column;justify-content:center;padding:70px 8vw 70px 7vw}
+.eyebrow{font-size:11px;letter-spacing:4px;text-transform:uppercase;color:var(--gold);margin-bottom:18px}
+.hero h1{font-family:'Playfair Display',Georgia,serif;font-size:clamp(38px,5.2vw,68px);font-weight:500;line-height:1.08}
+.hero h1 em{font-style:italic;color:var(--gold)}
+.hero p{margin:22px 0 32px;color:var(--mut);font-size:16px;line-height:1.7;max-width:440px}
+.btn-dark{display:inline-block;background:#141414;color:#fff;border:1px solid #141414;padding:16px 42px;font-size:12px;letter-spacing:3px;text-transform:uppercase;cursor:pointer;text-decoration:none;transition:.25s;width:fit-content}
+.btn-dark:hover{background:var(--gold);border-color:var(--gold)}
+.hero-img{position:relative;overflow:hidden;min-height:420px}
+.hero-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center;animation:heroZoom 9s ease-out both}
+@keyframes heroZoom{from{transform:scale(1.12)}to{transform:scale(1)}}
+.hero-img::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,var(--soft) 0%,transparent 14%)}
+.section{max-width:1280px;margin:0 auto;padding:80px 22px 10px}
+.sec-head{text-align:center;margin-bottom:44px}
+.sec-head .eyebrow{margin-bottom:10px}
+.sec-head h2{font-family:'Playfair Display',Georgia,serif;font-size:clamp(28px,3.4vw,42px);font-weight:500}
+.sec-head .rule{width:56px;height:1px;background:var(--gold);margin:18px auto 0}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.tile{position:relative;aspect-ratio:3/4;overflow:hidden;cursor:pointer;background:var(--soft);border:none;padding:0;text-align:left}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center;transition:transform .8s cubic-bezier(.2,.6,.2,1)}
+.tile:hover img{transform:scale(1.07)}
+.tile::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(10,10,10,.62))}
+.tile .tlabel{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:20px;color:#fff}
+.tile .tlabel b{font-family:'Playfair Display',Georgia,serif;font-size:21px;font-weight:500;display:block}
+.tile .tlabel span{font-size:10px;letter-spacing:2.5px;text-transform:uppercase;color:#e9dcc0}
+.shopbar{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 2px;margin-bottom:34px}
+.cats{display:flex;gap:4px;flex-wrap:wrap}
+.cats button{border:none;background:none;font:inherit;font-size:12px;letter-spacing:2px;text-transform:uppercase;padding:8px 14px;cursor:pointer;color:var(--mut);border-bottom:2px solid transparent}
+.cats button:hover{color:var(--ink)}
+.cats button.on{color:var(--ink);border-color:var(--gold)}
+.search input{padding:10px 4px;border:none;border-bottom:1px solid var(--line);font:inherit;font-size:14px;width:230px;background:none;outline:none}
+.search input:focus{border-color:var(--gold)}
+main{max-width:1280px;margin:0 auto;padding:0 22px 30px}
+h2.sec{font-family:'Playfair Display',Georgia,serif;font-weight:500;font-size:26px;margin:6px 0 22px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:34px 18px}
 @media(min-width:700px){.grid{grid-template-columns:repeat(3,1fr)}}
-@media(min-width:1000px){.grid{grid-template-columns:repeat(4,1fr)}}
-.card{background:var(--card);border:1px solid #f0ddd8;border-radius:12px;overflow:hidden;cursor:pointer;box-shadow:0 2px 8px rgba(183,110,121,.08);transition:transform .15s}
-.card:hover{transform:translateY(-3px)}
-.ph{aspect-ratio:3/4;display:flex;align-items:center;justify-content:center;position:relative;color:rgba(255,255,255,.92);font-family:Georgia,serif;font-size:64px}
-.ph img,.bigph img{position:absolute;z-index:0;inset:0;width:100%;height:100%;object-fit:cover}.viewer .img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:8px}.ph::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(45deg,rgba(255,255,255,.10) 0 8px,transparent 8px 16px)}
-.badge{position:absolute;top:8px;left:8px;background:var(--gold);color:#fff;font-size:11px;font-weight:700;padding:3px 9px;border-radius:12px;z-index:2}
-.cod{position:absolute;top:8px;right:8px;background:var(--green);color:#fff;font-size:10px;font-weight:700;padding:3px 8px;border-radius:12px;z-index:2}
-.card .info{padding:10px 12px}
-.card h3{font-size:15px}
-.fabric{font-size:12px;color:#8a6a72;margin:3px 0}
-.price{font-size:18px;font-weight:800;color:var(--rose)}
-.old{font-size:13px;color:#b09aa0;text-decoration:line-through;margin-left:6px}
-.code{font-size:11px;color:#b09aa0}
-.sheet{position:fixed;inset:0;background:rgba(40,20,28,.55);z-index:80;display:none;overflow-y:auto}
+@media(min-width:1024px){.grid{grid-template-columns:repeat(4,1fr);gap:44px 24px}}
+.card{background:var(--card);cursor:pointer}
+.ph{aspect-ratio:3/4;display:flex;align-items:center;justify-content:center;position:relative;color:rgba(255,255,255,.92);font-family:'Playfair Display',Georgia,serif;font-size:64px;overflow:hidden;background:var(--soft)}
+.ph img,.bigph img{position:absolute;z-index:0;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center}
+.viewer .img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.badge{position:absolute;top:12px;left:12px;background:rgba(255,255,255,.92);color:var(--ink);font-size:9px;letter-spacing:2px;text-transform:uppercase;font-weight:600;padding:5px 10px;z-index:2}
+.cod{position:absolute;top:12px;right:12px;background:rgba(20,20,20,.85);color:#f5efe4;font-size:9px;letter-spacing:2px;text-transform:uppercase;font-weight:600;padding:5px 10px;z-index:2}
+.card .info{padding:16px 2px 0;text-align:center}
+.card h3{font-size:14px;font-weight:500;letter-spacing:.4px}
+.fabric{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--mut);margin:6px 0}
+.price{font-size:15px;font-weight:600;color:var(--ink)}
+.old{font-size:13px;color:#b3aa9c;text-decoration:line-through;margin-left:7px}
+.code{font-size:10px;letter-spacing:1.5px;color:#b3aa9c;margin-top:4px}
+.story{background:var(--soft);margin-top:90px}
+.story-in{max-width:1280px;margin:0 auto;padding:90px 22px;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.story img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:top center}
+.story h2{font-family:'Playfair Display',Georgia,serif;font-size:clamp(28px,3.4vw,42px);font-weight:500;line-height:1.2;margin-bottom:20px}
+.story p{color:var(--mut);line-height:1.85;font-size:15px;margin-bottom:16px}
+.services{max-width:1280px;margin:0 auto;padding:70px 22px;display:grid;grid-template-columns:repeat(3,1fr);gap:30px;text-align:center}
+.services .sv{padding:10px 18px}
+.services .ic{font-size:26px;color:var(--gold);margin-bottom:14px}
+.services h3{font-size:12px;letter-spacing:2.5px;text-transform:uppercase;font-weight:600;margin-bottom:9px}
+.services p{color:var(--mut);font-size:13.5px;line-height:1.7}
+footer{background:#141414;color:#cfc8ba;margin-top:20px}
+.foot-in{max-width:1280px;margin:0 auto;padding:70px 22px 34px;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:44px}
+footer .flogo{font-family:'Playfair Display',Georgia,serif;font-size:24px;letter-spacing:3px;text-transform:uppercase;color:#fff}
+footer p{font-size:13.5px;line-height:1.8;margin-top:14px;max-width:320px}
+footer h4{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--gold2);margin-bottom:18px;font-weight:600}
+footer button{display:block;background:none;border:none;color:#cfc8ba;font:inherit;font-size:13.5px;padding:5px 0;cursor:pointer;text-align:left}
+footer button:hover{color:#fff}
+footer .fline{font-size:13.5px;padding:5px 0;line-height:1.7}
+.foot-base{border-top:1px solid #2b2b2b;text-align:center;padding:20px;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#8d867a}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.6,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.sheet{position:fixed;inset:0;background:rgba(15,13,10,.55);z-index:80;display:none;overflow-y:auto}
 .sheet.open{display:block}
-.panel{background:#fff;max-width:720px;margin:0 auto;min-height:100%;padding-bottom:40px}
-@media(min-width:760px){.panel{margin:24px auto;border-radius:16px;min-height:auto}}
-.panel .top{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--blush);position:sticky;top:0;background:#fff;z-index:5}
-.x{margin-left:auto;background:var(--blush);border:none;border-radius:50%;width:36px;height:36px;font-size:17px;cursor:pointer}
-.bigph{aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.92);font-family:Georgia,serif;font-size:110px;position:relative;cursor:zoom-in}
-.bigph::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(45deg,rgba(255,255,255,.10) 0 10px,transparent 10px 20px)}
-.pad{padding:16px}
-.bigprice{font-size:28px;font-weight:800;color:var(--rose)}
-.sizes{display:flex;gap:8px;margin:10px 0;flex-wrap:wrap}
-.sizes button{border:1px solid var(--gold);background:#fff;border-radius:10px;padding:8px 16px;cursor:pointer;font-weight:600}
-.sizes button.on{background:var(--rose);color:#fff}
-table.q{width:100%;border-collapse:collapse;margin:10px 0}
-table.q td{border-bottom:1px solid #f3e2de;padding:8px 4px;font-size:14px}
-table.q td:first-child{color:#8a6a72;width:42%}
-.btn{display:block;width:100%;padding:14px;border:none;border-radius:12px;font-size:16px;font-weight:700;cursor:pointer;margin-top:10px}
-.btn.gold{background:var(--gold);color:#fff}
-.btn.rose{background:var(--rose);color:#fff}
-.btn.wa{background:#25d366;color:#fff}
+.panel{background:#fff;max-width:760px;margin:0 auto;min-height:100%;padding-bottom:44px}
+@media(min-width:800px){.panel{margin:28px auto;min-height:auto}}
+.panel .top{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--line);position:sticky;top:0;background:#fff;z-index:5}
+.panel .top .logo{width:32px;height:32px;border-radius:50%;background:var(--green);color:#d4af37;display:inline-flex;align-items:center;justify-content:center;font-family:'Playfair Display',Georgia,serif;border:1px solid var(--gold2)}
+.x{margin-left:auto;background:none;border:1px solid var(--line);border-radius:50%;width:36px;height:36px;font-size:15px;cursor:pointer}
+.bigph{aspect-ratio:4/3.4;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.92);font-family:'Playfair Display',Georgia,serif;font-size:110px;position:relative;cursor:zoom-in;overflow:hidden;background:var(--soft)}
+.pad{padding:26px}
+.bigprice{font-size:26px;font-weight:600}
+.sizes{display:flex;gap:8px;margin:12px 0;flex-wrap:wrap}
+.sizes button{border:1px solid var(--line);background:#fff;padding:10px 18px;cursor:pointer;font:inherit;font-weight:500}
+.sizes button.on{background:#141414;color:#fff;border-color:#141414}
+table.q{width:100%;border-collapse:collapse;margin:12px 0}
+table.q td{border-bottom:1px solid var(--line);padding:10px 4px;font-size:14px}
+table.q td:first-child{color:var(--mut);width:42%;font-size:11px;letter-spacing:2px;text-transform:uppercase}
+.btn{display:block;width:100%;padding:16px;border:1px solid #141414;font:inherit;font-size:12px;letter-spacing:2.5px;text-transform:uppercase;font-weight:600;cursor:pointer;margin-top:10px;transition:.25s;background:#fff;color:var(--ink)}
+.btn.gold{background:#141414;color:#fff}
+.btn.gold:hover{background:var(--gold);border-color:var(--gold)}
+.btn.rose{background:#fff;color:var(--ink)}
+.btn.rose:hover{border-color:var(--gold);color:var(--gold)}
+.btn.wa{background:var(--green);border-color:var(--green);color:#fff}
+.btn.plain{background:#fff;border:1px solid var(--line);color:var(--ink)}
+.btn:disabled{opacity:.5}
 .viewer{position:fixed;inset:0;background:#000;z-index:100;display:none;overflow:hidden;touch-action:none}
 .viewer.open{display:block}
 .viewer .stage{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
-.viewer .img{width:min(92vw,560px);aspect-ratio:3/4;border-radius:8px;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.92);font-family:Georgia,serif;font-size:150px;position:relative;will-change:transform}
-.viewer .img::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(45deg,rgba(255,255,255,.10) 0 10px,transparent 10px 20px)}
-.vbar{position:absolute;top:0;left:0;right:0;display:flex;align-items:center;gap:8px;padding:12px;z-index:5;color:#fff}
-.vbar button{background:rgba(255,255,255,.9);border:none;border-radius:20px;padding:9px 16px;font-weight:700;cursor:pointer}
-.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(80px);background:var(--ink);color:#fff;padding:12px 20px;border-radius:24px;z-index:120;transition:transform .25s;font-size:14px;max-width:92vw;text-align:center}
+.viewer .img{width:min(92vw,560px);aspect-ratio:3/4;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.92);font-family:'Playfair Display',Georgia,serif;font-size:150px;position:relative;will-change:transform;overflow:hidden}
+.vbar{position:absolute;top:0;left:0;right:0;display:flex;align-items:center;gap:8px;padding:14px;z-index:5;color:#fff}
+.vbar button{background:rgba(255,255,255,.92);border:none;border-radius:20px;padding:9px 16px;font-weight:600;cursor:pointer}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(80px);background:#141414;color:#fff;padding:13px 22px;border-radius:2px;z-index:120;transition:transform .25s;font-size:14px;max-width:92vw;text-align:center}
 .toast.show{transform:translateX(-50%)}
-form label{display:block;font-size:13px;font-weight:600;margin:12px 0 4px}
-form input,form textarea,form select{width:100%;padding:11px;border:1px solid #e5cfc9;border-radius:10px;font-size:15px}
-.line{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px dashed #f0ddd8;font-size:14px}
-footer{background:#fff;border-top:2px solid var(--gold);text-align:center;padding:26px 14px;color:#8a6a72;font-size:13px}
-.empty{text-align:center;padding:40px;color:#8a6a72}
-.steps{display:flex;gap:6px;margin:14px 0}
-.steps div{flex:1;text-align:center;font-size:12px;font-weight:700;padding:9px 2px;border-radius:20px;background:var(--blush);color:#8a6a72}
-.steps div.on{background:var(--rose);color:#fff}
-.err{color:#b3261e;font-size:12px;margin-top:3px;display:none}
-.qtybtn{width:30px;height:30px;border:1px solid var(--gold);background:#fff;border-radius:50%;font-size:16px;cursor:pointer;font-weight:700}
-.payopt{display:flex;gap:10px;align-items:flex-start;border:1px solid #e5cfc9;border-radius:12px;padding:13px;margin-top:10px;cursor:pointer}
-.payopt.on{border-color:var(--rose);background:#fdf0ee}
+form label{display:block;font-size:11px;letter-spacing:2px;text-transform:uppercase;font-weight:600;margin:16px 0 6px;color:var(--mut)}
+form input,form textarea,form select{width:100%;padding:12px;border:1px solid var(--line);font:inherit;font-size:15px;background:#fff;outline:none}
+form input:focus,form textarea:focus,form select:focus{border-color:var(--gold)}
+.line{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px dashed var(--line);font-size:14px}
+.empty{text-align:center;padding:44px;color:var(--mut)}
+.steps{display:flex;gap:6px;margin:16px 0}
+.steps div{flex:1;text-align:center;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;font-weight:600;padding:11px 2px;background:var(--soft);color:var(--mut)}
+.steps div.on{background:#141414;color:#fff}
+.err{color:#b3261e;font-size:12px;margin-top:4px;display:none}
+.qtybtn{width:30px;height:30px;border:1px solid var(--line);background:#fff;border-radius:50%;font-size:16px;cursor:pointer;font-weight:600}
+.payopt{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);padding:15px;margin-top:10px;cursor:pointer}
+.payopt.on{border-color:var(--gold);background:var(--soft)}
 .payopt input{width:auto;margin-top:3px}
-.btn:disabled{opacity:.55}
-.btn.plain{background:#fff;border:1px solid var(--gold);color:var(--ink)}
-.tabs{display:flex;gap:8px;margin:12px 0}
-.tabs button{flex:1;padding:11px;border-radius:10px;border:1px solid var(--gold);background:#fff;font-weight:700;cursor:pointer}
-.tabs button.on{background:var(--rose);color:#fff;border-color:var(--rose)}
-.orderbox{border:1px solid #f0ddd8;border-radius:12px;padding:12px;margin-top:10px;font-size:14px}
-
+.tabs{display:flex;gap:0;margin:14px 0;border-bottom:1px solid var(--line)}
+.tabs button{flex:1;padding:13px;border:none;background:none;font:inherit;font-size:12px;letter-spacing:2px;text-transform:uppercase;font-weight:600;cursor:pointer;color:var(--mut);border-bottom:2px solid transparent}
+.tabs button.on{color:var(--ink);border-color:var(--gold)}
+.orderbox{border:1px solid var(--line);padding:14px;margin-top:10px;font-size:14px}
 /* hover-zoom: magnifier on product photos (desktop mouse only) */
 .ph,.bigph{overflow:hidden}
-.ph::after,.bigph::after{pointer-events:none}
 @media(hover:hover) and (pointer:fine){
-.ph img,.bigph img{transition:transform .3s ease;will-change:transform}
+.ph img,.bigph img{transition:transform .45s ease;will-change:transform}
 .ph:hover img,.bigph:hover img{transform:scale(1.8)}
 }
 /* hold-zoom: press & hold detail photo to zoom (touch) */
 .bigph img{transition:transform .25s ease;will-change:transform;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .bigph.hold-zoom img{transform:scale(2)}
+@media(max-width:860px){
+.hnav{display:none}
+header{grid-template-columns:auto 1fr auto;padding:12px 14px}
+.brand{justify-self:start;text-align:left}
+.brand b{font-size:16px;letter-spacing:2px}
+.brand .logo{width:32px;height:32px;font-size:17px;margin-right:7px}
+.brand span.sub{display:none}
+.iconbtn{padding:8px 5px;font-size:11px}
+.hero{grid-template-columns:1fr;min-height:0}
+.hero-copy{padding:48px 22px 36px;text-align:center;align-items:center}
+.hero p{margin:16px auto 26px}
+.hero-img{min-height:62vh;order:-1}
+.hero-img::after{background:linear-gradient(180deg,transparent 70%,var(--soft))}
+.tiles{grid-template-columns:repeat(2,1fr);gap:12px}
+.section{padding:56px 16px 6px}
+main{padding:0 16px 24px}
+.story-in{grid-template-columns:1fr;gap:34px;padding:60px 20px}
+.services{grid-template-columns:1fr;gap:8px;padding:50px 20px}
+.foot-in{grid-template-columns:1fr 1fr;gap:34px;padding:52px 20px 28px}
+.search input{width:100%}
+.shopbar{flex-direction:column;align-items:stretch}
+.cats{overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none}
+.cats button{flex:none}
+}
 </style>
 </head>
 <body>
-<header>
-  <button class="brand" onclick="goHome()" aria-label="Taiyeba Boutique home" style="display:flex;align-items:center;gap:10px">
-    <span class="logo">T</span>
-    <span><b>Taiyeba Boutique</b><span>Saree • Three-Piece • Burqa</span></span>
+<div class="announce">Cash on Delivery <b>All Over Bangladesh</b> &nbsp;·&nbsp; Home Delivery</div>
+<header id="siteHeader">
+  <nav class="hnav">
+    <button onclick="pickCat('Saree')">Saree</button>
+    <button onclick="pickCat('Three-Piece')">Three-Piece</button>
+    <button onclick="pickCat('Two-Piece')">Two-Piece</button>
+    <button onclick="pickCat('Burqa')">Burqa</button>
+  </nav>
+  <button class="brand" onclick="goHome()" aria-label="Taiyeba Boutique home">
+    <span class="logo">T</span><b>Taiyeba</b>
+    <span class="sub">Boutique</span>
   </button>
-  <div class="spacer"></div>
-  <button class="iconbtn" id="acctBtn" onclick="openAccount()">👤 Account</button>
-  <button class="iconbtn" onclick="openCart()">🛍 Bag (<span id="cartCount">0</span>)</button>
+  <div class="hright">
+    <button class="iconbtn" id="acctBtn" onclick="openAccount()">Account</button>
+    <button class="iconbtn" onclick="openCart()">Bag (<span id="cartCount">0</span>)</button>
+  </div>
 </header>
 
 <section class="hero">
-  <h1>New Collection Has Arrived</h1>
-  <p>Women's saree, three-piece, two-piece &amp; burqa — premium quality, honest price.</p>
-  <div class="search"><input id="q" type="search" placeholder="Search by name or code (e.g. TB-SR-001)" oninput="render()"></div>
+  <div class="hero-copy">
+    <div class="eyebrow">Taiyeba Boutique · New Season</div>
+    <h1>The New<br><em>Collection</em></h1>
+    <p>Saree, three-piece, two-piece and burqa — chosen with care, made to be worn with grace. Premium fabric, honest price, delivered to your door.</p>
+    <button class="btn-dark" onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'})">Shop Now</button>
+  </div>
+  <div class="hero-img"><img id="heroImg" alt="Taiyeba Boutique new collection"></div>
 </section>
-<div class="trust"><span>🚚 Cash on Delivery</span><span>🏠 Home Delivery All Over Bangladesh</span><span>💬 WhatsApp Order</span></div>
-<nav class="cats" id="cats"></nav>
+
+<section class="section reveal">
+  <div class="sec-head">
+    <div class="eyebrow">Shop by Category</div>
+    <h2>Find Your Style</h2>
+    <div class="rule"></div>
+  </div>
+  <div class="tiles" id="tiles"></div>
+</section>
+
+<section class="section" id="shop" style="padding-top:70px">
+  <div class="sec-head">
+    <div class="eyebrow">The Collection</div>
+    <h2>Shop All Pieces</h2>
+    <div class="rule"></div>
+  </div>
+  <div class="shopbar">
+    <nav class="cats" id="cats"></nav>
+    <div class="search"><input id="q" type="search" placeholder="Search name or code…" oninput="render()"></div>
+  </div>
+</section>
 <main>
   <h2 class="sec" id="secTitle">All Products</h2>
   <div class="grid" id="grid"></div>
   <p class="empty" id="empty" style="display:none">No product found.</p>
 </main>
+
+<section class="story reveal">
+  <div class="story-in">
+    <img id="storyImg" alt="Taiyeba Boutique saree collection" loading="lazy">
+    <div>
+      <div class="eyebrow">Our Story</div>
+      <h2>Elegance, Woven<br>Into Every Day</h2>
+      <p>Taiyeba Boutique began with a simple belief — every woman deserves clothing that feels as beautiful as it looks. From hand-woven jamdani to graceful abayas, each piece in our collection is selected for its fabric, its finish, and the way it moves with you.</p>
+      <p>We keep our prices honest and our quality uncompromised, so the piece you choose today becomes a favourite for years.</p>
+      <button class="btn-dark" onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'})">Explore the Collection</button>
+    </div>
+  </div>
+</section>
+
+<section class="services reveal">
+  <div class="sv"><div class="ic">✦</div><h3>Cash on Delivery</h3><p>Pay only when your order reaches your hands. No advance needed.</p></div>
+  <div class="sv"><div class="ic">✦</div><h3>Home Delivery</h3><p>Inside Dhaka ৳60, outside Dhaka ৳120 — delivered all over Bangladesh.</p></div>
+  <div class="sv"><div class="ic">✦</div><h3>Easy Ordering</h3><p>Order online in minutes, or message us on WhatsApp. We call to confirm every order.</p></div>
+</section>
+
 <footer>
-  <b style="font-family:Georgia,serif;color:var(--ink)">Taiyeba Boutique</b><br>
-  Saree • Three-Piece • Two-Piece • Burqa<br>
-  Cash on Delivery — Inside Dhaka ৳60, Outside Dhaka ৳120<br>
-  WhatsApp number coming soon
+  <div class="foot-in">
+    <div>
+      <div class="flogo">Taiyeba</div>
+      <p>Women's saree, three-piece, two-piece and burqa — premium quality, honest price, cash on delivery all over Bangladesh.</p>
+    </div>
+    <div>
+      <h4>Shop</h4>
+      <button onclick="pickCat('Saree')">Saree</button>
+      <button onclick="pickCat('Three-Piece')">Three-Piece</button>
+      <button onclick="pickCat('Two-Piece')">Two-Piece</button>
+      <button onclick="pickCat('Burqa')">Burqa</button>
+    </div>
+    <div>
+      <h4>Help</h4>
+      <button onclick="openAccount()">My Account</button>
+      <button onclick="openCart()">Shopping Bag</button>
+      <div class="fline">Cash on Delivery<br>Inside Dhaka ৳60 · Outside ৳120</div>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <div class="fline">WhatsApp number<br>coming soon</div>
+      <div class="fline">Order online —<br>we call to confirm</div>
+    </div>
+  </div>
+  <div class="foot-base">© Taiyeba Boutique · All Rights Reserved</div>
 </footer>
 
 <div class="sheet" id="detailSheet"><div class="panel" id="detailPanel"></div></div>
@@ -185,7 +334,7 @@ function toast(m){const t=$("toast");t.textContent=m;t.classList.add("show");set
 function cats(){const names=["All","Saree","Three-Piece","Two-Piece","Burqa"];
  $("cats").innerHTML=names.map(n=>{const c=n==="All"?P.length:P.filter(p=>p.cat===n).length;
  return `<button class="${cat===n?'on':''}" onclick="cat='${n}';render()">${n} (${c})</button>`}).join("")}
-function card(p){const out=p.stock!==undefined&&p.stock!==null&&+p.stock<=0;return `<article class="card" onclick="openDetail(${p.id})">
+function card(p){const out=p.stock!==undefined&&p.stock!==null&&+p.stock<=0;return `<article class="card reveal" onclick="openDetail(${p.id})">
  <div class="ph" style="background:linear-gradient(150deg,${p.c1},${p.c2});${out?'filter:grayscale(1);opacity:.75':''}">${p.sample===false?'':'<span class="badge">Sample</span>'}<span class="cod">${out?'Out of Stock':'COD'}</span>${p.img?`<img src="${p.img}" alt="${esc(p.name)}" loading="lazy" onerror="this.remove()">`:p.name[0]}</div>
  <div class="info"><h3>${p.name}</h3><div class="fabric">Fabric: ${p.fabric} · ${p.quality}</div>
  <span class="price">${money(p.price)}</span>${p.old?`<span class="old">${money(p.old)}</span>`:""}${p.stock!==undefined&&p.stock!==null&&+p.stock<=0?'<div style="color:#b3261e;font-weight:700;font-size:13px">Out of Stock</div>':""}
@@ -193,7 +342,7 @@ function card(p){const out=p.stock!==undefined&&p.stock!==null&&+p.stock<=0;retu
 function render(){cats();const q=$("q").value.trim().toLowerCase();
  const list=P.filter(p=>(cat==="All"||p.cat===cat)&&(!q||p.name.toLowerCase().includes(q)||p.code.toLowerCase().includes(q)));
  $("secTitle").textContent=(cat==="All"?"All Products":cat)+" ("+list.length+")";
- $("grid").innerHTML=list.map(card).join("");$("empty").style.display=list.length?"none":"block"}
+ $("grid").innerHTML=list.map(card).join("");$("empty").style.display=list.length?"none":"block";if(window.observeReveal)observeReveal()}
 function goHome(){cat="All";$("q").value="";closeSheet("detailSheet");closeSheet("cartSheet");closeSheet("accountSheet");render();window.scrollTo({top:0,behavior:"smooth"})}
 function closeSheet(id){$(id).classList.remove("open");document.body.style.overflow=""}
 function openSheet(id){$(id).classList.add("open");document.body.style.overflow="hidden";$(id).scrollTop=0}
@@ -272,7 +421,7 @@ async function loadProducts(){
    work:row.work||"—",measure:row.length||"—",blouse:"—",care:row.care||"—",
    description:row.description||"",sample:row.is_sample!==false,
    img:row.image_url||row.img||"",c1:GRADS[i%GRADS.length][0],c2:GRADS[i%GRADS.length][1]}));
-  render();
+  render();setHeroTiles();
  }catch(err){/* keep built-in samples */}
 }
 loadProducts();
@@ -284,7 +433,7 @@ function esc(v){return String(v==null?"":v).replace(/[&<>"']/g,c=>({"&":"&amp;",
 function authToken(){return session&&session.access_token?session.access_token:SUPABASE_ANON_KEY}
 function sbHeaders(extra){return Object.assign({apikey:SUPABASE_ANON_KEY,Authorization:"Bearer "+authToken(),"Content-Type":"application/json"},extra||{})}
 function saveSession(d){session=d;if(d)localStorage.setItem("tb_session",JSON.stringify(d));else localStorage.removeItem("tb_session");updateAcctBtn()}
-function updateAcctBtn(){const b=$("acctBtn");if(b)b.textContent=session&&session.user?"👤 My Account":"👤 Account"}
+function updateAcctBtn(){const b=$("acctBtn");if(b)b.textContent=session&&session.user?"My Account":"Account"}
 function panelTop(title){return `<div class="top"><button class="brand" onclick="goHome()" style="display:flex;align-items:center;gap:8px"><span class="logo" style="width:34px;height:34px;font-size:18px">T</span><b style="font-family:Georgia,serif">Taiyeba Boutique</b></button><button class="x" onclick="closeSheet('accountSheet');closeSheet('cartSheet')">✕</button></div><div class="pad"><h2 style="font-family:Georgia,serif">${title}</h2>`}
 function fieldErr(id,msg){const e=$(id);if(e){e.textContent=msg;e.style.display=msg?"block":"none"}return !msg}
 function validPhone(v){return /^01\d{9}$/.test(String(v).replace(/[\s-]/g,""))}
@@ -708,6 +857,28 @@ async function deleteProduct(id){
 })();
 
 updateAcctBtn();
+
+/* ===== Editorial redesign helpers ===== */
+function pickCat(n){cat=n;render();document.getElementById('shop').scrollIntoView({behavior:'smooth'})}
+function firstImg(c){const p=P.find(x=>x.cat===c&&x.img);return p?p.img:''}
+function setHeroTiles(){
+ const hero=P.find(p=>p.cat==='Saree'&&p.img);
+ if(hero)$('heroImg').src=hero.img;
+ const story=P.filter(p=>p.cat==='Saree'&&p.img)[1]||hero;
+ if(story)$('storyImg').src=story.img;
+ const names=['Saree','Three-Piece','Two-Piece','Burqa'];
+ $('tiles').innerHTML=names.map(n=>{const c=P.filter(p=>p.cat===n).length;
+  return `<button class="tile" onclick="pickCat('${n}')"><img src="${firstImg(n)}" alt="${n} collection" loading="lazy" onerror="this.remove()"><span class="tlabel"><span>${c} Pieces</span><b>${n}</b></span></button>`}).join('');
+ observeReveal();
+}
+let revealIO=null;
+function observeReveal(){
+ if(!('IntersectionObserver' in window)){document.querySelectorAll('.reveal').forEach(el=>el.classList.add('in'));return}
+ if(!revealIO)revealIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');revealIO.unobserve(e.target)}}),{threshold:.08});
+ document.querySelectorAll('.reveal:not(.in)').forEach(el=>revealIO.observe(el));
+}
+window.addEventListener('scroll',()=>{document.getElementById('siteHeader').classList.toggle('scrolled',window.scrollY>10)},{passive:true});
+setHeroTiles();
 </script>
 </body>
 </html>
