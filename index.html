@@ -370,6 +370,7 @@ function renderProfile(){
   <button class="btn gold" type="submit">Save Profile</button>
  </form>
  <h2 class="sec">My Orders</h2><div id="myOrders"><p class="empty">Loading orders...</p></div>
+ ${(u.email||"").toLowerCase()==="delowar2012pt@gmail.com"?'<button class="btn rose" onclick="openAdmin()">👑 Admin Panel</button>':""}
  <button class="btn plain" onclick="doLogout()">Logout</button>
  </div>`;
 }
@@ -530,8 +531,111 @@ async function confirmOrder(){
   btn.disabled=false;btn.textContent="Confirm Order";
  }
 }
-updateAcctBtn();
 
+/* ===== Owner Admin (visible only for owner email; RLS enforces server-side) ===== */
+function isOwner(){return session&&session.user&&(session.user.email||"").toLowerCase()==="delowar2012pt@gmail.com"}
+async function openAdmin(){
+ if(!isOwner()){toast("Admin is only for the shop owner");return}
+ $("accountPanel").innerHTML=panelTop("👑 Admin Panel")+`
+ <div class="tabs"><button class="on" id="admTabOrders" onclick="adminTab('orders')">Orders</button>
+ <button id="admTabProducts" onclick="adminTab('products')">Products &amp; Stock</button></div>
+ <div id="adminBody"><p class="empty">Loading...</p></div>
+ <button class="btn plain" onclick="openAccount()">Back to My Account</button></div>`;
+ openSheet("accountSheet");adminTab("orders");
+}
+function adminTab(t){
+ $("admTabOrders").classList.toggle("on",t==="orders");
+ $("admTabProducts").classList.toggle("on",t==="products");
+ if(t==="orders")loadAdminOrders();else renderAdminProducts();
+}
+async function loadAdminOrders(){
+ const box=$("adminBody");box.innerHTML='<p class="empty">Loading orders...</p>';
+ try{
+  const r=await fetch(SUPABASE_URL+"/rest/v1/orders?select=*&order=created_at.desc",{headers:sbHeaders()});
+  if(!r.ok)throw new Error("HTTP "+r.status);
+  const rows=await r.json();
+  if(!rows.length){box.innerHTML='<p class="empty">No orders yet.</p>';return}
+  const stats=["pending","confirmed","shipped","delivered","cancelled"];
+  box.innerHTML=rows.map(o=>{
+   const items=Array.isArray(o.items)?o.items.map(i=>esc(i.name)+" ("+esc(i.code)+") Size "+esc(i.size)+" × "+i.qty).join("<br>"):"";
+   const dt=o.created_at?new Date(o.created_at).toLocaleString("en-GB"):"";
+   return `<div class="orderbox"><b>Order #${o.id}</b> · ${dt}<br>
+   <b>${esc(o.customer_name)}</b> · ${esc(o.phone)}${o.email?"<br>"+esc(o.email):""}<br>
+   ${esc(o.address)} (${esc(o.area)})<br>${items}<br>
+   Subtotal ${money(o.subtotal)} + Delivery ${money(o.delivery_charge)} = <b>${money(o.total)}</b><br>
+   Payment: ${esc(o.payment_method||"cod")}${o.payment_status?" ("+esc(o.payment_status)+")":""}${o.trx_id?" · TrxID "+esc(o.trx_id):""}
+   <label>Status</label>
+   <select onchange="setOrderStatus(${o.id},this.value)" style="width:100%;padding:10px;border:1px solid #e5cfc9;border-radius:10px">
+   ${stats.map(st=>`<option value="${st}" ${o.status===st?"selected":""}>${st}</option>`).join("")}</select></div>`}).join("");
+ }catch(e){box.innerHTML='<p class="empty">Could not load orders. Admin permission may not be set up yet.</p>'}
+}
+async function setOrderStatus(id,status){
+ try{
+  const r=await fetch(SUPABASE_URL+"/rest/v1/orders?id=eq."+id,{method:"PATCH",
+   headers:sbHeaders({Prefer:"return=minimal"}),body:JSON.stringify({status:status})});
+  if(!r.ok)throw new Error("HTTP "+r.status);
+  toast("Order #"+id+" → "+status+" ✓");
+ }catch(e){toast("Could not change status. Admin permission may not be set up yet.");loadAdminOrders()}
+}
+function renderAdminProducts(){
+ const box=$("adminBody");
+ box.innerHTML=`<button class="btn gold" onclick="productForm(null)">+ Add New Product</button>`+
+  P.map(p=>`<div class="orderbox"><b>${esc(p.name)}</b> (${esc(p.code)})<br>
+   ${esc(p.cat)} · ${money(p.price)}${p.old?" · old "+money(p.old):""} · Stock: <b>${p.stock===undefined||p.stock===null?"—":p.stock}</b>${p.sample?" · Sample":""}
+   <div style="display:flex;gap:8px;margin-top:8px">
+   <button class="btn plain" style="margin:0" onclick="productForm(${p.id})">Edit</button>
+   <button class="btn plain" style="margin:0;color:#b3261e" onclick="deleteProduct(${p.id})">Delete</button></div></div>`).join("");
+}
+function productForm(id){
+ const p=id?P.find(x=>x.id===id):{code:"",name:"",cat:"Saree",price:"",old:"",stock:10,size:"S / M / L / XL",fabric:"",quality:"",work:"",measure:"",care:"",description:"",sample:true};
+ const cats=["Saree","Three-Piece","Two-Piece","Burqa"];
+ $("adminBody").innerHTML=`<h3>${id?"Edit Product":"Add New Product"}</h3>
+ <form onsubmit="return saveProduct(event,${id||"null"})">
+  <label>Product Code</label><input id="apCode" value="${esc(p.code)}" placeholder="TB-TP-018">
+  <label>Name</label><input id="apName" value="${esc(p.name)}">
+  <label>Category</label><select id="apCat">${cats.map(c=>`<option ${p.cat===c?"selected":""}>${c}</option>`).join("")}</select>
+  <label>Price (৳)</label><input id="apPrice" type="number" min="0" value="${p.price}">
+  <label>Old Price (৳, optional)</label><input id="apOld" type="number" min="0" value="${p.old||""}">
+  <label>Stock (pieces)</label><input id="apStock" type="number" min="0" value="${p.stock===undefined||p.stock===null?10:p.stock}">
+  <label>Sizes</label><input id="apSizes" value="${esc(p.size)}" placeholder="S / M / L / XL">
+  <label>Fabric</label><input id="apFabric" value="${esc(p.fabric)}">
+  <label>Quality</label><input id="apQuality" value="${esc(p.quality)}">
+  <label>Work</label><input id="apWork" value="${esc(p.work)}">
+  <label>Measurement / Length</label><input id="apLength" value="${esc(p.measure)}">
+  <label>Care</label><input id="apCare" value="${esc(p.care)}">
+  <label>Description</label><textarea id="apDesc" rows="2">${esc(p.description||"")}</textarea>
+  <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="apSample" style="width:auto" ${p.sample?"checked":""}> Sample product</label>
+  <div class="err" id="eAp"></div>
+  <button class="btn gold" type="submit">Save Product</button>
+  <button class="btn plain" type="button" onclick="renderAdminProducts()">Cancel</button>
+ </form>`;
+ $("accountSheet").scrollTop=0;
+}
+async function saveProduct(e,id){e.preventDefault();
+ const row={code:$("apCode").value.trim(),name:$("apName").value.trim(),category:$("apCat").value,
+  price:+$("apPrice").value,old_price:$("apOld").value?+$("apOld").value:null,
+  stock:+$("apStock").value,sizes:$("apSizes").value.trim(),fabric:$("apFabric").value.trim(),
+  quality:$("apQuality").value.trim(),work:$("apWork").value.trim(),length:$("apLength").value.trim(),
+  care:$("apCare").value.trim(),description:$("apDesc").value.trim(),is_sample:$("apSample").checked};
+ if(!row.code||!row.name||!(row.price>0)){fieldErr("eAp","Code, name and price are required.");return false}
+ try{
+  const url=SUPABASE_URL+"/rest/v1/products"+(id?"?id=eq."+id:"");
+  const r=await fetch(url,{method:id?"PATCH":"POST",headers:sbHeaders({Prefer:"return=minimal"}),body:JSON.stringify(row)});
+  if(!r.ok)throw new Error("HTTP "+r.status);
+  toast("Product saved ✓");await loadProducts();renderAdminProducts();
+ }catch(err){fieldErr("eAp","Could not save. Admin permission may not be set up yet, or the code already exists.")}
+ return false}
+async function deleteProduct(id){
+ const p=P.find(x=>x.id===id);
+ if(!confirm("Delete "+(p?p.name:"this product")+"?"))return;
+ try{
+  const r=await fetch(SUPABASE_URL+"/rest/v1/products?id=eq."+id,{method:"DELETE",headers:sbHeaders({Prefer:"return=minimal"})});
+  if(!r.ok)throw new Error("HTTP "+r.status);
+  toast("Product deleted");await loadProducts();renderAdminProducts();
+ }catch(e){toast("Could not delete. Admin permission may not be set up yet.")}
+}
+
+updateAcctBtn();
 </script>
 </body>
 </html>
