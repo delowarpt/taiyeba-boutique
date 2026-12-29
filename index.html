@@ -781,24 +781,86 @@ function productForm(id){
   <label>Measurement / Length</label><input id="apLength" value="${esc(p.measure)}">
   <label>Care</label><input id="apCare" value="${esc(p.care)}">
   <label>Description</label><textarea id="apDesc" rows="2">${esc(p.description||"")}</textarea>
+  <label>Product Photo</label>
+  <div id="apPhotoBox" style="margin:6px 0 10px">
+   <img id="apPhotoPreview" alt="Product photo preview" style="display:none;width:140px;height:175px;object-fit:cover;object-position:top center;border-radius:10px;border:1px solid #e5ddd2">
+   <p id="apPhotoNone" style="margin:4px 0;color:#8a7f72;font-size:14px">No photo yet</p>
+   <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+    <label class="btn gold" style="margin:0;cursor:pointer" for="apPhotoFile">📷 Upload Photo from Phone</label>
+    <button class="btn plain" style="margin:0;color:#b3261e" type="button" id="apPhotoRemove" onclick="removeApPhoto()">Remove Photo</button>
+   </div>
+   <input type="file" id="apPhotoFile" accept="image/*" style="display:none" onchange="handleApPhoto(this)">
+   <p style="margin:6px 0 0;color:#8a7f72;font-size:13px">Photo will be resized automatically. Or paste a photo link below.</p>
+  </div>
+  <label>Photo Link (optional)</label><input id="apImgUrl" placeholder="https://..." oninput="apImgUrlChanged(this.value)">
   <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="apSample" style="width:auto" ${p.sample?"checked":""}> Sample product</label>
   <div class="err" id="eAp"></div>
   <button class="btn gold" type="submit">Save Product</button>
   <button class="btn plain" type="button" onclick="renderAdminProducts()">Cancel</button>
  </form>`;
+ apPhotoData=(p.img&&p.img.indexOf("data:")===0)?p.img:"";
+ $("apImgUrl").value=(p.img&&p.img.indexOf("http")===0)?p.img:"";
+ updateApPhotoPreview();
  $("accountSheet").scrollTop=0;
+}
+/* direct-photo-upload: owner picks photo from phone, resized in browser */
+let apPhotoData="";
+function updateApPhotoPreview(){
+ const img=$("apPhotoPreview"),none=$("apPhotoNone"),urlEl=$("apImgUrl");
+ const src=apPhotoData||(urlEl?urlEl.value.trim():"");
+ if(img){if(src){img.src=src;img.style.display="block"}else{img.removeAttribute("src");img.style.display="none"}}
+ if(none)none.style.display=src?"none":"block";
+}
+function apImgUrlChanged(v){if(v.trim())apPhotoData="";updateApPhotoPreview()}
+function removeApPhoto(){apPhotoData="";const u=$("apImgUrl");if(u)u.value="";const f=$("apPhotoFile");if(f)f.value="";updateApPhotoPreview();toast("Photo removed")}
+function handleApPhoto(input){
+ const file=input.files&&input.files[0];if(!file)return;
+ if(file.type&&file.type.indexOf("image/")!==0){toast("Please choose a photo");return}
+ toast("Preparing photo…");
+ const objUrl=URL.createObjectURL(file),im=new Image();
+ im.onload=function(){
+  try{
+   let w=im.naturalWidth,h=im.naturalHeight;const max=1000;
+   if(w>max||h>max){const k=max/Math.max(w,h);w=Math.round(w*k);h=Math.round(h*k)}
+   let data="";
+   for(let q=0.82;q>=0.5;q-=0.08){
+    const cv=document.createElement("canvas");cv.width=w;cv.height=h;
+    cv.getContext("2d").drawImage(im,0,0,w,h);
+    data=cv.toDataURL("image/webp",q);
+    if(data.indexOf("data:image/webp")!==0)data=cv.toDataURL("image/jpeg",q);
+    if(data.length<400000)break;
+    w=Math.round(w*0.85);h=Math.round(h*0.85);
+   }
+   apPhotoData=data;const u=$("apImgUrl");if(u)u.value="";
+   updateApPhotoPreview();toast("Photo ready ✓ Now tap Save Product");
+  }catch(e){toast("Could not read this photo. Try another one.")}
+  URL.revokeObjectURL(objUrl);
+ };
+ im.onerror=function(){URL.revokeObjectURL(objUrl);toast("Could not read this photo. Try another one.")};
+ im.src=objUrl;
 }
 async function saveProduct(e,id){e.preventDefault();
  const row={code:$("apCode").value.trim(),name:$("apName").value.trim(),category:$("apCat").value,
   price:+$("apPrice").value,old_price:$("apOld").value?+$("apOld").value:null,
   stock:+$("apStock").value,sizes:$("apSizes").value.trim(),fabric:$("apFabric").value.trim(),
   quality:$("apQuality").value.trim(),work:$("apWork").value.trim(),length:$("apLength").value.trim(),
-  care:$("apCare").value.trim(),description:$("apDesc").value.trim(),is_sample:$("apSample").checked};
+  care:$("apCare").value.trim(),description:$("apDesc").value.trim(),is_sample:$("apSample").checked,
+  image_url:apPhotoData||$("apImgUrl").value.trim()||null};
  if(!row.code||!row.name||!(row.price>0)){fieldErr("eAp","Code, name and price are required.");return false}
  try{
   const url=SUPABASE_URL+"/rest/v1/products"+(id?"?id=eq."+id:"");
-  const r=await fetch(url,{method:id?"PATCH":"POST",headers:sbHeaders({Prefer:"return=minimal"}),body:JSON.stringify(row)});
-  if(!r.ok)throw new Error("HTTP "+r.status);
+  let r=await fetch(url,{method:id?"PATCH":"POST",headers:sbHeaders({Prefer:"return=minimal"}),body:JSON.stringify(row)});
+  if(!r.ok){
+   const txt=await r.text().catch(()=>"");
+   if(txt.indexOf("image_url")>=0){
+    const row2=Object.assign({},row);delete row2.image_url;
+    r=await fetch(url,{method:id?"PATCH":"POST",headers:sbHeaders({Prefer:"return=minimal"}),body:JSON.stringify(row2)});
+    if(!r.ok)throw new Error("HTTP "+r.status);
+    toast("Product saved, but photo could not be saved yet — photo storage setup is pending.");
+    await loadProducts();renderAdminProducts();return false;
+   }
+   throw new Error("HTTP "+r.status);
+  }
   toast("Product saved ✓");await loadProducts();renderAdminProducts();
  }catch(err){fieldErr("eAp","Could not save. Admin permission may not be set up yet, or the code already exists.")}
  return false}
