@@ -158,15 +158,22 @@ form input:focus,form textarea:focus,form select:focus{border-color:var(--gold)}
 .tabs button{flex:1;padding:13px;border:none;background:none;font:inherit;font-size:12px;letter-spacing:2px;text-transform:uppercase;font-weight:600;cursor:pointer;color:var(--mut);border-bottom:2px solid transparent}
 .tabs button.on{color:var(--ink);border-color:var(--gold)}
 .orderbox{border:1px solid var(--line);padding:14px;margin-top:10px;font-size:14px}
-/* hover-zoom: magnifier on product photos (desktop mouse only) */
+/* premium-zoom: magnifier lens on detail photo, simple hover on cards */
 .ph,.bigph{overflow:hidden}
+.ph img{transition:transform .5s cubic-bezier(.2,.6,.2,1);will-change:transform}
 @media(hover:hover) and (pointer:fine){
-.ph img,.bigph img{transition:transform .45s ease;will-change:transform}
-.ph:hover img,.bigph:hover img{transform:scale(1.8)}
+.ph:hover img{transform:scale(1.35)}
+.bigph{cursor:zoom-in}
 }
-/* hold-zoom: press & hold detail photo to zoom (touch) */
-.bigph img{transition:transform .25s ease;will-change:transform;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
-.bigph.hold-zoom img{transform:scale(2)}
+.bigph{touch-action:pan-y}
+.bigph img{will-change:transform;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;pointer-events:none}
+.bigph.zoomed{cursor:grab}
+.bigph.zoomed:active{cursor:grabbing}
+.zoom-ring{position:absolute;width:96px;height:96px;border:1.5px solid rgba(255,255,255,.95);border-radius:50%;box-shadow:0 4px 24px rgba(0,0,0,.28),inset 0 0 0 1px rgba(0,0,0,.08);pointer-events:none;opacity:0;transition:opacity .25s;z-index:3;transform:translate(-50%,-50%)}
+.bigph.lens-on .zoom-ring{opacity:1}
+.zoom-hint{position:absolute;right:12px;bottom:12px;z-index:3;background:rgba(20,20,20,.72);color:#f5efe4;font-size:10px;letter-spacing:1.6px;text-transform:uppercase;font-weight:600;padding:7px 12px;border-radius:20px;pointer-events:none;font-family:'Inter',system-ui,sans-serif}
+.zoom-hint .ht{display:none}
+@media(hover:none){.zoom-hint .hd{display:none}.zoom-hint .ht{display:inline}}
 @media(max-width:860px){
 .hnav{display:none}
 header{grid-template-columns:auto 1fr auto;padding:12px 14px}
@@ -352,12 +359,12 @@ function openDetail(id){cur=P.find(p=>p.id===id);curSize=cur.size.split(" / ")[0
  $("detailPanel").innerHTML=`
  <div class="top"><button class="brand" onclick="goHome()" style="display:flex;align-items:center;gap:8px"><span class="logo" style="width:34px;height:34px;font-size:18px">T</span><b style="font-family:Georgia,serif">Taiyeba Boutique</b></button>
  <button class="x" onclick="closeSheet('detailSheet')">✕</button></div>
- <div class="bigph" style="background:linear-gradient(150deg,${cur.c1},${cur.c2})" onclick="openViewer()" title="Tap photo to view bigger">${cur.img?`<img src="${cur.img}" alt="${esc(cur.name)}" onerror="this.remove()">`:cur.name[0]}${cur.sample===false?"":'<span class="badge">Sample</span>'}</div>
+ <div class="bigph premium-zoom" style="background:linear-gradient(150deg,${cur.c1},${cur.c2})" onclick="openViewer()" title="Hover or pinch to zoom · Tap for full-screen">${cur.img?`<img src="${cur.img}" alt="${esc(cur.name)}" draggable="false" onerror="this.remove()">`:cur.name[0]}${cur.sample===false?"":'<span class="badge">Sample</span>'}<span class="zoom-ring"></span><span class="zoom-hint"><span class="hd">Hover to zoom · Click for full-screen</span><span class="ht">Pinch to zoom · Tap for full-screen</span></span></div>
  <div class="pad">
   <h2 style="font-family:Georgia,serif">${cur.name}</h2>
   <div class="code">Product Code: ${cur.code} · ${cur.cat}</div>
   <div style="margin:8px 0"><span class="bigprice">${money(cur.price)}</span>${cur.old?`<span class="old">${money(cur.old)}</span>`:""}</div>${cur.stock!==undefined&&cur.stock!==null&&+cur.stock<=0?'<div style="color:#b3261e;font-weight:700">Out of Stock</div>':""}
-  <div style="font-size:13px;color:#8a6a72">Tap photo for full-screen · Press &amp; hold photo to zoom</div>
+  <div style="font-size:13px;color:#8a6a72">Hover / pinch to zoom · Tap for full-screen</div>
   <h3 style="margin-top:16px">Size</h3><div class="sizes">${sizes}</div>
   <h3 style="margin-top:8px">Fabric Quality Details</h3>
   <table class="q">
@@ -795,58 +802,135 @@ async function deleteProduct(id){
  }catch(e){toast("Could not delete. Admin permission may not be set up yet.")}
 }
 
-// hover-zoom: transform-origin follows cursor (desktop mouse only)
+// premium-zoom: magnifier lens (desktop) + pinch / double-tap / press-hold (touch) on detail photo
 (function(){
- if(!window.matchMedia||!matchMedia('(hover:hover) and (pointer:fine)').matches)return;
- function box(t){return t.closest?t.closest('.ph,.bigph'):null}
+ var box=null,img=null,ring=null,raf=null;
+ var curS=1,tgtS=1,curX=50,tgtX=50,curY=50,tgtY=50;
+ var fine=window.matchMedia&&matchMedia('(hover:hover) and (pointer:fine)').matches;
+ var mode=null; // 'hold' | 'pinch' | 'pan'
+ var holdTimer=null,startT=0,sx=0,sy=0,moved=false,holdZoomed=false;
+ var pinchDist=0,pinchScale=1,lastTapT=0,viewerTimer=null,suppressClickUntil=0;
+ function clamp(v,a,b){return Math.min(b,Math.max(a,v))}
+ function ensure(b){
+  if(box===b&&img&&img.isConnected)return true;
+  box=b;img=b?b.querySelector('img'):null;ring=b?b.querySelector('.zoom-ring'):null;
+  curS=tgtS=1;curX=tgtX=50;curY=tgtY=50;mode=null;holdZoomed=false;
+  return !!img;
+ }
+ function originAt(cx,cy){var r=box.getBoundingClientRect();
+  tgtX=clamp((cx-r.left)/r.width*100,0,100);
+  tgtY=clamp((cy-r.top)/r.height*100,0,100);
+  if(ring){ring.style.left=(cx-r.left)+'px';ring.style.top=(cy-r.top)+'px';}}
+ function loop(){
+  raf=null;
+  if(!box||!img||!img.isConnected)return;
+  var k=0.2; // lerp factor: smooth, no jitter
+  curS+=(tgtS-curS)*k;curX+=(tgtX-curX)*k;curY+=(tgtY-curY)*k;
+  if(Math.abs(tgtS-curS)<0.002)curS=tgtS;
+  if(Math.abs(tgtX-curX)<0.05)curX=tgtX;
+  if(Math.abs(tgtY-curY)<0.05)curY=tgtY;
+  img.style.transformOrigin=curX.toFixed(2)+'% '+curY.toFixed(2)+'%';
+  img.style.transform='scale('+curS.toFixed(3)+')';
+  box.classList.toggle('zoomed',tgtS>1.05);
+  if(curS!==tgtS||curX!==tgtX||curY!==tgtY)raf=requestAnimationFrame(loop);
+ }
+ function kick(){if(!raf)raf=requestAnimationFrame(loop)}
+ function setZoom(s,cx,cy){tgtS=clamp(s,1,4);if(cx!==undefined)originAt(cx,cy);kick()}
+
+ /* desktop: magnifier lens following cursor; cards keep simple hover */
  document.addEventListener('mousemove',function(e){
-  var b=box(e.target);if(!b)return;
-  var img=b.querySelector('img');if(!img)return;
-  var r=b.getBoundingClientRect();
-  var x=((e.clientX-r.left)/r.width*100).toFixed(1);
-  var y=((e.clientY-r.top)/r.height*100).toFixed(1);
-  img.style.transformOrigin=x+'% '+y+'%';
+  var b=e.target.closest?e.target.closest('.bigph,.ph'):null;
+  if(!b)return;
+  if(b.classList.contains('ph')){ // card: origin follow only, CSS scales
+   var im=b.querySelector('img');if(!im)return;
+   var r=b.getBoundingClientRect();
+   im.style.transformOrigin=clamp((e.clientX-r.left)/r.width*100,0,100)+'% '+clamp((e.clientY-r.top)/r.height*100,0,100)+'%';
+   return;
+  }
+  if(!fine||!ensure(b))return;
+  b.classList.add('lens-on');
+  setZoom(2.5,e.clientX,e.clientY);
  },{passive:true});
  document.addEventListener('mouseout',function(e){
-  var b=box(e.target);if(!b)return;
-  if(b.contains(e.relatedTarget))return;
-  var img=b.querySelector('img');if(img)img.style.transformOrigin='50% 50%';
+  var b=e.target.closest?e.target.closest('.bigph'):null;
+  if(!b||b.contains(e.relatedTarget))return;
+  b.classList.remove('lens-on');
+  if(box===b&&mode===null)setZoom(1);
  },{passive:true});
-})();
 
-// hold-zoom: press & hold detail photo zooms at finger, drag pans, release resets; quick tap opens viewer
-(function(){
- var box=null,img=null,timer=null,startT=0,sx=0,sy=0,zoomed=false,suppressClickUntil=0;
- function origin(t){var r=box.getBoundingClientRect();
-  var x=Math.min(100,Math.max(0,(t.clientX-r.left)/r.width*100));
-  var y=Math.min(100,Math.max(0,(t.clientY-r.top)/r.height*100));
-  img.style.transformOrigin=x.toFixed(1)+'% '+y.toFixed(1)+'%';}
- function reset(){if(timer){clearTimeout(timer);timer=null}
-  if(box)box.classList.remove('hold-zoom');
-  if(img)img.style.transformOrigin='50% 50%';
-  box=null;img=null;zoomed=false;}
+ /* touch: pinch 1x-4x, pan while zoomed, double-tap toggle, press-hold fallback, tap = full-screen */
+ function dist(a,b){return Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)}
  document.addEventListener('touchstart',function(e){
   var b=e.target.closest?e.target.closest('.bigph'):null;
-  if(!b||e.touches.length!==1)return;
-  var im=b.querySelector('img');if(!im)return;
-  box=b;img=im;zoomed=false;startT=Date.now();
-  sx=e.touches[0].clientX;sy=e.touches[0].clientY;
-  var t=e.touches[0];
-  timer=setTimeout(function(){if(box&&img){origin(t);box.classList.add('hold-zoom');zoomed=true;}},180);
- },{passive:true});
+  if(!b||!ensure(b))return;
+  if(e.touches.length===2){
+   if(holdTimer){clearTimeout(holdTimer);holdTimer=null}
+   mode='pinch';holdZoomed=false;
+   pinchDist=dist(e.touches[0],e.touches[1]);pinchScale=tgtS;
+   originAt((e.touches[0].clientX+e.touches[1].clientX)/2,(e.touches[0].clientY+e.touches[1].clientY)/2);
+   e.preventDefault();
+  }else if(e.touches.length===1){
+   var t=e.touches[0];startT=Date.now();sx=t.clientX;sy=t.clientY;moved=false;
+   if(tgtS>1.05){mode='pan';originAt(t.clientX,t.clientY);kick();}
+   else{
+    mode=null;
+    holdTimer=setTimeout(function(){mode='hold';holdZoomed=true;setZoom(2.5,sx,sy);},220);
+   }
+  }
+ },{passive:false});
  document.addEventListener('touchmove',function(e){
   if(!box||!img)return;
-  var t=e.touches[0];if(!t)return;
-  if(zoomed){e.preventDefault();origin(t);}
-  else if(Math.hypot(t.clientX-sx,t.clientY-sy)>12){reset();}
+  if(mode==='pinch'&&e.touches.length===2){
+   e.preventDefault();
+   var d=dist(e.touches[0],e.touches[1]);
+   setZoom(pinchScale*d/Math.max(pinchDist,1),
+    (e.touches[0].clientX+e.touches[1].clientX)/2,(e.touches[0].clientY+e.touches[1].clientY)/2);
+  }else if(e.touches.length===1){
+   var t=e.touches[0];
+   if(mode==='hold'||mode==='pan'){e.preventDefault();originAt(t.clientX,t.clientY);kick();}
+   else if(Math.hypot(t.clientX-sx,t.clientY-sy)>12){
+    moved=true;
+    if(holdTimer){clearTimeout(holdTimer);holdTimer=null}
+    if(viewerTimer){clearTimeout(viewerTimer);viewerTimer=null;lastTapT=0}
+   }
+  }
  },{passive:false});
- function end(e){
+ function touchEnd(e){
   if(!box)return;
-  if(zoomed){suppressClickUntil=Date.now()+500;e.preventDefault();}
-  reset();
+  if(holdTimer){clearTimeout(holdTimer);holdTimer=null}
+  if(e.touches.length>0)return; // fingers still down (pinch -> pan transition)
+  var wasMode=mode;mode=null;
+  if(wasMode==='hold'&&holdZoomed){ // press-hold fallback: release resets
+   holdZoomed=false;suppressClickUntil=Date.now()+600;e.preventDefault();setZoom(1);return;
+  }
+  if(wasMode==='pinch'){suppressClickUntil=Date.now()+600;e.preventDefault();return;} // keep pinch zoom
+  if(wasMode==='pan'){suppressClickUntil=Date.now()+600;e.preventDefault();return;} // keep zoom, no viewer
+  // quick tap: wait briefly to tell single tap (full-screen) from double tap (zoom toggle)
+  var dt=Date.now()-startT;
+  if(!moved&&dt<300){
+   e.preventDefault();suppressClickUntil=Date.now()+700;
+   var now=Date.now();
+   if(now-lastTapT<340){
+    lastTapT=0;
+    if(viewerTimer){clearTimeout(viewerTimer);viewerTimer=null}
+    setZoom(tgtS>1.05?1:2.5,sx,sy);
+   }else{
+    lastTapT=now;
+    if(tgtS<=1.05){
+     viewerTimer=setTimeout(function(){viewerTimer=null;lastTapT=0;openViewer();},320);
+    }
+   }
+  }
  }
- document.addEventListener('touchend',end,{passive:false});
- document.addEventListener('touchcancel',end,{passive:false});
+ document.addEventListener('touchend',touchEnd,{passive:false});
+ document.addEventListener('touchcancel',function(e){
+  if(holdTimer){clearTimeout(holdTimer);holdTimer=null}
+  if(mode==='hold'){holdZoomed=false;setZoom(1)}
+  mode=null;
+ },{passive:true});
+ document.addEventListener('gesturestart',function(e){
+  if(e.target.closest&&e.target.closest('.bigph'))e.preventDefault();
+ });
  document.addEventListener('click',function(e){
   if(Date.now()<suppressClickUntil&&e.target.closest&&e.target.closest('.bigph')){
    e.preventDefault();e.stopPropagation();}
