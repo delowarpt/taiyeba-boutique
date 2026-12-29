@@ -382,6 +382,28 @@ body{font-family:'Hind Siliguri','Inter',system-ui,-apple-system,'Segoe UI',Robo
 .hero p,.story p,.sv p,.wa-in p,footer p,.fline{line-height:1.75}
 .quickadd{font-size:13px}
 @media(max-width:640px){.hnav{display:none}.iconbtn{font-size:12.5px;padding:8px 6px}}
+
+/* ===== Photo centering + standard size (user request) ===== */
+html,body{overflow-x:hidden}
+.sheet{overflow-x:hidden}
+.panel{width:min(760px,100%);margin-left:auto;margin-right:auto}
+#detailPanel .pad{max-width:680px;margin:0 auto;width:100%}
+#detailPanel .bigph{width:min(520px,100%);aspect-ratio:3/4;margin:22px auto 6px;border-radius:18px;box-shadow:0 18px 44px rgba(92,18,38,.16)}
+#detailPanel .bigph img,.ph img,.tile img,.story img#storyImg{object-fit:cover;object-position:center center;transform-origin:center center}
+.ph{aspect-ratio:3/4;width:100%}
+.tile{aspect-ratio:3/4}
+.viewer .stage{inset:0;padding:64px 16px 24px;display:flex;align-items:center;justify-content:center}
+.viewer .img{width:min(92vw,520px,calc((100dvh - 112px)*0.75));max-height:calc(100dvh - 112px);aspect-ratio:3/4;margin:auto;transform-origin:center center;border-radius:14px}
+.viewer .img img{object-fit:cover;object-position:center center}
+#detailPanel h2,#detailPanel .code,#detailPanel .bigprice{text-align:center}
+#detailPanel .pad>div{text-align:center}
+#detailPanel .sizes{justify-content:center}
+#detailPanel .grid{justify-items:stretch}
+@media(max-width:640px){
+ #detailPanel .bigph{width:min(92vw,420px);margin-top:16px}
+ .viewer .img{width:min(94vw,calc((100dvh - 104px)*0.75))}
+ .viewer .stage{padding:60px 10px 18px}
+}
 </style>
 </head>
 <body>
