@@ -130,7 +130,9 @@ footer{background:#fff;border-top:2px solid var(--gold);text-align:center;paddin
 
 <script>
 const WA_NUMBER = ""; // owner: put WhatsApp number here, e.g. "8801XXXXXXXXX"
-const P = [
+const SUPABASE_URL = "https://ovhqwotqjhdazxxmmdiz.supabase.co";
+const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im92aHF3b3RxamhkYXp4eG1tZGl6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTg1NDE5ODAsImV4cCI6MjExNDExNzk4MH0.E273CXpypxasKeMMnSzWuNCcqovZ1gPBxfXYY8Svwpc";
+let P = [
 {id:1,name:"White-Green Jamdani Saree",cat:"Saree",code:"TB-SR-001",price:2850,old:3400,fabric:"Jamdani",quality:"Premium",work:"Hand-woven motif",measure:"12 hand (haat)",blouse:"Blouse piece included",care:"Dry wash only",size:"Free Size",c1:"#0b5136",c2:"#2e8b6e"},
 {id:2,name:"Sky Blue Jamdani Saree",cat:"Saree",code:"TB-SR-002",price:2650,old:3100,fabric:"Jamdani",quality:"Premium",work:"Hand-woven motif",measure:"12 hand (haat)",blouse:"Blouse piece included",care:"Dry wash only",size:"Free Size",c1:"#3a7ca5",c2:"#8fc7e8"},
 {id:3,name:"Maroon Silk Saree",cat:"Saree",code:"TB-SR-003",price:3200,old:3800,fabric:"Silk",quality:"Premium",work:"Golden zari border",measure:"12 hand (haat)",blouse:"Blouse piece included",care:"Dry wash only",size:"Free Size",c1:"#6d1220",c2:"#a83246"},
@@ -156,10 +158,10 @@ function toast(m){const t=$("toast");t.textContent=m;t.classList.add("show");set
 function cats(){const names=["All","Saree","Three-Piece","Two-Piece","Burqa"];
  $("cats").innerHTML=names.map(n=>{const c=n==="All"?P.length:P.filter(p=>p.cat===n).length;
  return `<button class="${cat===n?'on':''}" onclick="cat='${n}';render()">${n} (${c})</button>`}).join("")}
-function card(p){return `<article class="card" onclick="openDetail(${p.id})">
- <div class="ph" style="background:linear-gradient(150deg,${p.c1},${p.c2})"><span class="badge">Sample</span><span class="cod">COD</span>${p.name[0]}</div>
+function card(p){const out=p.stock!==undefined&&p.stock!==null&&+p.stock<=0;return `<article class="card" onclick="openDetail(${p.id})">
+ <div class="ph" style="background:linear-gradient(150deg,${p.c1},${p.c2});${out?'filter:grayscale(1);opacity:.75':''}">${p.sample===false?'':'<span class="badge">Sample</span>'}<span class="cod">${out?'Out of Stock':'COD'}</span>${p.name[0]}</div>
  <div class="info"><h3>${p.name}</h3><div class="fabric">Fabric: ${p.fabric} · ${p.quality}</div>
- <span class="price">${money(p.price)}</span><span class="old">${money(p.old)}</span>
+ <span class="price">${money(p.price)}</span>${p.old?`<span class="old">${money(p.old)}</span>`:""}${p.stock!==undefined&&p.stock!==null&&+p.stock<=0?'<div style="color:#b3261e;font-weight:700;font-size:13px">Out of Stock</div>':""}
  <div class="code">${p.code}</div></div></article>`}
 function render(){cats();const q=$("q").value.trim().toLowerCase();
  const list=P.filter(p=>(cat==="All"||p.cat===cat)&&(!q||p.name.toLowerCase().includes(q)||p.code.toLowerCase().includes(q)));
@@ -174,11 +176,11 @@ function openDetail(id){cur=P.find(p=>p.id===id);curSize=cur.size.split(" / ")[0
  $("detailPanel").innerHTML=`
  <div class="top"><button class="brand" onclick="goHome()" style="display:flex;align-items:center;gap:8px"><span class="logo" style="width:34px;height:34px;font-size:18px">T</span><b style="font-family:Georgia,serif">Taiyeba Boutique</b></button>
  <button class="x" onclick="closeSheet('detailSheet')">✕</button></div>
- <div class="bigph" style="background:linear-gradient(150deg,${cur.c1},${cur.c2})" onclick="openViewer()" title="Tap photo to view bigger">${cur.name[0]}<span class="badge">Sample</span></div>
+ <div class="bigph" style="background:linear-gradient(150deg,${cur.c1},${cur.c2})" onclick="openViewer()" title="Tap photo to view bigger">${cur.name[0]}${cur.sample===false?"":'<span class="badge">Sample</span>'}</div>
  <div class="pad">
   <h2 style="font-family:Georgia,serif">${cur.name}</h2>
   <div class="code">Product Code: ${cur.code} · ${cur.cat}</div>
-  <div style="margin:8px 0"><span class="bigprice">${money(cur.price)}</span><span class="old">${money(cur.old)}</span></div>
+  <div style="margin:8px 0"><span class="bigprice">${money(cur.price)}</span>${cur.old?`<span class="old">${money(cur.old)}</span>`:""}</div>${cur.stock!==undefined&&cur.stock!==null&&+cur.stock<=0?'<div style="color:#b3261e;font-weight:700">Out of Stock</div>':""}
   <div style="font-size:13px;color:#8a6a72">Tap the photo to view full-screen &amp; zoom</div>
   <h3 style="margin-top:16px">Size</h3><div class="sizes">${sizes}</div>
   <h3 style="margin-top:8px">Fabric Quality Details</h3>
@@ -190,14 +192,15 @@ function openDetail(id){cur=P.find(p=>p.id===id);curSize=cur.size.split(" / ")[0
    ${cur.cat==="Saree"?`<tr><td>Blouse Piece</td><td>${cur.blouse}</td></tr>`:""}
    <tr><td>Care</td><td>${cur.care}</td></tr>
   </table>
+  ${cur.stock!==undefined&&cur.stock!==null&&+cur.stock<=0?'<button class="btn" disabled style="opacity:.55">Out of Stock</button>':`
   <button class="btn gold" onclick="addCart(true)">Order Now — Cash on Delivery</button>
   <button class="btn rose" onclick="addCart(false)">Add to Bag</button>
-  <button class="btn wa" onclick="waOrder()">WhatsApp Order</button>
+  <button class="btn wa" onclick="waOrder()">WhatsApp Order</button>`}
   <h2 class="sec">More Products</h2>
   <div class="grid">${more.map(card).join("")}</div>
  </div>`;
  openSheet("detailSheet")}
-function addCart(checkout){const ex=cart.find(i=>i.id===cur.id&&i.size===curSize);
+function addCart(checkout){if(cur.stock!==undefined&&cur.stock!==null&&+cur.stock<=0){toast("Out of Stock");return}const ex=cart.find(i=>i.id===cur.id&&i.size===curSize);
  if(ex)ex.qty++;else cart.push({id:cur.id,size:curSize,qty:1});
  $("cartCount").textContent=cart.reduce((a,i)=>a+i.qty,0);
  if(checkout){closeSheet("detailSheet");openCart()}else toast("Added to bag ✓")}
@@ -228,9 +231,30 @@ function openCart(){const sub=cart.reduce((a,i)=>a+P.find(p=>p.id===i.id).price*
  </div>`;
  openSheet("cartSheet")}
 function updTotal(sub){const d=+$("fArea").value;$("dCharge").textContent=money(d);$("gTotal").textContent=money(sub+d)}
-function placeOrder(e){e.preventDefault();
- toast("Order received ✓ We will call you to confirm. Total: "+$("gTotal").textContent);
- cart=[];$("cartCount").textContent=0;closeSheet("cartSheet");goHome();return false}
+async function placeOrder(e){e.preventDefault();
+ const sub=cart.reduce((a,i)=>a+P.find(p=>p.id===i.id).price*i.qty,0);
+ const delivery=+$("fArea").value;
+ const payload={customer_name:$("fName").value.trim(),phone:$("fPhone").value.trim(),
+  address:$("fAddr").value.trim(),
+  area:delivery===60?"Inside Dhaka":"Outside Dhaka",
+  items:cart.map(i=>{const p=P.find(x=>x.id===i.id);
+   return {code:p.code,name:p.name,price:p.price,qty:i.qty,size:i.size}}),
+  subtotal:sub,delivery_charge:delivery,total:sub+delivery};
+ const btn=e.target.querySelector('button[type="submit"]');
+ if(btn){btn.disabled=true;btn.textContent="Sending order..."}
+ try{
+  const r=await fetch(SUPABASE_URL+"/rest/v1/orders",{method:"POST",
+   headers:{apikey:SUPABASE_ANON_KEY,Authorization:"Bearer "+SUPABASE_ANON_KEY,
+    "Content-Type":"application/json",Prefer:"return=minimal"},
+   body:JSON.stringify(payload)});
+  if(!r.ok)throw new Error("HTTP "+r.status);
+  toast("Order received ✓ We will call you to confirm. Total: "+money(payload.total));
+  cart=[];$("cartCount").textContent=0;closeSheet("cartSheet");goHome();
+ }catch(err){
+  toast("Sorry, the order could not be sent. Please check your internet and try again.");
+  if(btn){btn.disabled=false;btn.textContent="Confirm Order — Cash on Delivery"}
+ }
+ return false}
 function waCart(){if(!WA_NUMBER){toast("WhatsApp number coming soon");return}
  const items=cart.map(i=>{const p=P.find(x=>x.id===i.id);return `${p.name} (${p.code}) Size ${i.size} × ${i.qty}`}).join("\n");
  window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent("Assalamu Alaikum, I want to order:\n"+items)}`,"_blank")}
@@ -255,6 +279,24 @@ const endP=e=>{pointers.delete(e.pointerId);if(scale<=1){scale=1;tx=0;ty=0;apply
 stage.addEventListener("pointerup",endP);stage.addEventListener("pointercancel",endP);
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeViewer();closeSheet("detailSheet");closeSheet("cartSheet")}});
 render();
+const GRADS=[["#0b5136","#2e8b6e"],["#93335f","#d16a9c"],["#31517d","#6d90bd"],["#8a4b2a","#d19a5b"],["#5b3a8e","#9a7bc8"],["#1c1c22","#454552"],["#b3541e","#e08a4c"]];
+async function loadProducts(){
+ try{
+  const r=await fetch(SUPABASE_URL+"/rest/v1/products?select=*&order=id",
+   {headers:{apikey:SUPABASE_ANON_KEY,Authorization:"Bearer "+SUPABASE_ANON_KEY}});
+  if(!r.ok)return;
+  const rows=await r.json();
+  if(!Array.isArray(rows)||!rows.length)return;
+  P=rows.map((row,i)=>({id:row.id,code:row.code,name:row.name,cat:row.category,
+   price:row.price,old:row.old_price,stock:row.stock,
+   size:row.sizes||"Free Size",fabric:row.fabric||"—",quality:row.quality||"—",
+   work:row.work||"—",measure:row.length||"—",blouse:"—",care:row.care||"—",
+   description:row.description||"",sample:row.is_sample!==false,
+   c1:GRADS[i%GRADS.length][0],c2:GRADS[i%GRADS.length][1]}));
+  render();
+ }catch(err){/* keep built-in samples */}
+}
+loadProducts();
 </script>
 </body>
 </html>
