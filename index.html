@@ -46,7 +46,7 @@ h2.sec{font-family:Georgia,serif;margin:18px 0 12px}
 .card{background:var(--card);border:1px solid #f0ddd8;border-radius:12px;overflow:hidden;cursor:pointer;box-shadow:0 2px 8px rgba(183,110,121,.08);transition:transform .15s}
 .card:hover{transform:translateY(-3px)}
 .ph{aspect-ratio:3/4;display:flex;align-items:center;justify-content:center;position:relative;color:rgba(255,255,255,.92);font-family:Georgia,serif;font-size:64px}
-.ph::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(45deg,rgba(255,255,255,.10) 0 8px,transparent 8px 16px)}
+.ph img,.bigph img{position:absolute;z-index:0;inset:0;width:100%;height:100%;object-fit:cover}.viewer .img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:8px}.ph::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(45deg,rgba(255,255,255,.10) 0 8px,transparent 8px 16px)}
 .badge{position:absolute;top:8px;left:8px;background:var(--gold);color:#fff;font-size:11px;font-weight:700;padding:3px 9px;border-radius:12px;z-index:2}
 .cod{position:absolute;top:8px;right:8px;background:var(--green);color:#fff;font-size:10px;font-weight:700;padding:3px 8px;border-radius:12px;z-index:2}
 .card .info{padding:10px 12px}
@@ -149,23 +149,23 @@ const WA_NUMBER = ""; // owner: put WhatsApp number here, e.g. "8801XXXXXXXXX"
 const SUPABASE_URL = "https://ovhqwotqjhdazxxmmdiz.supabase.co";
 const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im92aHF3b3RxamhkYXp4eG1tZGl6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTg1NDE5ODAsImV4cCI6MjExNDExNzk4MH0.E273CXpypxasKeMMnSzWuNCcqovZ1gPBxfXYY8Svwpc";
 let P = [
-{id:1,name:"White-Green Jamdani Saree",cat:"Saree",code:"TB-SR-001",price:2850,old:3400,fabric:"Jamdani",quality:"Premium",work:"Hand-woven motif",measure:"12 hand (haat)",blouse:"Blouse piece included",care:"Dry wash only",size:"Free Size",c1:"#0b5136",c2:"#2e8b6e"},
-{id:2,name:"Sky Blue Jamdani Saree",cat:"Saree",code:"TB-SR-002",price:2650,old:3100,fabric:"Jamdani",quality:"Premium",work:"Hand-woven motif",measure:"12 hand (haat)",blouse:"Blouse piece included",care:"Dry wash only",size:"Free Size",c1:"#3a7ca5",c2:"#8fc7e8"},
-{id:3,name:"Maroon Silk Saree",cat:"Saree",code:"TB-SR-003",price:3200,old:3800,fabric:"Silk",quality:"Premium",work:"Golden zari border",measure:"12 hand (haat)",blouse:"Blouse piece included",care:"Dry wash only",size:"Free Size",c1:"#6d1220",c2:"#a83246"},
-{id:4,name:"Pink Silk Saree",cat:"Saree",code:"TB-SR-004",price:2950,old:3500,fabric:"Silk",quality:"Premium",work:"Zari work",measure:"12 hand (haat)",blouse:"Blouse piece included",care:"Dry wash only",size:"Free Size",c1:"#c25e7e",c2:"#eda9bd"},
-{id:5,name:"Green Half Silk Saree",cat:"Saree",code:"TB-SR-005",price:1650,old:1950,fabric:"Half Silk",quality:"Good quality",work:"Printed motif",measure:"12 hand (haat)",blouse:"Blouse piece included",care:"Gentle wash",size:"Free Size",c1:"#1d6b4f",c2:"#5fae8d"},
-{id:6,name:"Zamzam Cotton Three-Piece",cat:"Three-Piece",code:"TB-TP-006",price:1450,old:1750,fabric:"Cotton",quality:"Premium",work:"Digital print",measure:"Kamiz length 46 inch",blouse:"—",care:"Gentle wash",size:"S / M / L / XL",c1:"#8a4b2a",c2:"#d19a5b"},
-{id:7,name:"Batik Three-Piece",cat:"Three-Piece",code:"TB-TP-007",price:1250,old:1500,fabric:"Cotton Batik",quality:"Good quality",work:"Hand batik",measure:"Kamiz length 45 inch",blouse:"—",care:"Gentle wash",size:"S / M / L / XL",c1:"#5b3a8e",c2:"#9a7bc8"},
-{id:8,name:"Georgette Party Three-Piece",cat:"Three-Piece",code:"TB-TP-008",price:2450,old:2900,fabric:"Georgette",quality:"Premium",work:"Embroidery",measure:"Kamiz length 48 inch",blouse:"—",care:"Dry wash only",size:"S / M / L / XL",c1:"#93335f",c2:"#d16a9c"},
-{id:9,name:"Lawn Printed Three-Piece",cat:"Three-Piece",code:"TB-TP-009",price:1350,old:1600,fabric:"Lawn Cotton",quality:"Good quality",work:"Floral print",measure:"Kamiz length 46 inch",blouse:"—",care:"Gentle wash",size:"S / M / L / XL",c1:"#2a7f7f",c2:"#6fc2c2"},
-{id:10,name:"Embroidered Cotton Three-Piece",cat:"Three-Piece",code:"TB-TP-010",price:1850,old:2200,fabric:"Cotton",quality:"Premium",work:"Neck embroidery",measure:"Kamiz length 46 inch",blouse:"—",care:"Gentle wash",size:"S / M / L / XL",c1:"#b3541e",c2:"#e08a4c"},
-{id:11,name:"Silk Three-Piece Set",cat:"Three-Piece",code:"TB-TP-011",price:2650,old:3100,fabric:"Silk",quality:"Premium",work:"Zari embroidery",measure:"Kamiz length 48 inch",blouse:"—",care:"Dry wash only",size:"S / M / L / XL",c1:"#7a1f3d",c2:"#b84a6e"},
-{id:12,name:"Cotton Two-Piece Set",cat:"Two-Piece",code:"TB-TW-012",price:1250,old:1450,fabric:"Cotton",quality:"Good quality",work:"Printed",measure:"Kamiz length 44 inch",blouse:"—",care:"Gentle wash",size:"S / M / L / XL",c1:"#4a6b2a",c2:"#8fb45e"},
-{id:13,name:"Co-ord Two-Piece Set",cat:"Two-Piece",code:"TB-TW-013",price:1550,old:1850,fabric:"Crepe",quality:"Premium",work:"Solid with lace",measure:"Kamiz length 45 inch",blouse:"—",care:"Gentle wash",size:"S / M / L / XL",c1:"#31517d",c2:"#6d90bd"},
-{id:14,name:"Printed Two-Piece Set",cat:"Two-Piece",code:"TB-TW-014",price:1150,old:1350,fabric:"Cotton",quality:"Good quality",work:"Floral print",measure:"Kamiz length 44 inch",blouse:"—",care:"Gentle wash",size:"S / M / L / XL",c1:"#a03d63",c2:"#d97ba3"},
-{id:15,name:"Black Abaya Burqa",cat:"Burqa",code:"TB-BR-015",price:1850,old:2200,fabric:"Nida",quality:"Premium",work:"Stone work on sleeve",measure:"Length 52 / 54 / 56",blouse:"—",care:"Gentle wash",size:"52 / 54 / 56",c1:"#1c1c22",c2:"#454552"},
-{id:16,name:"Niqab Burqa Set",cat:"Burqa",code:"TB-BR-016",price:1650,old:1950,fabric:"Cherry Georgette",quality:"Good quality",work:"Plain, with niqab",measure:"Length 52 / 54 / 56",blouse:"—",care:"Gentle wash",size:"52 / 54 / 56",c1:"#3d2c4e",c2:"#6e568c"},
-{id:17,name:"Embroidery Abaya Burqa",cat:"Burqa",code:"TB-BR-017",price:2450,old:2850,fabric:"Nida",quality:"Premium",work:"Front embroidery",measure:"Length 52 / 54 / 56",blouse:"—",care:"Dry wash only",size:"52 / 54 / 56",c1:"#5e2434",c2:"#96506a"}
+{id:1,name:"White-Green Jamdani Saree",cat:"Saree",code:"TB-SR-001",price:2850,old:3400,fabric:"Jamdani",quality:"Premium",work:"Hand-woven motif",measure:"12 hand (haat)",blouse:"Blouse piece included",care:"Dry wash only",size:"Free Size",img:"https://www.indiansilkhouseagencies.com/cdn/shop/files/8500000145616X9-2.jpg?v=1757593951&width=400",c1:"#0b5136",c2:"#2e8b6e"},
+{id:2,name:"Sky Blue Jamdani Saree",cat:"Saree",code:"TB-SR-002",price:2650,old:3100,fabric:"Jamdani",quality:"Premium",work:"Hand-woven motif",measure:"12 hand (haat)",blouse:"Blouse piece included",care:"Dry wash only",size:"Free Size",img:"https://praagneek.com/cdn/shop/files/resham_jamdani_sky_blue_saree_720x.png?v=1769108439",c1:"#3a7ca5",c2:"#8fc7e8"},
+{id:3,name:"Maroon Silk Saree",cat:"Saree",code:"TB-SR-003",price:3200,old:3800,fabric:"Silk",quality:"Premium",work:"Golden zari border",measure:"12 hand (haat)",blouse:"Blouse piece included",care:"Dry wash only",size:"Free Size",img:"https://cdn.shopify.com/s/files/1/0830/3725/8042/files/8300000142246S3-1_400x.jpg?v=1753082963",c1:"#6d1220",c2:"#a83246"},
+{id:4,name:"Pink Silk Saree",cat:"Saree",code:"TB-SR-004",price:2950,old:3500,fabric:"Silk",quality:"Premium",work:"Zari work",measure:"12 hand (haat)",blouse:"Blouse piece included",care:"Dry wash only",size:"Free Size",img:"https://indiansilkhouseagencies.com/cdn/shop/files/8300000759727O6-2.jpg?v=1739873872&width=700",c1:"#c25e7e",c2:"#eda9bd"},
+{id:5,name:"Green Half Silk Saree",cat:"Saree",code:"TB-SR-005",price:1650,old:1950,fabric:"Half Silk",quality:"Good quality",work:"Printed motif",measure:"12 hand (haat)",blouse:"Blouse piece included",care:"Gentle wash",size:"Free Size",img:"https://www.kalyansilks.com/cdn/shop/files/1_d4f68695-a73f-4d00-87f3-799878c1bcf5.jpg?v=1773032500&width=1792",c1:"#1d6b4f",c2:"#5fae8d"},
+{id:6,name:"Zamzam Cotton Three-Piece",cat:"Three-Piece",code:"TB-TP-006",price:1450,old:1750,fabric:"Cotton",quality:"Premium",work:"Digital print",measure:"Kamiz length 46 inch",blouse:"—",care:"Gentle wash",size:"S / M / L / XL",img:"https://jijibai.com/cdn/shop/files/DSC_1502copy2.jpg?v=1791795003&width=500",c1:"#8a4b2a",c2:"#d19a5b"},
+{id:7,name:"Batik Three-Piece",cat:"Three-Piece",code:"TB-TP-007",price:1250,old:1500,fabric:"Cotton Batik",quality:"Good quality",work:"Hand batik",measure:"Kamiz length 45 inch",blouse:"—",care:"Gentle wash",size:"S / M / L / XL",img:"https://samaayajaipur.com/wp-content/uploads/2026/12/703E-Dusty-Rose-Mauve-Pink-Georgette-Ivory-Resham-Sequin-Embroidered-Kurti-Sharara-Suit-Set-with-Dupatta-3.webp",c1:"#5b3a8e",c2:"#9a7bc8"},
+{id:8,name:"Georgette Party Three-Piece",cat:"Three-Piece",code:"TB-TP-008",price:2450,old:2900,fabric:"Georgette",quality:"Premium",work:"Embroidery",measure:"Kamiz length 48 inch",blouse:"—",care:"Dry wash only",size:"S / M / L / XL",img:"https://rivajpk.com/cdn/shop/files/rn-image_picker_lib_temp_b157e5db-8a72-4397-b6c3-8e54ecd606d1.jpg?v=1792268809&width=533",c1:"#93335f",c2:"#d16a9c"},
+{id:9,name:"Lawn Printed Three-Piece",cat:"Three-Piece",code:"TB-TP-009",price:1350,old:1600,fabric:"Lawn Cotton",quality:"Good quality",work:"Floral print",measure:"Kamiz length 46 inch",blouse:"—",care:"Gentle wash",size:"S / M / L / XL",img:"https://toptenmartltd.com/cdn/shop/files/16.jpg?v=1779686144&width=3200",c1:"#2a7f7f",c2:"#6fc2c2"},
+{id:10,name:"Embroidered Cotton Three-Piece",cat:"Three-Piece",code:"TB-TP-010",price:1850,old:2200,fabric:"Cotton",quality:"Premium",work:"Neck embroidery",measure:"Kamiz length 46 inch",blouse:"—",care:"Gentle wash",size:"S / M / L / XL",img:"https://cottonvistajaipur.com/wp-content/uploads/2026/08/293.png",c1:"#b3541e",c2:"#e08a4c"},
+{id:11,name:"Silk Three-Piece Set",cat:"Three-Piece",code:"TB-TP-011",price:2650,old:3100,fabric:"Silk",quality:"Premium",work:"Zari embroidery",measure:"Kamiz length 48 inch",blouse:"—",care:"Dry wash only",size:"S / M / L / XL",img:"https://estoretime.com/cdn/shop/files/76B4EB4B-3FC4-4CC4-B1A7-3DEC3B47AEE9.webp?v=1792565937&width=1200",c1:"#7a1f3d",c2:"#b84a6e"},
+{id:12,name:"Cotton Two-Piece Set",cat:"Two-Piece",code:"TB-TW-012",price:1250,old:1450,fabric:"Cotton",quality:"Good quality",work:"Printed",measure:"Kamiz length 44 inch",blouse:"—",care:"Gentle wash",size:"S / M / L / XL",img:"https://assets.zatiqeasy.com/easy/uploads/67615/inventories/d9/40/1000049702-5753361863339392/1200w.webp",c1:"#4a6b2a",c2:"#8fb45e"},
+{id:13,name:"Co-ord Two-Piece Set",cat:"Two-Piece",code:"TB-TW-013",price:1550,old:1850,fabric:"Crepe",quality:"Premium",work:"Solid with lace",measure:"Kamiz length 45 inch",blouse:"—",care:"Gentle wash",size:"S / M / L / XL",img:"https://pk.image1993.com/cdn/shop/files/IMPRSS-213693_7.jpg?v=1751309085&width=800",c1:"#31517d",c2:"#6d90bd"},
+{id:14,name:"Printed Two-Piece Set",cat:"Two-Piece",code:"TB-TW-014",price:1150,old:1350,fabric:"Cotton",quality:"Good quality",work:"Floral print",measure:"Kamiz length 44 inch",blouse:"—",care:"Gentle wash",size:"S / M / L / XL",img:"https://www.adaapret.com/cdn/shop/files/Woman_standing_in_studio_setting_4K_202609061505.jpg?v=1788764654&width=1445",c1:"#a03d63",c2:"#d97ba3"},
+{id:15,name:"Black Abaya Burqa",cat:"Burqa",code:"TB-BR-015",price:1850,old:2200,fabric:"Nida",quality:"Premium",work:"Stone work on sleeve",measure:"Length 52 / 54 / 56",blouse:"—",care:"Gentle wash",size:"52 / 54 / 56",img:"https://media.zid.store/thumbs/1c80bcd3-d611-48f7-adb5-67ace7df3376/39b69f94-0289-45fd-8e57-7f89754b32f3-thumbnail-770x770-70.jpg",c1:"#1c1c22",c2:"#454552"},
+{id:16,name:"Niqab Burqa Set",cat:"Burqa",code:"TB-BR-016",price:1650,old:1950,fabric:"Cherry Georgette",quality:"Good quality",work:"Plain, with niqab",measure:"Length 52 / 54 / 56",blouse:"—",care:"Gentle wash",size:"52 / 54 / 56",img:"https://abayabuth.com/cdn/shop/files/AB_42_022_0da9a871-3e07-4ce1-8496-15dd8281b5d6.jpg?v=1763736073",c1:"#3d2c4e",c2:"#6e568c"},
+{id:17,name:"Embroidery Abaya Burqa",cat:"Burqa",code:"TB-BR-017",price:2450,old:2850,fabric:"Nida",quality:"Premium",work:"Front embroidery",measure:"Length 52 / 54 / 56",blouse:"—",care:"Dry wash only",size:"52 / 54 / 56",img:"https://assets3.ignitermedia.com/f4eab803bafddf6dc8e177636b5fe74e.jpg",c1:"#5e2434",c2:"#96506a"}
 ];
 let cat="All", cart=[], cur=null, curSize="";
 const $=id=>document.getElementById(id);
@@ -175,7 +175,7 @@ function cats(){const names=["All","Saree","Three-Piece","Two-Piece","Burqa"];
  $("cats").innerHTML=names.map(n=>{const c=n==="All"?P.length:P.filter(p=>p.cat===n).length;
  return `<button class="${cat===n?'on':''}" onclick="cat='${n}';render()">${n} (${c})</button>`}).join("")}
 function card(p){const out=p.stock!==undefined&&p.stock!==null&&+p.stock<=0;return `<article class="card" onclick="openDetail(${p.id})">
- <div class="ph" style="background:linear-gradient(150deg,${p.c1},${p.c2});${out?'filter:grayscale(1);opacity:.75':''}">${p.sample===false?'':'<span class="badge">Sample</span>'}<span class="cod">${out?'Out of Stock':'COD'}</span>${p.name[0]}</div>
+ <div class="ph" style="background:linear-gradient(150deg,${p.c1},${p.c2});${out?'filter:grayscale(1);opacity:.75':''}">${p.sample===false?'':'<span class="badge">Sample</span>'}<span class="cod">${out?'Out of Stock':'COD'}</span>${p.img?`<img src="${p.img}" alt="${esc(p.name)}" loading="lazy" onerror="this.remove()">`:p.name[0]}</div>
  <div class="info"><h3>${p.name}</h3><div class="fabric">Fabric: ${p.fabric} · ${p.quality}</div>
  <span class="price">${money(p.price)}</span>${p.old?`<span class="old">${money(p.old)}</span>`:""}${p.stock!==undefined&&p.stock!==null&&+p.stock<=0?'<div style="color:#b3261e;font-weight:700;font-size:13px">Out of Stock</div>':""}
  <div class="code">${p.code}</div></div></article>`}
@@ -192,7 +192,7 @@ function openDetail(id){cur=P.find(p=>p.id===id);curSize=cur.size.split(" / ")[0
  $("detailPanel").innerHTML=`
  <div class="top"><button class="brand" onclick="goHome()" style="display:flex;align-items:center;gap:8px"><span class="logo" style="width:34px;height:34px;font-size:18px">T</span><b style="font-family:Georgia,serif">Taiyeba Boutique</b></button>
  <button class="x" onclick="closeSheet('detailSheet')">✕</button></div>
- <div class="bigph" style="background:linear-gradient(150deg,${cur.c1},${cur.c2})" onclick="openViewer()" title="Tap photo to view bigger">${cur.name[0]}${cur.sample===false?"":'<span class="badge">Sample</span>'}</div>
+ <div class="bigph" style="background:linear-gradient(150deg,${cur.c1},${cur.c2})" onclick="openViewer()" title="Tap photo to view bigger">${cur.img?`<img src="${cur.img}" alt="${esc(cur.name)}" onerror="this.remove()">`:cur.name[0]}${cur.sample===false?"":'<span class="badge">Sample</span>'}</div>
  <div class="pad">
   <h2 style="font-family:Georgia,serif">${cur.name}</h2>
   <div class="code">Product Code: ${cur.code} · ${cur.cat}</div>
@@ -230,7 +230,7 @@ function waCart(){if(!WA_NUMBER){toast("WhatsApp number coming soon");return}
 let scale=1,tx=0,ty=0,pointers=new Map(),startDist=0,startScale=1,lastTap=0;
 function applyT(){$("viewerImg").style.transform=`translate(${tx}px,${ty}px) scale(${scale})`;
  $("zoomPct").textContent=Math.round(scale*100)+"%"}
-function openViewer(){const v=$("viewerImg");v.style.background=`linear-gradient(150deg,${cur.c1},${cur.c2})`;v.textContent=cur.name[0];
+function openViewer(){const v=$("viewerImg");v.style.background=`linear-gradient(150deg,${cur.c1},${cur.c2})`;v.innerHTML=cur.img?`<img src="${cur.img}" alt="${esc(cur.name)}" onerror="this.remove()">`:cur.name[0];
  scale=1;tx=0;ty=0;applyT();$("viewer").classList.add("open")}
 function closeViewer(){$("viewer").classList.remove("open")}
 function zoomStep(d){scale=Math.min(4,Math.max(1,scale+d));if(scale===1){tx=0;ty=0}applyT()}
@@ -260,7 +260,7 @@ async function loadProducts(){
    size:row.sizes||"Free Size",fabric:row.fabric||"—",quality:row.quality||"—",
    work:row.work||"—",measure:row.length||"—",blouse:"—",care:row.care||"—",
    description:row.description||"",sample:row.is_sample!==false,
-   c1:GRADS[i%GRADS.length][0],c2:GRADS[i%GRADS.length][1]}));
+   img:row.image_url||row.img||"",c1:GRADS[i%GRADS.length][0],c2:GRADS[i%GRADS.length][1]}));
   render();
  }catch(err){/* keep built-in samples */}
 }
