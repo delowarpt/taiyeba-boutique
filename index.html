@@ -199,6 +199,8 @@ footer img.flogo-img{width:175px;max-width:80%;background:#fff;border-radius:14p
 .story img.story-logo{width:195px;max-width:70%;display:block;margin-bottom:16px}
 img.logo-img-sm{height:46px;width:auto;display:block}
 @media(max-width:640px){.brand img.logo-img{height:60px}}
+.logo-home{background:none;border:none;padding:0;cursor:pointer;display:block}
+.logo-home img{cursor:pointer}
 
 /* ===== Gorgeous luxury theme: rose, maroon & antique gold ===== */
 :root{--bg:#fffaf4;--soft:#fdf1e7;--ink:#3d1220;--mut:#8a6a72;--line:#ecd9c8;--gold:#b8862f;--gold2:#d4af37;--maroon:#5c1226;--rose:#c21847;--blush:#fde8ee;--card:#fff}
@@ -348,7 +350,7 @@ footer button{color:#e8cdb4}footer button:hover{color:#fff}
   <div class="story-in">
     <img id="storyImg" alt="Taiyeba Boutique saree collection" loading="lazy">
     <div>
-      <img class="story-logo js-logo" alt="Taiyeba Boutique logo" loading="lazy">
+      <button class="logo-home" onclick="goHome()" aria-label="Taiyeba Boutique home" title="Home"><img class="story-logo js-logo" alt="Taiyeba Boutique logo" loading="lazy"></button>
       <div class="eyebrow">Our Story</div>
       <h2>Elegance, Woven<br>Into Every Day</h2>
       <p>Taiyeba Boutique began with a simple belief — every woman deserves clothing that feels as beautiful as it looks. From hand-woven jamdani to graceful abayas, each piece in our collection is selected for its fabric, its finish, and the way it moves with you.</p>
@@ -376,7 +378,7 @@ footer button{color:#e8cdb4}footer button:hover{color:#fff}
 <footer>
   <div class="foot-in">
     <div>
-      <img class="flogo-img js-logo" alt="Taiyeba Boutique">
+      <button class="logo-home" onclick="goHome()" aria-label="Taiyeba Boutique home" title="Home"><img class="flogo-img js-logo" alt="Taiyeba Boutique"></button>
       <p>Women's saree, three-piece, two-piece and burqa — premium quality, honest price, cash on delivery all over Bangladesh.</p>
     </div>
     <div>
@@ -452,7 +454,7 @@ function render(){cats();const q=$("q").value.trim().toLowerCase();
  const list=P.filter(p=>(cat==="All"||p.cat===cat)&&(!q||p.name.toLowerCase().includes(q)||p.code.toLowerCase().includes(q)));
  $("secTitle").textContent=(cat==="All"?"All Products":cat)+" ("+list.length+")";
  $("grid").innerHTML=list.map(card).join("");$("empty").style.display=list.length?"none":"block";if(window.observeReveal)observeReveal()}
-function goHome(){cat="All";$("q").value="";closeSheet("detailSheet");closeSheet("cartSheet");closeSheet("accountSheet");render();window.scrollTo({top:0,behavior:"smooth"})}
+function goHome(){cat="All";$("q").value="";if(window.closeViewer)closeViewer();closeSheet("detailSheet");closeSheet("cartSheet");closeSheet("accountSheet");render();window.scrollTo({top:0,behavior:"smooth"})}
 function closeSheet(id){$(id).classList.remove("open");document.body.style.overflow=""}
 function openSheet(id){$(id).classList.add("open");document.body.style.overflow="hidden";$(id).scrollTop=0}
 function openDetail(id){cur=P.find(p=>p.id===id);curSize=cur.size.split(" / ")[0];
