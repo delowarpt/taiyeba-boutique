@@ -103,6 +103,14 @@ footer{background:#fff;border-top:2px solid var(--gold);text-align:center;paddin
 .tabs button{flex:1;padding:11px;border-radius:10px;border:1px solid var(--gold);background:#fff;font-weight:700;cursor:pointer}
 .tabs button.on{background:var(--rose);color:#fff;border-color:var(--rose)}
 .orderbox{border:1px solid #f0ddd8;border-radius:12px;padding:12px;margin-top:10px;font-size:14px}
+
+/* hover-zoom: magnifier on product photos (desktop mouse only) */
+.ph,.bigph{overflow:hidden}
+.ph::after,.bigph::after{pointer-events:none}
+@media(hover:hover) and (pointer:fine){
+.ph img,.bigph img{transition:transform .3s ease;will-change:transform}
+.ph:hover img,.bigph:hover img{transform:scale(1.8)}
+}
 </style>
 </head>
 <body>
@@ -634,6 +642,25 @@ async function deleteProduct(id){
   toast("Product deleted");await loadProducts();renderAdminProducts();
  }catch(e){toast("Could not delete. Admin permission may not be set up yet.")}
 }
+
+// hover-zoom: transform-origin follows cursor (desktop mouse only)
+(function(){
+ if(!window.matchMedia||!matchMedia('(hover:hover) and (pointer:fine)').matches)return;
+ function box(t){return t.closest?t.closest('.ph,.bigph'):null}
+ document.addEventListener('mousemove',function(e){
+  var b=box(e.target);if(!b)return;
+  var img=b.querySelector('img');if(!img)return;
+  var r=b.getBoundingClientRect();
+  var x=((e.clientX-r.left)/r.width*100).toFixed(1);
+  var y=((e.clientY-r.top)/r.height*100).toFixed(1);
+  img.style.transformOrigin=x+'% '+y+'%';
+ },{passive:true});
+ document.addEventListener('mouseout',function(e){
+  var b=box(e.target);if(!b)return;
+  if(b.contains(e.relatedTarget))return;
+  var img=b.querySelector('img');if(img)img.style.transformOrigin='50% 50%';
+ },{passive:true});
+})();
 
 updateAcctBtn();
 </script>
