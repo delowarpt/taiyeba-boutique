@@ -205,10 +205,100 @@ footer img.flogo-img{width:175px;max-width:80%;background:#fff;border-radius:14p
 .story img.story-logo{width:195px;max-width:70%;display:block;margin-bottom:16px}
 img.logo-img-sm{height:46px;width:auto;display:block}
 @media(max-width:640px){.brand img.logo-img{height:60px}}
+
+/* ===== Gorgeous luxury theme: rose, maroon & antique gold ===== */
+:root{--bg:#fffaf4;--soft:#fdf1e7;--ink:#3d1220;--mut:#8a6a72;--line:#ecd9c8;--gold:#b8862f;--gold2:#d4af37;--maroon:#5c1226;--rose:#c21847;--blush:#fde8ee;--card:#fff}
+body{background:radial-gradient(circle at 12% 0%,rgba(253,232,238,.9),transparent 34%),radial-gradient(circle at 92% 18%,rgba(212,175,55,.14),transparent 30%),#fffaf4;color:var(--ink)}
+.announce{background:linear-gradient(90deg,#3d0a1a,#5c1226 45%,#7a1a38);color:#f7e3b0;overflow:hidden;padding:10px 0;letter-spacing:2.5px}
+.marquee{display:flex;gap:56px;width:max-content;animation:marq 26s linear infinite;white-space:nowrap}
+.marquee span{font-size:11px;text-transform:uppercase}
+@keyframes marq{to{transform:translateX(-50%)}}
+header{background:rgba(255,250,244,.88);backdrop-filter:blur(14px);border-bottom:1px solid rgba(212,175,55,.45);box-shadow:0 8px 30px rgba(92,18,38,.06)}
+.hnav button{color:var(--maroon);font-weight:600}
+.hnav button:hover{color:var(--rose);border-color:var(--gold2)}
+.iconbtn{color:var(--maroon);font-weight:600}
+.iconbtn:hover{color:var(--rose)}
+.hero{background:radial-gradient(circle at 85% 15%,rgba(212,175,55,.35),transparent 42%),radial-gradient(circle at 8% 90%,rgba(194,24,71,.16),transparent 40%),linear-gradient(135deg,#fff6ec,#fde8ee 58%,#f9dcc8);position:relative;overflow:hidden}
+.hero::before{content:'❀';position:absolute;font-size:340px;line-height:1;color:rgba(194,24,71,.06);left:-70px;bottom:-110px;pointer-events:none}
+.eyebrow{color:var(--rose);font-weight:700}
+.hero h1{color:var(--maroon);font-size:clamp(46px,6vw,80px);letter-spacing:.5px}
+.hero h1 em{background:linear-gradient(100deg,#8a5a12,#d4af37 40%,#fff0b8 55%,#b8862f 75%);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shimmer 3.2s linear infinite}
+@keyframes shimmer{to{background-position:200% center}}
+.hero p{color:#7a4a56;font-size:17px}
+.btn-dark,.btn-gold{background:linear-gradient(120deg,#5c1226,#a4133c 60%,#c21847);color:#ffe9b8;border:1px solid var(--gold2);border-radius:999px;padding:17px 46px;font-size:12px;letter-spacing:3px;text-transform:uppercase;font-weight:700;cursor:pointer;box-shadow:0 14px 34px rgba(164,19,60,.35);transition:.3s;width:fit-content}
+.btn-dark:hover,.btn-gold:hover{transform:translateY(-3px);box-shadow:0 20px 42px rgba(164,19,60,.45);background:linear-gradient(120deg,#7a1a38,#c21847)}
+.hero-img{margin:44px 5vw 44px 0;border-radius:999px 999px 28px 28px;border:3px solid var(--gold2);outline:1px solid rgba(184,134,47,.55);outline-offset:10px;box-shadow:0 34px 70px rgba(92,18,38,.30);min-height:560px}
+.hero-img::after{background:linear-gradient(180deg,transparent 62%,rgba(61,10,26,.38))}
+.float-badge{position:absolute;z-index:3;background:rgba(255,250,244,.94);color:var(--maroon);border:1px solid var(--gold2);border-radius:999px;padding:10px 18px;font-size:11px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;box-shadow:0 12px 30px rgba(92,18,38,.25);animation:floaty 3.6s ease-in-out infinite}
+.fb1{top:12%;left:-14px}.fb2{bottom:9%;right:14px;animation-delay:1.4s}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.hero-flower{position:absolute;z-index:3;top:16px;right:22px;font-size:44px;color:#ffd98a;text-shadow:0 4px 18px rgba(92,18,38,.5);animation:spinSlow 14s linear infinite}
+@keyframes spinSlow{to{transform:rotate(360deg)}}
+.sec-head h2{color:var(--maroon);font-size:clamp(32px,4vw,48px)}
+.sec-head .rule{width:auto;height:auto;background:none;color:var(--gold);font-size:20px;margin-top:12px}
+.sec-head .rule::before{content:'— ❀ —';letter-spacing:6px}
+.tile{border-radius:999px 999px 20px 20px;border:2px solid rgba(212,175,55,.65);box-shadow:0 18px 40px rgba(92,18,38,.16);transition:.35s}
+.tile:hover{transform:translateY(-8px);box-shadow:0 28px 54px rgba(92,18,38,.28);border-color:var(--gold2)}
+.tile::after{background:linear-gradient(180deg,transparent 48%,rgba(61,10,26,.78))}
+.tile .tlabel{text-align:center;padding:24px 12px}
+.tile .tlabel b{font-size:24px}
+.tile .tlabel span{color:#ffd98a;font-weight:700}
+.shopbar{border:none;background:rgba(255,255,255,.75);border:1px solid var(--line);border-radius:999px;padding:10px 18px;box-shadow:0 10px 30px rgba(92,18,38,.07)}
+.cats button{border-radius:999px;color:var(--maroon);font-weight:600;border-bottom:none;padding:9px 16px}
+.cats button.on{background:linear-gradient(120deg,#5c1226,#c21847);color:#ffe9b8;box-shadow:0 8px 20px rgba(164,19,60,.35)}
+.search input{border:1px solid var(--line);border-radius:999px;padding:10px 16px;background:#fff}
+h2.sec{color:var(--maroon);text-align:center;font-size:30px}
+.card{background:#fff;border:1px solid rgba(212,175,55,.5);border-radius:20px;overflow:hidden;box-shadow:0 12px 32px rgba(92,18,38,.10);transition:.35s}
+.card:hover{transform:translateY(-8px);box-shadow:0 26px 52px rgba(92,18,38,.22);border-color:var(--gold2)}
+.ph{border-radius:0}
+.badge{background:linear-gradient(120deg,#c21847,#e75480);color:#fff;border-radius:999px;box-shadow:0 6px 16px rgba(194,24,71,.4)}
+.cod{background:rgba(61,10,26,.88);color:#ffd98a;border-radius:999px;border:1px solid rgba(212,175,55,.6)}
+.card .info{padding:18px 12px 20px}
+.card h3{font-family:'Playfair Display',Georgia,serif;font-size:17px;color:var(--maroon)}
+.price{font-family:'Playfair Display',Georgia,serif;font-size:20px;color:var(--rose)}
+.quickadd{position:absolute;left:12px;right:12px;bottom:12px;z-index:4;background:linear-gradient(120deg,#5c1226,#c21847);color:#ffe9b8;border:1px solid var(--gold2);border-radius:999px;padding:12px;font:inherit;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;cursor:pointer;box-shadow:0 12px 28px rgba(92,18,38,.4);transition:.3s}
+.quickadd:hover{filter:brightness(1.15)}
+@media(hover:hover) and (pointer:fine){.quickadd{opacity:0;transform:translateY(14px)}.card:hover .quickadd{opacity:1;transform:none}}
+.story{background:radial-gradient(circle at 90% 10%,rgba(212,175,55,.25),transparent 40%),linear-gradient(135deg,#fdf1e7,#fde8ee)}
+.story img#storyImg{border-radius:999px 999px 24px 24px;border:3px solid var(--gold2);box-shadow:0 28px 60px rgba(92,18,38,.25)}
+.story h2{color:var(--maroon)}
+.story p{color:#7a4a56}
+.services .sv{background:#fff;border:1px solid rgba(212,175,55,.5);border-radius:20px;padding:34px 24px;box-shadow:0 14px 34px rgba(92,18,38,.09);transition:.3s}
+.services .sv:hover{transform:translateY(-6px);box-shadow:0 22px 44px rgba(92,18,38,.17)}
+.services .ic{width:62px;height:62px;margin:0 auto 16px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe9b8,#d4af37);color:#5c1226;display:flex;align-items:center;justify-content:center;font-size:26px;box-shadow:0 12px 26px rgba(184,134,47,.4)}
+.services h3{color:var(--maroon)}
+.wa-cta{background:radial-gradient(circle at 15% 20%,rgba(212,175,55,.35),transparent 42%),linear-gradient(120deg,#3d0a1a,#7a1a38 60%,#a4133c);color:#fff3e2;text-align:center;margin-top:30px}
+.wa-in{max-width:820px;margin:0 auto;padding:84px 24px}
+.wa-cta .eyebrow.light{color:#ffd98a}
+.wa-cta h2{font-family:'Playfair Display',Georgia,serif;font-size:clamp(32px,4.4vw,52px);font-weight:500;line-height:1.15}
+.wa-cta h2 em{color:#ffd98a}
+.wa-cta p{color:#f3d9c8;line-height:1.85;margin:20px auto 34px;max-width:620px;font-size:15.5px}
+footer{background:linear-gradient(180deg,#4a0e20,#2b0612);color:#e8cdb4;margin-top:0}
+footer h4{color:#ffd98a}
+footer button{color:#e8cdb4}footer button:hover{color:#fff}
+.foot-base{border-top:1px solid rgba(212,175,55,.3);color:#c9a37e}
+.panel{border-radius:24px 24px 0 0}
+@media(min-width:800px){.panel{border-radius:24px}}
+.btn.gold{background:linear-gradient(120deg,#5c1226,#c21847);color:#ffe9b8;border-color:var(--gold2);border-radius:999px}
+.btn{border-radius:999px}
+.sizes button{border-radius:999px}
+.sizes button.on{background:linear-gradient(120deg,#5c1226,#c21847);border-color:var(--gold2)}
+.steps div.on{background:linear-gradient(120deg,#5c1226,#c21847)}
+.tabs button.on{color:var(--rose);border-color:var(--gold2)}
+.toast{background:linear-gradient(120deg,#5c1226,#a4133c);color:#ffe9b8;border:1px solid var(--gold2);border-radius:999px}
+@media(max-width:860px){
+.hero-img{margin:26px 20px 8px;min-height:56vh;order:-1}
+.fb1{left:10px}.hero-copy{padding:38px 22px 52px}
+.shopbar{border-radius:22px}
+.grid{gap:18px 12px}
+.card .info{padding:14px 8px 16px}
+.quickadd{padding:10px 6px;font-size:10px}
+.wa-in{padding:64px 20px}
+}
 </style>
 </head>
 <body>
-<div class="announce">Cash on Delivery <b>All Over Bangladesh</b> &nbsp;·&nbsp; Home Delivery</div>
+<div class="announce"><div class="marquee"><span>✦ Cash on Delivery All Over Bangladesh</span><span>✦ Home Delivery</span><span>✦ The New Collection Has Arrived</span><span>✦ Premium Quality, Honest Price</span><span>✦ Cash on Delivery All Over Bangladesh</span><span>✦ Home Delivery</span><span>✦ The New Collection Has Arrived</span><span>✦ Premium Quality, Honest Price</span></div></div>
 <header id="siteHeader">
   <nav class="hnav">
     <button onclick="pickCat('Saree')">Saree</button>
@@ -227,12 +317,12 @@ img.logo-img-sm{height:46px;width:auto;display:block}
 
 <section class="hero">
   <div class="hero-copy">
-    <div class="eyebrow">Taiyeba Boutique · New Season</div>
+    <div class="eyebrow">❀ &nbsp;Taiyeba Boutique · New Season&nbsp; ❀</div>
     <h1>The New<br><em>Collection</em></h1>
     <p>Saree, three-piece, two-piece and burqa — chosen with care, made to be worn with grace. Premium fabric, honest price, delivered to your door.</p>
     <button class="btn-dark" onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'})">Shop Now</button>
   </div>
-  <div class="hero-img"><img id="heroImg" alt="Taiyeba Boutique new collection"></div>
+  <div class="hero-img"><img id="heroImg" alt="Taiyeba Boutique new collection"><span class="float-badge fb1">✦ Premium Quality</span><span class="float-badge fb2">Cash on Delivery</span><span class="hero-flower" aria-hidden="true">❀</span></div>
 </section>
 
 <section class="section reveal">
@@ -279,6 +369,15 @@ img.logo-img-sm{height:46px;width:auto;display:block}
   <div class="sv"><div class="ic">✦</div><h3>Cash on Delivery</h3><p>Pay only when your order reaches your hands. No advance needed.</p></div>
   <div class="sv"><div class="ic">✦</div><h3>Home Delivery</h3><p>Inside Dhaka ৳60, outside Dhaka ৳120 — delivered all over Bangladesh.</p></div>
   <div class="sv"><div class="ic">✦</div><h3>Easy Ordering</h3><p>Order online in minutes, or message us on WhatsApp. We call to confirm every order.</p></div>
+</section>
+
+<section class="wa-cta reveal">
+  <div class="wa-in">
+    <div class="eyebrow light">Stay Close</div>
+    <h2>New pieces arrive <em>every week</em></h2>
+    <p>Message us on WhatsApp to see the latest saree, three-piece, two-piece and burqa collection first. Our WhatsApp number is coming soon — until then, order online and we will call you to confirm.</p>
+    <button class="btn-gold" onclick="waCart()">💬 WhatsApp Us</button>
+  </div>
 </section>
 
 <footer>
@@ -352,7 +451,7 @@ function cats(){const names=["All","Saree","Three-Piece","Two-Piece","Burqa"];
  $("cats").innerHTML=names.map(n=>{const c=n==="All"?P.length:P.filter(p=>p.cat===n).length;
  return `<button class="${cat===n?'on':''}" onclick="cat='${n}';render()">${n} (${c})</button>`}).join("")}
 function card(p){const out=p.stock!==undefined&&p.stock!==null&&+p.stock<=0;return `<article class="card reveal" onclick="openDetail(${p.id})">
- <div class="ph" style="background:linear-gradient(150deg,${p.c1},${p.c2});${out?'filter:grayscale(1);opacity:.75':''}">${p.sample===false?'':'<span class="badge">Sample</span>'}<span class="cod">${out?'Out of Stock':'COD'}</span>${p.img?`<img src="${p.img}" alt="${esc(p.name)}" loading="lazy" onerror="this.remove()">`:p.name[0]}</div>
+ <div class="ph" style="background:linear-gradient(150deg,${p.c1},${p.c2});${out?'filter:grayscale(1);opacity:.75':''}">${p.sample===false?'':'<span class="badge">Sample</span>'}<span class="cod">${out?'Out of Stock':'COD'}</span>${p.img?`<img src="${p.img}" alt="${esc(p.name)}" loading="lazy" onerror="this.remove()">`:p.name[0]}${out?'':`<button class="quickadd" onclick="event.stopPropagation();quickAdd(${p.id})">Add to Bag</button>`}</div>
  <div class="info"><h3>${p.name}</h3><div class="fabric">Fabric: ${p.fabric} · ${p.quality}</div>
  <span class="price">${money(p.price)}</span>${p.old?`<span class="old">${money(p.old)}</span>`:""}${p.stock!==undefined&&p.stock!==null&&+p.stock<=0?'<div style="color:#b3261e;font-weight:700;font-size:13px">Out of Stock</div>':""}
  <div class="code">${p.code}</div></div></article>`}
@@ -393,6 +492,7 @@ function openDetail(id){cur=P.find(p=>p.id===id);curSize=cur.size.split(" / ")[0
   <div class="grid">${more.map(card).join("")}</div>
  </div>`;
  openSheet("detailSheet")}
+function quickAdd(id){const p=P.find(x=>x.id===id);if(!p)return;if(p.stock!==undefined&&p.stock!==null&&+p.stock<=0){toast("Out of Stock");return}const size=(p.size||"Free Size").split(" / ")[0];const ex=cart.find(i=>i.id===p.id&&i.size===size);if(ex)ex.qty++;else cart.push({id:p.id,size:size,qty:1});$("cartCount").textContent=cart.reduce((a,i)=>a+i.qty,0);toast("Added to bag ✓")}
 function addCart(checkout){if(cur.stock!==undefined&&cur.stock!==null&&+cur.stock<=0){toast("Out of Stock");return}const ex=cart.find(i=>i.id===cur.id&&i.size===curSize);
  if(ex)ex.qty++;else cart.push({id:cur.id,size:curSize,qty:1});
  $("cartCount").textContent=cart.reduce((a,i)=>a+i.qty,0);
