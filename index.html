@@ -89,6 +89,20 @@ form input,form textarea,form select{width:100%;padding:11px;border:1px solid #e
 .line{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px dashed #f0ddd8;font-size:14px}
 footer{background:#fff;border-top:2px solid var(--gold);text-align:center;padding:26px 14px;color:#8a6a72;font-size:13px}
 .empty{text-align:center;padding:40px;color:#8a6a72}
+.steps{display:flex;gap:6px;margin:14px 0}
+.steps div{flex:1;text-align:center;font-size:12px;font-weight:700;padding:9px 2px;border-radius:20px;background:var(--blush);color:#8a6a72}
+.steps div.on{background:var(--rose);color:#fff}
+.err{color:#b3261e;font-size:12px;margin-top:3px;display:none}
+.qtybtn{width:30px;height:30px;border:1px solid var(--gold);background:#fff;border-radius:50%;font-size:16px;cursor:pointer;font-weight:700}
+.payopt{display:flex;gap:10px;align-items:flex-start;border:1px solid #e5cfc9;border-radius:12px;padding:13px;margin-top:10px;cursor:pointer}
+.payopt.on{border-color:var(--rose);background:#fdf0ee}
+.payopt input{width:auto;margin-top:3px}
+.btn:disabled{opacity:.55}
+.btn.plain{background:#fff;border:1px solid var(--gold);color:var(--ink)}
+.tabs{display:flex;gap:8px;margin:12px 0}
+.tabs button{flex:1;padding:11px;border-radius:10px;border:1px solid var(--gold);background:#fff;font-weight:700;cursor:pointer}
+.tabs button.on{background:var(--rose);color:#fff;border-color:var(--rose)}
+.orderbox{border:1px solid #f0ddd8;border-radius:12px;padding:12px;margin-top:10px;font-size:14px}
 </style>
 </head>
 <body>
@@ -98,6 +112,7 @@ footer{background:#fff;border-top:2px solid var(--gold);text-align:center;paddin
     <span><b>Taiyeba Boutique</b><span>Saree • Three-Piece • Burqa</span></span>
   </button>
   <div class="spacer"></div>
+  <button class="iconbtn" id="acctBtn" onclick="openAccount()">👤 Account</button>
   <button class="iconbtn" onclick="openCart()">🛍 Bag (<span id="cartCount">0</span>)</button>
 </header>
 
@@ -122,6 +137,7 @@ footer{background:#fff;border-top:2px solid var(--gold);text-align:center;paddin
 
 <div class="sheet" id="detailSheet"><div class="panel" id="detailPanel"></div></div>
 <div class="sheet" id="cartSheet"><div class="panel" id="cartPanel"></div></div>
+<div class="sheet" id="accountSheet"><div class="panel" id="accountPanel"></div></div>
 <div class="viewer" id="viewer">
   <div class="vbar"><button onclick="closeViewer()">✕ Close</button><span id="zoomPct">100%</span><div class="spacer"></div><button onclick="zoomStep(-0.5)">−</button><button onclick="zoomStep(0.5)">+</button></div>
   <div class="stage" id="stage"><div class="img" id="viewerImg">T</div></div>
@@ -167,7 +183,7 @@ function render(){cats();const q=$("q").value.trim().toLowerCase();
  const list=P.filter(p=>(cat==="All"||p.cat===cat)&&(!q||p.name.toLowerCase().includes(q)||p.code.toLowerCase().includes(q)));
  $("secTitle").textContent=(cat==="All"?"All Products":cat)+" ("+list.length+")";
  $("grid").innerHTML=list.map(card).join("");$("empty").style.display=list.length?"none":"block"}
-function goHome(){cat="All";$("q").value="";closeSheet("detailSheet");closeSheet("cartSheet");render();window.scrollTo({top:0,behavior:"smooth"})}
+function goHome(){cat="All";$("q").value="";closeSheet("detailSheet");closeSheet("cartSheet");closeSheet("accountSheet");render();window.scrollTo({top:0,behavior:"smooth"})}
 function closeSheet(id){$(id).classList.remove("open");document.body.style.overflow=""}
 function openSheet(id){$(id).classList.add("open");document.body.style.overflow="hidden";$(id).scrollTop=0}
 function openDetail(id){cur=P.find(p=>p.id===id);curSize=cur.size.split(" / ")[0];
@@ -207,54 +223,6 @@ function addCart(checkout){if(cur.stock!==undefined&&cur.stock!==null&&+cur.stoc
 function waOrder(){if(!WA_NUMBER){toast("WhatsApp number coming soon");return}
  const msg=encodeURIComponent(`Assalamu Alaikum, I want to order: ${cur.name} (${cur.code}), Size: ${curSize}, Price: ${money(cur.price)}`);
  window.open(`https://wa.me/${WA_NUMBER}?text=${msg}`,"_blank")}
-function openCart(){const sub=cart.reduce((a,i)=>a+P.find(p=>p.id===i.id).price*i.qty,0);
- const lines=cart.length?cart.map((i,idx)=>{const p=P.find(x=>x.id===i.id);
-  return `<div class="line"><span>${p.name}<br><small>${p.code} · Size ${i.size} × ${i.qty}</small></span>
-  <span><b>${money(p.price*i.qty)}</b> <button onclick="cart.splice(${idx},1);$('cartCount').textContent=cart.reduce((a,x)=>a+x.qty,0);openCart()" style="border:none;background:none;cursor:pointer">✕</button></span></div>`}).join("")
-  :'<p class="empty">Your bag is empty.</p>';
- $("cartPanel").innerHTML=`
- <div class="top"><button class="brand" onclick="goHome()" style="display:flex;align-items:center;gap:8px"><span class="logo" style="width:34px;height:34px;font-size:18px">T</span><b style="font-family:Georgia,serif">Taiyeba Boutique</b></button>
- <button class="x" onclick="closeSheet('cartSheet')">✕</button></div>
- <div class="pad"><h2 style="font-family:Georgia,serif">Your Bag</h2>${lines}
- ${cart.length?`<form onsubmit="return placeOrder(event)">
-  <label>Your Name</label><input required id="fName" placeholder="Full name">
-  <label>Mobile Number</label><input required id="fPhone" placeholder="01XXXXXXXXX" inputmode="tel">
-  <label>Full Address</label><textarea required id="fAddr" rows="2" placeholder="House, road, area, district"></textarea>
-  <label>Delivery Area</label>
-  <select id="fArea" onchange="updTotal(${sub})"><option value="60">Inside Dhaka — ৳60</option><option value="120">Outside Dhaka — ৳120</option></select>
-  <div class="line"><span>Subtotal</span><b>${money(sub)}</b></div>
-  <div class="line"><span>Delivery Charge</span><b id="dCharge">৳60</b></div>
-  <div class="line"><span>Total (Cash on Delivery)</span><b id="gTotal">${money(sub+60)}</b></div>
-  <button class="btn gold" type="submit">Confirm Order — Cash on Delivery</button>
-  <button class="btn wa" type="button" onclick="waCart()">Order on WhatsApp</button>
- </form>`:""}
- </div>`;
- openSheet("cartSheet")}
-function updTotal(sub){const d=+$("fArea").value;$("dCharge").textContent=money(d);$("gTotal").textContent=money(sub+d)}
-async function placeOrder(e){e.preventDefault();
- const sub=cart.reduce((a,i)=>a+P.find(p=>p.id===i.id).price*i.qty,0);
- const delivery=+$("fArea").value;
- const payload={customer_name:$("fName").value.trim(),phone:$("fPhone").value.trim(),
-  address:$("fAddr").value.trim(),
-  area:delivery===60?"Inside Dhaka":"Outside Dhaka",
-  items:cart.map(i=>{const p=P.find(x=>x.id===i.id);
-   return {code:p.code,name:p.name,price:p.price,qty:i.qty,size:i.size}}),
-  subtotal:sub,delivery_charge:delivery,total:sub+delivery};
- const btn=e.target.querySelector('button[type="submit"]');
- if(btn){btn.disabled=true;btn.textContent="Sending order..."}
- try{
-  const r=await fetch(SUPABASE_URL+"/rest/v1/orders",{method:"POST",
-   headers:{apikey:SUPABASE_ANON_KEY,Authorization:"Bearer "+SUPABASE_ANON_KEY,
-    "Content-Type":"application/json",Prefer:"return=minimal"},
-   body:JSON.stringify(payload)});
-  if(!r.ok)throw new Error("HTTP "+r.status);
-  toast("Order received ✓ We will call you to confirm. Total: "+money(payload.total));
-  cart=[];$("cartCount").textContent=0;closeSheet("cartSheet");goHome();
- }catch(err){
-  toast("Sorry, the order could not be sent. Please check your internet and try again.");
-  if(btn){btn.disabled=false;btn.textContent="Confirm Order — Cash on Delivery"}
- }
- return false}
 function waCart(){if(!WA_NUMBER){toast("WhatsApp number coming soon");return}
  const items=cart.map(i=>{const p=P.find(x=>x.id===i.id);return `${p.name} (${p.code}) Size ${i.size} × ${i.qty}`}).join("\n");
  window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent("Assalamu Alaikum, I want to order:\n"+items)}`,"_blank")}
@@ -277,7 +245,7 @@ stage.addEventListener("pointermove",e=>{if(!pointers.has(e.pointerId))return;
  else if(scale>1){tx+=e.clientX-prev.x;ty+=e.clientY-prev.y;applyT()}});
 const endP=e=>{pointers.delete(e.pointerId);if(scale<=1){scale=1;tx=0;ty=0;applyT()}};
 stage.addEventListener("pointerup",endP);stage.addEventListener("pointercancel",endP);
-document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeViewer();closeSheet("detailSheet");closeSheet("cartSheet")}});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeViewer();closeSheet("detailSheet");closeSheet("cartSheet");closeSheet("accountSheet")}});
 render();
 const GRADS=[["#0b5136","#2e8b6e"],["#93335f","#d16a9c"],["#31517d","#6d90bd"],["#8a4b2a","#d19a5b"],["#5b3a8e","#9a7bc8"],["#1c1c22","#454552"],["#b3541e","#e08a4c"]];
 async function loadProducts(){
@@ -297,6 +265,273 @@ async function loadProducts(){
  }catch(err){/* keep built-in samples */}
 }
 loadProducts();
+
+/* ===== Account, profile, cart & checkout ===== */
+let session=null, profile=null, coStep=1, coArea=60, payMethod="cod";
+try{session=JSON.parse(localStorage.getItem("tb_session")||"null")}catch(e){session=null}
+function esc(v){return String(v==null?"":v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function authToken(){return session&&session.access_token?session.access_token:SUPABASE_ANON_KEY}
+function sbHeaders(extra){return Object.assign({apikey:SUPABASE_ANON_KEY,Authorization:"Bearer "+authToken(),"Content-Type":"application/json"},extra||{})}
+function saveSession(d){session=d;if(d)localStorage.setItem("tb_session",JSON.stringify(d));else localStorage.removeItem("tb_session");updateAcctBtn()}
+function updateAcctBtn(){const b=$("acctBtn");if(b)b.textContent=session&&session.user?"👤 My Account":"👤 Account"}
+function panelTop(title){return `<div class="top"><button class="brand" onclick="goHome()" style="display:flex;align-items:center;gap:8px"><span class="logo" style="width:34px;height:34px;font-size:18px">T</span><b style="font-family:Georgia,serif">Taiyeba Boutique</b></button><button class="x" onclick="closeSheet('accountSheet');closeSheet('cartSheet')">✕</button></div><div class="pad"><h2 style="font-family:Georgia,serif">${title}</h2>`}
+function fieldErr(id,msg){const e=$(id);if(e){e.textContent=msg;e.style.display=msg?"block":"none"}return !msg}
+function validPhone(v){return /^01\d{9}$/.test(String(v).replace(/[\s-]/g,""))}
+function validEmail(v){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(v).trim())}
+
+async function openAccount(){
+ if(session&&session.user){await loadProfile();renderProfile();loadMyOrders()}
+ else renderAuth("login");
+ openSheet("accountSheet");
+}
+function renderAuth(tab){
+ $("accountPanel").innerHTML=panelTop(tab==="signup"?"Create Account":"Welcome Back")+`
+ <div class="tabs"><button class="${tab==="login"?"on":""}" onclick="renderAuth('login')">Login</button>
+ <button class="${tab==="signup"?"on":""}" onclick="renderAuth('signup')">Create Account</button></div>
+ ${tab==="signup"?`<form onsubmit="return doSignup(event)">
+  <label>Full Name</label><input id="suName" placeholder="Your name"><div class="err" id="eSuName"></div>
+  <label>Mobile Number</label><input id="suPhone" placeholder="01XXXXXXXXX" inputmode="tel"><div class="err" id="eSuPhone"></div>
+  <label>Email</label><input id="suEmail" placeholder="you@example.com" inputmode="email"><div class="err" id="eSuEmail"></div>
+  <label>Password</label><input id="suPass" type="password" placeholder="At least 6 characters"><div class="err" id="eSuPass"></div>
+  <button class="btn gold" type="submit" id="suBtn">Create Account</button></form>`
+ :`<form onsubmit="return doLogin(event)">
+  <label>Email</label><input id="liEmail" placeholder="you@example.com" inputmode="email"><div class="err" id="eLiEmail"></div>
+  <label>Password</label><input id="liPass" type="password" placeholder="Your password"><div class="err" id="eLiPass"></div>
+  <button class="btn gold" type="submit" id="liBtn">Login</button></form>`}
+ </div>`;
+}
+async function doSignup(e){e.preventDefault();
+ const name=$("suName").value.trim(),phone=$("suPhone").value.trim(),email=$("suEmail").value.trim(),pass=$("suPass").value;
+ let ok=true;
+ ok=fieldErr("eSuName",name?"":"Please write your name")&&ok;
+ ok=fieldErr("eSuPhone",validPhone(phone)?"":"Write a valid 11-digit mobile number starting with 01")&&ok;
+ ok=fieldErr("eSuEmail",validEmail(email)?"":"Write a valid email address")&&ok;
+ ok=fieldErr("eSuPass",pass.length>=6?"":"Password must be at least 6 characters")&&ok;
+ if(!ok)return false;
+ const btn=$("suBtn");btn.disabled=true;btn.textContent="Creating account...";
+ try{
+  const r=await fetch(SUPABASE_URL+"/auth/v1/signup",{method:"POST",headers:sbHeaders(),
+   body:JSON.stringify({email:email,password:pass,data:{name:name,phone:phone}})});
+  const d=await r.json().catch(()=>({}));
+  if(!r.ok)throw new Error(d.msg||d.message||d.error_description||"Signup failed");
+  if(d.access_token&&d.user){
+   saveSession(d);
+   await upsertProfile({id:d.user.id,name:name,phone:phone,address:""});
+   toast("Account created ✓ Welcome to Taiyeba Boutique");
+   await loadProfile();renderProfile();loadMyOrders();
+  }else{
+   toast("Check your email to confirm your account, then log in.");
+   renderAuth("login");const le=$("liEmail");if(le)le.value=email;
+  }
+ }catch(err){toast(err.message||"Could not create account. Please try again.");
+  btn.disabled=false;btn.textContent="Create Account"}
+ return false}
+async function doLogin(e){e.preventDefault();
+ const email=$("liEmail").value.trim(),pass=$("liPass").value;
+ let ok=true;
+ ok=fieldErr("eLiEmail",validEmail(email)?"":"Write a valid email address")&&ok;
+ ok=fieldErr("eLiPass",pass?"":"Please write your password")&&ok;
+ if(!ok)return false;
+ const btn=$("liBtn");btn.disabled=true;btn.textContent="Logging in...";
+ try{
+  const r=await fetch(SUPABASE_URL+"/auth/v1/token?grant_type=password",{method:"POST",headers:sbHeaders(),
+   body:JSON.stringify({email:email,password:pass})});
+  const d=await r.json().catch(()=>({}));
+  if(!r.ok)throw new Error(d.error_description||d.msg||d.message||"Login failed");
+  saveSession(d);toast("Welcome back ✓");
+  await loadProfile();renderProfile();loadMyOrders();
+ }catch(err){toast("Login failed. Check email/password, or confirm your email first.");
+  btn.disabled=false;btn.textContent="Login"}
+ return false}
+function doLogout(){saveSession(null);profile=null;toast("Logged out");renderAuth("login")}
+async function upsertProfile(row){
+ try{await fetch(SUPABASE_URL+"/rest/v1/profiles",{method:"POST",
+  headers:sbHeaders({Prefer:"resolution=merge-duplicates,return=minimal"}),
+  body:JSON.stringify(row)})}catch(e){}
+}
+async function loadProfile(){
+ if(!session||!session.user)return;
+ try{
+  const r=await fetch(SUPABASE_URL+"/rest/v1/profiles?select=*&id=eq."+session.user.id,{headers:sbHeaders()});
+  if(r.status===401){saveSession(null);toast("Session expired. Please log in again.");return}
+  const rows=await r.json().catch(()=>[]);
+  profile=Array.isArray(rows)&&rows.length?rows[0]:null;
+ }catch(e){profile=null}
+}
+function renderProfile(){
+ const u=session.user,meta=u.user_metadata||{};
+ const name=(profile&&profile.name)||meta.name||"",phone=(profile&&profile.phone)||meta.phone||"",addr=(profile&&profile.address)||"";
+ $("accountPanel").innerHTML=panelTop("My Account")+`
+ <p style="color:#8a6a72;font-size:14px;margin-top:6px">${esc(u.email||"")}</p>
+ <form onsubmit="return saveProfile(event)">
+  <label>Full Name</label><input id="pfName" value="${esc(name)}">
+  <label>Mobile Number</label><input id="pfPhone" value="${esc(phone)}" inputmode="tel"><div class="err" id="ePfPhone"></div>
+  <label>Delivery Address</label><textarea id="pfAddr" rows="2" placeholder="House, road, area, district">${esc(addr)}</textarea>
+  <button class="btn gold" type="submit">Save Profile</button>
+ </form>
+ <h2 class="sec">My Orders</h2><div id="myOrders"><p class="empty">Loading orders...</p></div>
+ <button class="btn plain" onclick="doLogout()">Logout</button>
+ </div>`;
+}
+async function saveProfile(e){e.preventDefault();
+ const phone=$("pfPhone").value.trim();
+ if(phone&&!validPhone(phone)){fieldErr("ePfPhone","Write a valid 11-digit mobile number starting with 01");return false}
+ fieldErr("ePfPhone","");
+ const row={id:session.user.id,name:$("pfName").value.trim(),phone:phone,address:$("pfAddr").value.trim()};
+ try{
+  const r=await fetch(SUPABASE_URL+"/rest/v1/profiles?id=eq."+session.user.id,{method:"PATCH",
+   headers:sbHeaders({Prefer:"return=minimal"}),body:JSON.stringify(row)});
+  if(r.status===401){saveSession(null);toast("Session expired. Please log in again.");renderAuth("login");return false}
+  if(!r.ok){await upsertProfile(row)}
+  profile=row;toast("Profile saved ✓");
+ }catch(err){toast("Could not save profile. Please try again.")}
+ return false}
+async function loadMyOrders(){
+ const box=$("myOrders");if(!box||!session)return;
+ try{
+  const r=await fetch(SUPABASE_URL+"/rest/v1/orders?select=*&order=created_at.desc",{headers:sbHeaders()});
+  if(r.status===401){box.innerHTML='<p class="empty">Session expired. Please log in again.</p>';return}
+  const rows=await r.json().catch(()=>[]);
+  if(!Array.isArray(rows)||!rows.length){box.innerHTML='<p class="empty">No orders yet.</p>';return}
+  box.innerHTML=rows.map(o=>{
+   const items=Array.isArray(o.items)?o.items.map(i=>esc(i.name)+" × "+i.qty).join(", "):"";
+   const dt=o.created_at?new Date(o.created_at).toLocaleDateString("en-GB"):"";
+   return `<div class="orderbox"><b>Order #${o.id}</b> · ${dt}<br>${items}<br>
+   Total: <b>${money(o.total)}</b> · Status: <b>${esc(o.status||"pending")}</b>
+   ${o.payment_method?`<br>Payment: ${esc(o.payment_method)}${o.payment_status?" ("+esc(o.payment_status)+")":""}`:""}</div>`}).join("");
+ }catch(e){box.innerHTML='<p class="empty">Could not load orders.</p>'}
+}
+
+/* Cart with quantity controls */
+function cartSub(){return cart.reduce((a,i)=>{const p=P.find(x=>x.id===i.id);return a+(p?p.price*i.qty:0)},0)}
+function syncCartCount(){$("cartCount").textContent=cart.reduce((a,i)=>a+i.qty,0)}
+function chQty(idx,d){cart[idx].qty+=d;if(cart[idx].qty<1)cart.splice(idx,1);syncCartCount();openCart()}
+function rmItem(idx){cart.splice(idx,1);syncCartCount();openCart()}
+function openCart(){
+ const sub=cartSub();
+ const lines=cart.length?cart.map((i,idx)=>{const p=P.find(x=>x.id===i.id);if(!p)return "";
+  return `<div class="line" style="align-items:center"><span>${esc(p.name)}<br><small>${esc(p.code)} · Size ${esc(i.size)} · ${money(p.price)}</small></span>
+  <span style="display:flex;align-items:center;gap:7px"><button class="qtybtn" onclick="chQty(${idx},-1)">−</button><b>${i.qty}</b><button class="qtybtn" onclick="chQty(${idx},1)">+</button>
+  <b>${money(p.price*i.qty)}</b><button onclick="rmItem(${idx})" style="border:none;background:none;cursor:pointer;font-size:16px" aria-label="Remove">✕</button></span></div>`}).join("")
+  :'<p class="empty">Your bag is empty.</p>';
+ $("cartPanel").innerHTML=panelTop("Your Bag")+lines+
+ (cart.length?`
+  <label style="display:block;font-size:13px;font-weight:600;margin:14px 0 4px">Delivery Area</label>
+  <select id="cartArea" onchange="coArea=+this.value;openCart()" style="width:100%;padding:11px;border:1px solid #e5cfc9;border-radius:10px;font-size:15px">
+   <option value="60" ${coArea===60?"selected":""}>Inside Dhaka — ৳60</option>
+   <option value="120" ${coArea===120?"selected":""}>Outside Dhaka — ৳120</option></select>
+  <div class="line"><span>Subtotal</span><b>${money(sub)}</b></div>
+  <div class="line"><span>Delivery Charge</span><b>${money(coArea)}</b></div>
+  <div class="line"><span>Total</span><b>${money(sub+coArea)}</b></div>
+  <button class="btn gold" onclick="openCheckout()">Proceed to Checkout</button>
+  <button class="btn wa" onclick="waCart()">Order on WhatsApp</button>`:"")+"</div>";
+ openSheet("cartSheet");
+}
+
+/* 3-step checkout */
+let co={name:"",phone:"",email:"",address:"",trx:""};
+function openCheckout(){if(!cart.length){toast("Your bag is empty");return}
+ coStep=1;
+ const meta=session&&session.user?(session.user.user_metadata||{}):{};
+ if(!co.name)co.name=(profile&&profile.name)||meta.name||"";
+ if(!co.phone)co.phone=(profile&&profile.phone)||meta.phone||"";
+ if(!co.email&&session&&session.user)co.email=session.user.email||"";
+ if(!co.address&&profile)co.address=profile.address||"";
+ renderCheckout();openSheet("cartSheet")}
+function stepBar(){const names=["1. Delivery","2. Payment","3. Review"];
+ return `<div class="steps">${names.map((n,i)=>`<div class="${coStep===i+1?"on":""}">${n}</div>`).join("")}</div>`}
+function orderSummary(){
+ const sub=cartSub();
+ const lines=cart.map(i=>{const p=P.find(x=>x.id===i.id);return p?`<div class="line"><span>${esc(p.name)}<br><small>${esc(p.code)} · Size ${esc(i.size)} × ${i.qty}</small></span><b>${money(p.price*i.qty)}</b></div>`:""}).join("");
+ return lines+`<div class="line"><span>Subtotal</span><b>${money(sub)}</b></div>
+ <div class="line"><span>Delivery (${coArea===60?"Inside Dhaka":"Outside Dhaka"})</span><b>${money(coArea)}</b></div>
+ <div class="line"><span>Total</span><b>${money(sub+coArea)}</b></div>`;
+}
+function renderCheckout(){
+ let body="";
+ if(coStep===1){
+  body=`${session&&session.user?"":`<div class="orderbox">You can order as a guest, or <a href="#" onclick="closeSheet('cartSheet');openAccount();return false"><b>create an account</b></a> to track your orders.</div>`}
+  <form onsubmit="return coNext1(event)">
+   <label>Full Name</label><input id="coName" value="${esc(co.name)}" placeholder="Your name"><div class="err" id="eCoName"></div>
+   <label>Mobile Number</label><input id="coPhone" value="${esc(co.phone)}" placeholder="01XXXXXXXXX" inputmode="tel"><div class="err" id="eCoPhone"></div>
+   <label>Email</label><input id="coEmail" value="${esc(co.email)}" placeholder="you@example.com" inputmode="email"><div class="err" id="eCoEmail"></div>
+   <label>Full Delivery Address</label><textarea id="coAddr" rows="2" placeholder="House, road, area, district">${esc(co.address)}</textarea><div class="err" id="eCoAddr"></div>
+   <label>Delivery Area</label>
+   <select id="coAreaSel"><option value="60" ${coArea===60?"selected":""}>Inside Dhaka — ৳60</option>
+   <option value="120" ${coArea===120?"selected":""}>Outside Dhaka — ৳120</option></select>
+   <button class="btn gold" type="submit">Continue to Payment</button>
+  </form>`;
+ }else if(coStep===2){
+  const opt=(v,t,d)=>`<label class="payopt ${payMethod===v?"on":""}" onclick="payMethod='${v}';renderCheckout()">
+   <input type="radio" name="pay" ${payMethod===v?"checked":""}><span><b>${t}</b><br><small>${d}</small></span></label>`;
+  body=opt("cod","Cash on Delivery","Pay cash when your parcel arrives. Recommended.")
+   +opt("bkash","bKash (Send Money)","Send money to our number (coming soon), then write the TrxID below.")
+   +opt("nagad","Nagad (Send Money)","Send money to our number (coming soon), then write the TrxID below.")
+   +(payMethod!=="cod"?`<label>Transaction ID (TrxID)</label><input id="coTrx" value="${esc(co.trx)}" placeholder="e.g. 9HX7K2LMNP">`:"")
+   +`<button class="btn gold" onclick="coNext2()">Continue to Review</button>
+     <button class="btn plain" onclick="coStep=1;renderCheckout()">Back</button>`;
+ }else{
+  const payName=payMethod==="cod"?"Cash on Delivery":(payMethod==="bkash"?"bKash":"Nagad")+(co.trx?" · TrxID: "+esc(co.trx):"");
+  body=`<div class="orderbox"><b>Deliver to:</b> ${esc(co.name)}<br>${esc(co.phone)}${co.email?"<br>"+esc(co.email):""}<br>${esc(co.address)}<br>${coArea===60?"Inside Dhaka":"Outside Dhaka"}</div>
+   <div class="orderbox"><b>Payment:</b> ${payName}</div>
+   <h3 style="margin-top:16px">Your Items</h3>${orderSummary()}
+   <button class="btn gold" id="confirmBtn" onclick="confirmOrder()">Confirm Order</button>
+   <button class="btn plain" onclick="coStep=2;renderCheckout()">Back</button>`;
+ }
+ $("cartPanel").innerHTML=panelTop("Checkout")+stepBar()+body+"</div>";
+ $("cartSheet").scrollTop=0;
+}
+function coNext1(e){e.preventDefault();
+ co.name=$("coName").value.trim();co.phone=$("coPhone").value.trim();
+ co.email=$("coEmail").value.trim();co.address=$("coAddr").value.trim();coArea=+$("coAreaSel").value;
+ let ok=true;
+ ok=fieldErr("eCoName",co.name?"":"Please write your name")&&ok;
+ ok=fieldErr("eCoPhone",validPhone(co.phone)?"":"Write a valid 11-digit mobile number starting with 01")&&ok;
+ ok=fieldErr("eCoEmail",!co.email||validEmail(co.email)?"":"Write a valid email address")&&ok;
+ ok=fieldErr("eCoAddr",co.address?"":"Please write your full delivery address")&&ok;
+ if(!ok)return false;
+ coStep=2;renderCheckout();return false}
+function coNext2(){const t=$("coTrx");co.trx=t?t.value.trim():"";coStep=3;renderCheckout()}
+async function confirmOrder(){
+ const sub=cartSub();
+ const payload={customer_name:co.name,phone:co.phone,email:co.email||null,address:co.address,
+  area:coArea===60?"Inside Dhaka":"Outside Dhaka",
+  items:cart.map(i=>{const p=P.find(x=>x.id===i.id);
+   return {code:p.code,name:p.name,price:p.price,qty:i.qty,size:i.size}}),
+  subtotal:sub,delivery_charge:coArea,total:sub+coArea,
+  payment_method:payMethod,payment_status:payMethod==="cod"?"pending":"awaiting_verification",
+  trx_id:co.trx||null};
+ if(session&&session.user)payload.user_id=session.user.id;
+ const btn=$("confirmBtn");btn.disabled=true;btn.textContent="Placing order...";
+ async function post(body){
+  return fetch(SUPABASE_URL+"/rest/v1/orders",{method:"POST",
+   headers:sbHeaders({Prefer:"return=minimal"}),body:JSON.stringify(body)});
+ }
+ try{
+  let r=await post(payload);
+  if(!r.ok){
+   const basic=Object.assign({},payload);
+   delete basic.email;delete basic.user_id;delete basic.payment_method;
+   delete basic.payment_status;delete basic.trx_id;
+   r=await post(basic);
+  }
+  if(!r.ok)throw new Error("HTTP "+r.status);
+  const total=payload.total,itemsHtml=orderSummary(),payLabel=payMethod==="cod"?"Cash on Delivery":(payMethod==="bkash"?"bKash":"Nagad");
+  cart=[];syncCartCount();co={name:"",phone:"",email:"",address:"",trx:""};payMethod="cod";
+  $("cartPanel").innerHTML=panelTop("Order Confirmed ✓")+`
+   <p style="margin-top:8px">Thank you! Your order has been received.</p>
+   <p style="margin-top:6px"><b>We will call you to confirm</b> before delivery. Please keep your phone open.</p>
+   ${itemsHtml}
+   <div class="line"><span>Payment</span><b>${payLabel}</b></div>
+   <button class="btn gold" onclick="goHome()">Continue Shopping</button></div>`;
+  $("cartSheet").scrollTop=0;
+ }catch(err){
+  toast("Sorry, the order could not be sent. Please check your internet and try again.");
+  btn.disabled=false;btn.textContent="Confirm Order";
+ }
+}
+updateAcctBtn();
+
 </script>
 </body>
 </html>
