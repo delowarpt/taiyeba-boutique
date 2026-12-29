@@ -227,7 +227,7 @@ header{background:rgba(255,250,244,.88);backdrop-filter:blur(14px);border-bottom
 .sec-head h2{color:var(--maroon);font-size:clamp(32px,4vw,48px)}
 .sec-head .rule{width:auto;height:auto;background:none;color:var(--gold);font-size:20px;margin-top:12px}
 .sec-head .rule::before{content:'— ❀ —';letter-spacing:6px}
-.tile{border-radius:999px 999px 20px 20px;border:2px solid rgba(212,175,55,.65);box-shadow:0 18px 40px rgba(92,18,38,.16);transition:.35s}
+.tile{border-radius:16px;border:2px solid rgba(212,175,55,.65);box-shadow:0 18px 40px rgba(92,18,38,.16);transition:.35s}
 .tile:hover{transform:translateY(-8px);box-shadow:0 28px 54px rgba(92,18,38,.28);border-color:var(--gold2)}
 .tile::after{background:linear-gradient(180deg,transparent 48%,rgba(61,10,26,.78))}
 .tile .tlabel{text-align:center;padding:24px 12px}
@@ -1117,7 +1117,8 @@ function setHeroTiles(){
  if(story)$('storyImg').src=story.img;
  const names=['Saree','Three-Piece','Two-Piece','Burqa'];
  $('tiles').innerHTML=names.map(n=>{const c=P.filter(p=>p.cat===n).length;
-  return `<button class="tile" onclick="pickCat('${n}')"><img src="${firstImg(n)}" alt="${n} collection" loading="lazy" onerror="this.remove()"><span class="tlabel"><span>${c} Pieces</span><b>${n}</b></span></button>`}).join('');
+  const imgs=P.filter(p=>p.cat===n&&p.img).map(p=>p.img);
+  return `<button class="tile" onclick="pickCat('${n}')"><img src="${imgs[0]||''}" data-fallback="${imgs[1]||''}" alt="${n} collection" loading="lazy" referrerpolicy="no-referrer" onerror="if(this.dataset.fallback){this.src=this.dataset.fallback;this.dataset.fallback=''}else this.remove()"><span class="tlabel"><span>${c} Pieces</span><b>${n}</b></span></button>`}).join('');
  observeReveal();
 }
 function observeReveal(){
