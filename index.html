@@ -536,6 +536,23 @@ html[data-theme="dark"] .brand img.logo-img,html[data-theme="dark"] img.logo-img
  header .cartbtn{width:40px;height:40px;flex:none}
  #faqBtn,#waChat,#installBtn,#backTop{width:46px;height:46px;min-width:46px;right:10px;font-size:20px}
 }
+
+/* Header tap-target separation: menu left slot, logo center */
+header{position:sticky}
+header .hleft{width:48px;min-width:48px;flex:none;position:relative;z-index:6}
+header .hamburger{width:44px;height:44px;position:relative;z-index:7;touch-action:manipulation}
+header .brand{justify-self:center;position:relative;z-index:1;pointer-events:none}
+header .brand .logo-anim{pointer-events:auto;margin:0 auto}
+header .hright{position:relative;z-index:6}
+@media(max-width:380px){header .brand,header .brand .logo-anim{width:min(112px,30vw)}header .iconbtn{padding:6px 2px;font-size:10.5px}}
+@media(max-width:640px){
+ header{grid-template-columns:48px minmax(0,1fr) auto;column-gap:6px;padding:8px 8px}
+ header .hleft{width:44px;min-width:44px}
+ header .hamburger{width:44px;height:44px}
+ header .brand{width:min(132px,34vw);justify-self:center}
+ header .brand .logo-anim{width:min(132px,34vw)}
+ header .hright{gap:1px}
+}
 </style>
 
 <style>
