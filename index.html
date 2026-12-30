@@ -461,6 +461,47 @@ table.size tr:nth-child(even) td{background:#fff8f4}
 .gift-form{max-width:560px;margin:0 auto;text-align:left;background:#fff;border:1px solid #ecd9c8;border-radius:18px;padding:22px;box-shadow:0 10px 30px rgba(92,18,38,.08)}
 .pointsbox{background:#fff8f1;border:1px solid #d8b98a;border-radius:14px;padding:14px;margin:14px 0;text-align:center}.pointsbox b{font-size:26px;color:#5c1226}
 .giftcode{font-size:22px;font-weight:800;letter-spacing:1px;color:#5c1226;background:#fff8f1;border:2px dashed #d8b98a;border-radius:12px;padding:14px;text-align:center;margin:12px 0}
+
+/* ===== Compare, language & dark mode ===== */
+.comparebtn{margin-top:9px;background:none;border:1px solid var(--line);border-radius:20px;padding:7px 14px;font:inherit;font-size:12px;font-weight:700;color:var(--maroon,#5c1226);cursor:pointer}
+.comparebtn.on{background:#5c1226;color:#ffe9b8;border-color:#d4af37}
+#compareTray{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:95;background:#3d0a1a;color:#fff8f1;border:1px solid #d4af37;border-radius:16px;padding:12px 14px;display:none;gap:10px;align-items:center;max-width:94vw;box-shadow:0 16px 44px rgba(43,6,18,.4);font-size:13.5px}
+#compareTray.show{display:flex}
+#compareTray button{border:none;border-radius:20px;padding:9px 16px;font:inherit;font-weight:700;cursor:pointer;background:#d4af37;color:#3d0a1a}
+#compareTray button:disabled{opacity:.45;cursor:not-allowed}
+#compareTray button.clear{background:transparent;color:#ffe9b8;border:1px solid rgba(255,233,184,.6)}
+table.compare{width:100%;border-collapse:collapse;margin:14px 0}
+table.compare th,table.compare td{border:1px solid var(--line);padding:11px 10px;font-size:14px;vertical-align:top;width:38%}
+table.compare th:first-child,table.compare td:first-child{width:24%;color:var(--mut);font-size:11px;letter-spacing:1.5px;text-transform:uppercase;font-weight:700}
+table.compare img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:top center;display:block}
+.langbtn,.themebtn{border:1px solid rgba(212,175,55,.7)!important;border-radius:20px;padding:7px 11px!important}
+html[data-theme="dark"]{--bg:#171017;--soft:#241722;--ink:#f5e9e2;--mut:#c4a9b4;--line:#4a2c3d;--card:#21141f;--blush:#3a1a2c}
+html[data-theme="dark"] body{background:radial-gradient(circle at 12% 0%,rgba(122,26,56,.35),transparent 34%),radial-gradient(circle at 92% 18%,rgba(212,175,55,.1),transparent 30%),#171017;color:var(--ink)}
+html[data-theme="dark"] header{background:rgba(23,16,23,.92)}
+html[data-theme="dark"] .hnav button,html[data-theme="dark"] .iconbtn{color:#f0d9c8}
+html[data-theme="dark"] .hero,html[data-theme="dark"] .story{background:var(--soft)}
+html[data-theme="dark"] .panel,html[data-theme="dark"] .panel .top{background:#21141f;color:var(--ink)}
+html[data-theme="dark"] .card{background:var(--card)}
+html[data-theme="dark"] .price,html[data-theme="dark"] .bigprice{color:#ffd9a8}
+html[data-theme="dark"] .btn{background:#2a1a28;color:var(--ink);border-color:#5a3a4e}
+html[data-theme="dark"] .btn.gold{background:#7a1a38;color:#fff;border-color:#7a1a38}
+html[data-theme="dark"] .btn.plain{background:#2a1a28}
+html[data-theme="dark"] input,html[data-theme="dark"] textarea,html[data-theme="dark"] select{background:#1c111c!important;color:var(--ink)!important;border-color:#5a3a4e!important}
+html[data-theme="dark"] .orderbox,html[data-theme="dark"] .repcard,html[data-theme="dark"] .info-card,html[data-theme="dark"] .areacheck,html[data-theme="dark"] .reviewbox,html[data-theme="dark"] .refbox{background:#241722;border-color:#4a2c3d;color:var(--ink)}
+html[data-theme="dark"] .repcard b{color:#ffd9a8}
+html[data-theme="dark"] .menu-drawer{background:linear-gradient(180deg,#21141f,#2a1626)}
+html[data-theme="dark"] .menu-list button{color:#f0d9c8}
+html[data-theme="dark"] .menu-list .mi{background:#2a1a28}
+html[data-theme="dark"] .offer,html[data-theme="dark"] .info-sec,html[data-theme="dark"] .section{background:transparent}
+html[data-theme="dark"] .badge{background:rgba(23,16,23,.9);color:#ffe9b8}
+html[data-theme="dark"] .sizes button{background:#2a1a28;color:var(--ink)}
+html[data-theme="dark"] .sizes button.on{background:#7a1a38;color:#fff}
+html[data-theme="dark"] .steps div{background:#2a1a28}
+html[data-theme="dark"] .steps div.on{background:#7a1a38}
+html[data-theme="dark"] .payopt.on{background:#2a1a28}
+html[data-theme="dark"] .comparebtn{color:#ffd9a8}
+html[data-theme="dark"] .brand img.logo-img,html[data-theme="dark"] img.logo-img-sm{background:#fff;border-radius:12px;padding:2px}
+@media(max-width:640px){.langbtn,.themebtn{padding:6px 8px!important;font-size:11px}}
 </style>
 
 <style>
@@ -587,6 +628,8 @@ img.logo-img-sm{height:46px;width:auto;display:block;flex:none}
     <span class="logo-anim"><img class="logo-img js-logo" alt="তাইয়েবা বুটিক"><span class="logo-name">TAIYEBA</span><span class="logo-sub">BOUTIQUE</span></span>
   </button>
   <div class="hright">
+    <button class="iconbtn langbtn" id="langBtn" onclick="toggleLang()" title="English / বাংলা">EN</button>
+    <button class="iconbtn themebtn" id="themeBtn" onclick="toggleTheme()" title="ডার্ক মোড" aria-label="ডার্ক মোড">🌙</button>
     <button class="iconbtn" id="acctBtn" onclick="openAccount()">অ্যাকাউন্ট</button>
     <button class="iconbtn" onclick="openCart()">ব্যাগ (<span id="cartCount">০</span>)</button>
   </div>
@@ -716,6 +759,16 @@ img.logo-img-sm{height:46px;width:auto;display:block;flex:none}
   <p class="empty" id="empty" style="display:none">কোনো পণ্য পাওয়া যায়নি · No product found.</p>
 </main>
 
+<section class="section" id="recentSec" style="display:none;padding-top:30px">
+  <div class="sec-head">
+    <div class="eyebrow">👀 সম্প্রতি দেখেছেন</div>
+    <h2>সম্প্রতি দেখা পণ্য</h2>
+    <div class="rule"></div>
+    <button class="comparebtn" onclick="clearRecent()">তালিকা মুছে ফেলুন</button>
+  </div>
+  <div class="grid" id="recentGrid"></div>
+</section>
+
 <section class="story reveal">
   <div class="story-in">
     <img id="storyImg" alt="তাইয়েবা বুটিকের শাড়ির কালেকশন" loading="lazy">
@@ -822,6 +875,8 @@ img.logo-img-sm{height:46px;width:auto;display:block;flex:none}
 <div class="sheet" id="detailSheet"><div class="panel" id="detailPanel"></div></div>
 <div class="sheet" id="cartSheet"><div class="panel" id="cartPanel"></div></div>
 <div class="sheet" id="accountSheet"><div class="panel" id="accountPanel"></div></div>
+<div class="sheet" id="compareSheet"><div class="panel" id="comparePanel"></div></div>
+<div id="compareTray"></div>
 <div class="viewer" id="viewer">
   <div class="vbar"><button onclick="closeViewer()">✕ বন্ধ</button><span id="zoomPct">100%</span><div class="spacer"></div><button onclick="zoomStep(-0.5)">−</button><button onclick="zoomStep(0.5)">+</button></div>
   <div class="stage" id="stage"><div class="img" id="viewerImg">T</div></div>
@@ -883,7 +938,7 @@ function card(p){const out=p.stock!==undefined&&p.stock!==null&&+p.stock<=0;retu
  <div class="ph" style="background:linear-gradient(150deg,${p.c1},${p.c2});${out?'filter:grayscale(1);opacity:.75':''}">${p.sample===false?'':'<span class="badge">নমুনা</span>'}<span class="cod">${out?'স্টকে নাই':'ক্যাশ অন ডেলিভারি'}</span>${p.img?`<img src="${p.img}" alt="${esc(p.name)}" loading="lazy" onerror="this.remove()">`:p.name[0]}${out?'':`<button class="quickadd" onclick="event.stopPropagation();quickAdd(${p.id})">ব্যাগে যোগ করুন</button>`}</div>
  <div class="info"><h3>${p.name}</h3><div class="fabric">${catLabel(p.cat)} · কাপড়: ${p.fabric} · ${p.quality}</div>
  <span class="price">${money(p.price)}</span>${p.old?`<span class="old">${money(p.old)}</span>`:""}${p.stock!==undefined&&p.stock!==null&&+p.stock<=0?'<div style="color:#b3261e;font-weight:700;font-size:13px">স্টকে নাই</div>':""}
- <div class="code">${p.code}</div></div></article>`}
+ <div class="code">${p.code}</div><button class="comparebtn" data-compare-id="${p.id}" onclick="event.stopPropagation();toggleCompare(${p.id})">⚖️ তুলনা করুন</button></div></article>`}
 function render(){cats();const q=$("q").value.trim().toLowerCase();
  const pr=($("priceSel")?$("priceSel").value:"").split("-").map(Number);
  let list=P.filter(p=>(cat==="All"||p.cat===cat)&&(!q||p.name.toLowerCase().includes(q)||p.code.toLowerCase().includes(q))&&(!pr[1]||(p.price>=pr[0]&&p.price<=pr[1])));
@@ -896,10 +951,10 @@ function openMenu(){$("menuDrawer").classList.add("open");$("menuOverlay").class
 function closeMenu(){var d=$("menuDrawer"),o=$("menuOverlay");if(d)d.classList.remove("open");if(o)o.classList.remove("open");document.body.style.overflow=""}
 document.addEventListener("keydown",function(e){if(e.key==="Escape")closeMenu()});
 function menuGo(a){closeMenu();setTimeout(function(){if(a==="home")goHome();else if(a==="all"){cat="All";render();document.getElementById("shop").scrollIntoView({behavior:"smooth"})}else if(a==="account")openAccount();else if(a==="bag")openCart();else if(a==="offer"||a==="gift"||a==="eid"||a==="delivery"||a==="size"||a==="faq"){var el=document.getElementById(a+"Sec");if(el)el.scrollIntoView({behavior:"smooth"})}else pickCat(a)},60)}
-function goHome(){closeMenu();cat="All";$("q").value="";if($("sortSel"))$("sortSel").value="";if($("priceSel"))$("priceSel").value="";if(window.closeViewer)closeViewer();closeSheet("detailSheet");closeSheet("cartSheet");closeSheet("accountSheet");render();window.scrollTo({top:0,behavior:"smooth"})}
+function goHome(){closeMenu();cat="All";$("q").value="";if($("sortSel"))$("sortSel").value="";if($("priceSel"))$("priceSel").value="";if(window.closeViewer)closeViewer();closeSheet("detailSheet");closeSheet("cartSheet");closeSheet("accountSheet");closeSheet("compareSheet");render();window.scrollTo({top:0,behavior:"smooth"})}
 function closeSheet(id){$(id).classList.remove("open");document.body.style.overflow=""}
 function openSheet(id){$(id).classList.add("open");document.body.style.overflow="hidden";$(id).scrollTop=0}
-function openDetail(id){cur=P.find(p=>p.id===id);curSize=cur.size.split(" / ")[0];
+function openDetail(id){cur=P.find(p=>p.id===id);curSize=cur.size.split(" / ")[0];if(window.trackRecent)trackRecent(id);
  const sizes=cur.size.split(" / ").map(s=>`<button class="${s===curSize?'on':''}" onclick="curSize='${s}';openDetail(${cur.id})">${s}</button>`).join("");
  const more=[...P.filter(p=>p.id!==cur.id&&p.cat===cur.cat),...P.filter(p=>p.id!==cur.id&&p.cat!==cur.cat)];
  $("detailPanel").innerHTML=`
@@ -925,6 +980,7 @@ function openDetail(id){cur=P.find(p=>p.id===id);curSize=cur.size.split(" / ")[0
   <button class="btn gold" onclick="addCart(true)">এখনই অর্ডার করুন— ক্যাশ অন ডেলিভারি</button>
   <button class="btn rose" onclick="addCart(false)">ব্যাগে যোগ করুন</button>
   <button class="btn wa" onclick="waOrder()">হোয়াটসঅ্যাপে অর্ডার</button>`}
+  <button class="btn plain" data-compare-id="${cur.id}" onclick="toggleCompare(${cur.id})">⚖️ তুলনা করুন</button>
   <h2 class="sec">ক্রেতার রিভিউ</h2><div id="reviewBox"><p class="empty">রিভিউ লোড হচ্ছে......</p></div>
   <form onsubmit="return submitReview(event)">
    <label>আপনার নাম</label><input id="rvName" placeholder="আপনার নাম">
@@ -2782,6 +2838,202 @@ async function renderAdminReferrals(){const box=$("adminBody");box.innerHTML='<p
 try{const refParam=new URLSearchParams(location.search).get("ref");
  if(refParam&&/^TB-REF-[A-Za-z0-9]{6}$/.test(refParam)){appliedReferral={code:refParam.toUpperCase()};localStorage.setItem("tb_ref_code",appliedReferral.code)}
  else{const savedRef=localStorage.getItem("tb_ref_code");if(savedRef)appliedReferral={code:savedRef}}}catch(e){}
+
+/* ===== পণ্য তুলনা, English টগল, ডার্ক মোড ===== */
+let compareIds=[];try{compareIds=JSON.parse(localStorage.getItem("tb_compare")||"[]").slice(0,2)}catch(e){compareIds=[]}
+function saveCompare(){try{localStorage.setItem("tb_compare",JSON.stringify(compareIds))}catch(e){}}
+function toggleCompare(id){
+ const i=compareIds.indexOf(id);
+ if(i>=0){compareIds.splice(i,1);toast("তুলনা থেকে বাদ দেওয়া হয়েছে")}
+ else if(compareIds.length>=2){toast("সর্বোচ্চ ২টি পণ্য তুলনা করা যাবে — আগে একটি বাদ দিন");return}
+ else{compareIds.push(id);toast(compareIds.length===2?"২টি পণ্য বাছাই হয়েছে — এখন তুলনা দেখুন":"তুলনায় যোগ হয়েছে, আরেকটি পণ্য বাছুন")}
+ saveCompare();renderCompareTray()}
+function clearCompare(){compareIds=[];saveCompare();renderCompareTray()}
+function renderCompareTray(){
+ document.querySelectorAll("[data-compare-id]").forEach(function(b){
+  const on=compareIds.includes(+b.getAttribute("data-compare-id"));
+  b.classList.toggle("on",on);
+  if(b.classList.contains("comparebtn"))b.textContent=on?"✓ তুলনায় আছে":"⚖️ তুলনা করুন";
+  else b.textContent=on?"✓ তুলনায় আছে (বাদ দিতে চাপ দিন)":"⚖️ তুলনা করুন"});
+ const tray=$("compareTray");if(!tray)return;
+ const list=compareIds.map(function(id){return P.find(function(p){return p.id===id})}).filter(Boolean);
+ if(!list.length){tray.className="";tray.innerHTML="";return}
+ tray.className="show";
+ tray.innerHTML="<span>⚖️ "+list.map(function(p){return esc(p.name)}).join(" বনাম ")+(list.length<2?" — আরেকটি পণ্য বাছুন":"")+"</span>"
+  +'<button onclick="openCompare()"'+(list.length<2?" disabled":"")+'>তুলনা দেখুন</button>'
+  +'<button class="clear" onclick="clearCompare()">মুছুন</button>'}
+function compareRow(label,a,b){return "<tr><td>"+label+"</td><td>"+a+"</td><td>"+b+"</td></tr>"}
+function openCompare(){
+ const list=compareIds.map(function(id){return P.find(function(p){return p.id===id})}).filter(Boolean);
+ if(list.length<2){toast("তুলনার জন্য ২টি পণ্য বাছুন");return}
+ const a=list[0],b=list[1];
+ const stockTxt=function(p){return p.stock!==undefined&&p.stock!==null&&+p.stock<=0?'<span style="color:#b3261e;font-weight:700">স্টকে নাই</span>':"স্টকে আছে"};
+ const photo=function(p){return (p.img?'<img src="'+p.img+'" alt="'+esc(p.name)+'" onerror="this.remove()">':"")+"<b>"+esc(p.name)+"</b>"};
+ $("comparePanel").innerHTML='<div class="top"><button class="brand" onclick="goHome()" style="display:flex;align-items:center;gap:8px">'+LOGO_SM+'<b class="logo-name-sm">TAIYEBA BOUTIQUE</b></button>'
+  +'<button class="x" onclick="closeSheet(\'compareSheet\')">✕</button></div><div class="pad">'
+  +'<h2 style="font-family:Georgia,serif">⚖️ পণ্যের তুলনা</h2>'
+  +'<table class="compare"><tr><th>বৈশিষ্ট্য</th><th>'+photo(a)+'</th><th>'+photo(b)+'</th></tr>'
+  +compareRow("দাম","<b>"+money(a.price)+"</b>"+(a.old?' <span class="old">'+money(a.old)+"</span>":""),"<b>"+money(b.price)+"</b>"+(b.old?' <span class="old">'+money(b.old)+"</span>":""))
+  +compareRow("ক্যাটাগরি",esc(catLabel(a.cat)),esc(catLabel(b.cat)))
+  +compareRow("কাপড়",esc(a.fabric||"—"),esc(b.fabric||"—"))
+  +compareRow("কোয়ালিটি",esc(a.quality||"—"),esc(b.quality||"—"))
+  +compareRow("কাজ",esc(a.work||"—"),esc(b.work||"—"))
+  +compareRow("সাইজ",esc(a.size||"—"),esc(b.size||"—"))
+  +compareRow("মাপ",esc(a.measure||"—"),esc(b.measure||"—"))
+  +compareRow("যত্ন",esc(a.care||"—"),esc(b.care||"—"))
+  +compareRow("স্টক",stockTxt(a),stockTxt(b))
+  +compareRow("পণ্যের কোড",esc(a.code),esc(b.code))
+  +"</table>"
+  +'<div style="display:flex;gap:8px;flex-wrap:wrap">'
+  +'<button class="btn gold" style="flex:1;margin:0" onclick="quickAdd('+a.id+')">ব্যাগে যোগ করুন — '+esc(a.name)+'</button>'
+  +'<button class="btn gold" style="flex:1;margin:0" onclick="quickAdd('+b.id+')">ব্যাগে যোগ করুন — '+esc(b.name)+'</button></div>'
+  +'<button class="btn plain" onclick="clearCompare();closeSheet(\'compareSheet\')">তুলনা মুছে ফেলুন</button>'
+  +"</div>";
+ openSheet("compareSheet")}
+/* ডার্ক মোড */
+function applyTheme(t){const dark=t==="dark";
+ document.documentElement.setAttribute("data-theme",dark?"dark":"light");
+ const b=$("themeBtn");if(b){b.textContent=dark?"☀️":"🌙";b.title=dark?"লাইট মোড":"ডার্ক মোড";b.setAttribute("aria-label",b.title)}
+ try{localStorage.setItem("tb_theme",dark?"dark":"light")}catch(e){}}
+function toggleTheme(){applyTheme(document.documentElement.getAttribute("data-theme")==="dark"?"light":"dark");
+ toast(document.documentElement.getAttribute("data-theme")==="dark"?"ডার্ক মোড চালু হয়েছে 🌙":"লাইট মোড চালু হয়েছে ☀️")}
+/* English টগল — মূল UI-এর অভিধান, ব্র্যান্ডের নাম বদলায় না */
+const I18N=[
+["সারা বাংলাদেশে ক্যাশ অন ডেলিভারি","Cash on Delivery all over Bangladesh"],
+["প্রিমিয়াম কোয়ালিটি, সৎ দাম","Premium quality, honest price"],
+["নতুন কালেকশন এসেছে","New collection has arrived"],
+["হোম ডেলিভারি","Home Delivery"],["আমার অ্যাকাউন্ট","My Account"],["অ্যাকাউন্ট","Account"],
+["শপিং ব্যাগ","Shopping Bag"],["ব্যাগে যোগ করুন","Add to Bag"],["ব্যাগ","Bag"],
+["হোম","Home"],["সব পণ্য দেখুন","Shop All Products"],["সব পণ্য","All Products"],
+["ঈদ কালেকশন","Eid Collection"],["অফার","Offers"],["গিফট কার্ড","Gift Card"],
+["ডেলিভারি তথ্য","Delivery Info"],["সাইজ গাইড","Size Guide"],["সাধারণ প্রশ্ন","FAQ"],
+["রিটার্ন আবেদন","Return Request"],["ফেসবুক পেজ শীঘ্রই আসছে","Facebook page coming soon"],
+["ফেসবুক পেজ","Facebook Page"],["মেনু","Menu"],
+["থ্রি-পিস","Three-Piece"],["দুই-পিস","Two-Piece"],["শাড়ি","Saree"],["বোরকা","Burqa"],
+["নতুন সিজন","New Season"],["নতুন","New"],["কালেকশন","Collection"],
+["যত্নে বাছাই করা, সৌন্দর্যে পরার মতো।","Carefully chosen, made to wear beautifully."],
+["প্রিমিয়াম কাপড়, সৎ দাম, আপনার দরজায় পৌঁছে যাবে।","Premium fabric, honest prices, delivered to your door."],
+["এখনই কিনুন","Shop Now"],["প্রিমিয়াম কোয়ালিটি","Premium Quality"],["ক্যাশ অন ডেলিভারি","Cash on Delivery"],
+["বিশেষ অফার শীঘ্রই আসছে","Special offer coming soon"],["বিশেষ অফার","Special Offer"],
+["ঈদ ও বিশেষ দিনে আকর্ষণীয় অফার আসবে ইনশাআল্লাহ। ততদিন আমাদের নতুন কালেকশন দেখে নিন।","Attractive offers will come for Eid and special days, In Sha Allah. Until then, explore our new collection."],
+["পণ্য দেখুন","View Products"],["ঈদ স্পেশাল","Eid Special"],
+["ঈদের নতুন কালেকশন শীঘ্রই আসছে ইনশাআল্লাহ। আপাতত নমুনা পণ্য থেকে পছন্দ দেখে নিন।","Our new Eid collection is coming soon, In Sha Allah. For now, browse the sample products."],
+["উপহার","Gift"],["আপনার স্টাইল বেছে নিন","Choose Your Style"],["ক্যাটাগরি","Category"],
+["নাম বা কোড খুঁজুন","Search by name or code"],["দাম অনুযায়ী সাজান:","Sort by price:"],
+["সাধারণ ক্রম","Default order"],["কম থেকে বেশি","Low to high"],["বেশি থেকে কম","High to low"],
+["দামের সীমা:","Price range:"],["সব দাম","All prices"],["পর্যন্ত","up to"],["এর বেশি","and above"],
+["কোনো পণ্য পাওয়া যায়নি","No product found"],["নমুনা","Sample"],["স্টকে নাই","Out of stock"],
+["কাপড়:","Fabric:"],["কাপড়ের কোয়ালিটি","Fabric Quality"],["কোয়ালিটি","Quality"],
+["পণ্যের কোড:","Product code:"],["পণ্যের কোড","Product Code"],["সাইজ","Size"],
+["এখনই অর্ডার করুন— ক্যাশ অন ডেলিভারি","Order Now — Cash on Delivery"],
+["হোয়াটসঅ্যাপে অর্ডার","Order on WhatsApp"],["ক্রেতার রিভিউ","Customer Reviews"],
+["আপনার নাম","Your name"],["রেটিং","Rating"],["আপনার মতামত","Your review"],
+["পণ্যটা কেমন লাগলো লিখুন","Tell us how you liked it"],["রিভিউ দিন","Submit Review"],
+["আরো পণ্য দেখুন","More Products"],["কাজ","Work"],["মাপ","Measurement"],["যত্ন","Care"],
+["ব্লাউজ পিস","Blouse Piece"],["আমাদের গল্প","Our Story"],
+["প্রতিদিনের সৌন্দর্য,","Everyday beauty,"],["যত্নে বোনা","woven with care"],
+["কালেকশন দেখুন","View Collection"],
+["পণ্য হাতে পেয়ে টাকা দিন, অগ্রিম লাগবে না।","Pay when you receive your product — no advance needed."],
+["ঢাকায়","In Dhaka"],["বাইরে","outside"],["সারা দেশে পৌঁছে দেওয়া হয়।","delivered across the country."],
+["বিকাশ ও নগদ","bKash & Nagad"],["সেন্ড মানি করেও পেমেন্ট করা যাবে। নম্বর শীঘ্রই আসছে।","You can also pay by Send Money. Number coming soon."],
+["সহজ অর্ডার","Easy Ordering"],["কয়েক মিনিটে অর্ডার করুন, ফোনে নিশ্চিত করি।","Order in a few minutes; we confirm by phone."],
+["ডেলিভারি ও রিটার্নের তথ্য","Delivery & Return Information"],["ডেলিভারি ও রিটার্ন","Delivery & Returns"],
+["ডেলিভারি চার্জ","Delivery Charge"],["ঢাকার ভিতরে","Inside Dhaka"],["ঢাকার বাইরে","Outside Dhaka"],
+["সারা বাংলাদেশে হোম ডেলিভারি","Home delivery across Bangladesh"],["পেমেন্ট","Payment"],
+["ক্যাশ অন ডেলিভারি — পণ্য হাতে পেয়ে টাকা দিন","Cash on Delivery — pay when you receive"],
+["বিকাশে সেন্ড মানি","bKash Send Money"],["নগদে সেন্ড মানি","Nagad Send Money"],["রিটার্ন","Returns"],
+["অর্ডার নিশ্চিতকরণ","Order Confirmation"],
+["আমার এলাকায় ডেলিভারি চার্জ কত?","What is the delivery charge in my area?"],
+["আপনার এলাকা বা জেলার নাম লিখুন, চার্জ ও সময় জেনে নিন।","Type your area or district to see the charge and time."],
+["যাচাই করুন","Check"],["সাইজ বুঝে নিন","Find Your Size"],["যা জানতে চান","What you want to know"],
+["কিভাবে অর্ডার করবো?","How do I order?"],["ডেলিভারি চার্জ কত?","What is the delivery charge?"],
+["টাকা কিভাবে দেবো?","How do I pay?"],["পণ্যে সমস্যা থাকলে কি করবো?","What if there is a problem with the product?"],
+["সাইজ কিভাবে বুঝবো?","How do I choose my size?"],
+["সাথে থাকুন","Stay with us"],["প্রতি সপ্তাহে","Every week"],["নতুন পণ্য","new products"],["আসে","arrive"],
+["হোয়াটসঅ্যাপ করুন","Chat on WhatsApp"],["কেনাকাটা","Shopping"],["সাহায্য","Help"],["যোগাযোগ","Contact"],
+["হোয়াটসঅ্যাপ নম্বর","WhatsApp number"],["শীঘ্রই আসছে","Coming soon"],
+["অনলাইনে অর্ডার করুন—","Order online —"],["আমরা ফোন করে নিশ্চিত করবো","we will confirm by phone"],
+["সর্বস্বত্ব সংরক্ষিত","All rights reserved"],["লাইভ চ্যাট শীঘ্রই","Live chat coming soon"],["লাইভ চ্যাট","Live Chat"],
+["অ্যাপ ইনস্টল করুন","Install App"],["বন্ধ","Close"],["উপরে যান","Back to top"],
+["আপনার ব্যাগ খালি","Your bag is empty"],["আপনার ব্যাগ","Your Bag"],
+["অর্ডার নিশ্চিত করুন","Confirm Order"],["অর্ডার নিশ্চিত হয়েছে","Order confirmed"],
+["স্বাগতম","Welcome"],["অ্যাকাউন্ট খুলুন","Create Account"],["লগইন করুন","Log In"],["লগইন","Log In"],
+["ইমেইল","Email"],["পাসওয়ার্ড","Password"],["নাম","Name"],["ফোন","Phone"],["ঠিকানা","Address"],
+["আমার অর্ডার","My Orders"],["অর্ডার","Order"],["সর্বমোট","Total"],["উপমোট","Subtotal"],["ছাড়","Discount"],
+["তুলনা করুন","Compare"],["তুলনায় আছে","In compare"],["পণ্যের তুলনা","Product Comparison"],
+["বৈশিষ্ট্য","Feature"],["দাম","Price"],["কাপড়","Fabric"],["স্টকে আছে","In stock"],["স্টক","Stock"],
+["তুলনা দেখুন","View Comparison"],["মুছুন","Clear"],["বনাম","vs"],["আরেকটি পণ্য বাছুন","choose another product"],
+["ডার্ক মোড","Dark mode"],["লাইট মোড","Light mode"],
+["সম্প্রতি দেখা পণ্য","Recently Viewed Products"],["সম্প্রতি দেখেছেন","Recently Viewed"],
+["তালিকা মুছে ফেলুন","Clear List"],
+["প্রিয়জনকে উপহার দিন","Gift your loved one"],["গিফট কার্ড কিনুন","Buy Gift Card"],
+["যাকে উপহার দেবেন তাঁর নাম","Recipient's name"],["প্রাপকের নাম","Recipient name"],
+["প্রাপকের মোবাইল নম্বর","Recipient's mobile number"],["শুভেচ্ছা বার্তা (চাইলে)","Message (optional)"],
+["অন্য পরিমাণ (চাইলে, টাকা)","Other amount (optional, taka)"],
+["ফ্রি সাইজ","Free size"],["প্রিমিয়াম","Premium"],["ভালো মানের","Good quality"],
+["জামদানি","Jamdani"],["জর্জেট","Georgette"],["সুতি","Cotton"],["সিল্ক","Silk"],["নিদা","Nida"],["চেরি","Cherry"]
+];
+let siteLang="bn";try{siteLang=localStorage.getItem("tb_lang")==="en"?"en":"bn"}catch(e){}
+const _origText=new WeakMap(),_origAttr=new WeakMap();
+function translateString(str){
+ let out=str;
+ const pairs=[...I18N].sort(function(a,b){return b[0].length-a[0].length});
+ pairs.forEach(function(pr){if(out.includes(pr[0]))out=out.split(pr[0]).join(pr[1])});
+ out=out.replace(/[০-৯]/g,function(d){return "০১২৩৪৫৬৭৮৯".indexOf(d)});
+ return out}
+function translateNode(root){
+ if(siteLang!=="en"||!root)return;
+ const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:function(n){
+  const p=n.parentElement;if(!p||["SCRIPT","STYLE","TEXTAREA"].includes(p.tagName))return NodeFilter.FILTER_REJECT;
+  return n.nodeValue.trim()?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT}});
+ const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
+ nodes.forEach(function(n){if(!_origText.has(n))_origText.set(n,n.nodeValue);
+  const t=translateString(_origText.get(n));if(n.nodeValue!==t)n.nodeValue=t});
+ const els=root.querySelectorAll?root.querySelectorAll("[placeholder],[title],[aria-label]"):[];
+ els.forEach(function(el){["placeholder","title","aria-label"].forEach(function(at){
+  const v=el.getAttribute(at);if(!v)return;let m=_origAttr.get(el);if(!m){m={};_origAttr.set(el,m)}
+  if(m[at]===undefined)m[at]=v;el.setAttribute(at,translateString(m[at]))})})}
+function restoreNode(root){
+ const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+ const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
+ nodes.forEach(function(n){if(_origText.has(n))n.nodeValue=_origText.get(n)});
+ if(root.querySelectorAll)root.querySelectorAll("[placeholder],[title],[aria-label]").forEach(function(el){
+  const m=_origAttr.get(el);if(!m)return;
+  ["placeholder","title","aria-label"].forEach(function(at){if(m[at]!==undefined)el.setAttribute(at,m[at])})})}
+let _langObserver=null;
+function applyLang(lang){siteLang=lang==="en"?"en":"bn";
+ document.documentElement.lang=siteLang;
+ const b=$("langBtn");if(b){b.textContent=siteLang==="en"?"বাংলা":"EN";b.title=siteLang==="en"?"বাংলায় দেখুন":"View in English"}
+ try{localStorage.setItem("tb_lang",siteLang)}catch(e){}
+ if(_langObserver){_langObserver.disconnect();_langObserver=null}
+ if(siteLang==="en"){translateNode(document.body);
+  _langObserver=new MutationObserver(function(muts){
+   _langObserver.disconnect();
+   muts.forEach(function(m){m.addedNodes.forEach(function(n){
+    if(n.nodeType===1)translateNode(n);else if(n.nodeType===3&&n.parentElement)translateNode(n.parentElement)})});
+   if(siteLang==="en")_langObserver.observe(document.body,{childList:true,subtree:true})});
+  _langObserver.observe(document.body,{childList:true,subtree:true});
+ }else restoreNode(document.body)}
+function toggleLang(){applyLang(siteLang==="en"?"bn":"en");
+ toast(siteLang==="en"?"Language: English":"ভাষা: বাংলা")}
+try{applyTheme(localStorage.getItem("tb_theme")==="dark"?"dark":"light")}catch(e){applyTheme("light")}
+renderCompareTray();applyLang(siteLang);
+
+/* ===== সম্প্রতি দেখা পণ্য ===== */
+let recentIds=[];try{recentIds=JSON.parse(localStorage.getItem("tb_recent")||"[]")}catch(e){recentIds=[]}
+function trackRecent(id){recentIds=[id].concat(recentIds.filter(function(x){return x!==id})).slice(0,8);
+ try{localStorage.setItem("tb_recent",JSON.stringify(recentIds))}catch(e){}
+ renderRecent()}
+function clearRecent(){recentIds=[];try{localStorage.removeItem("tb_recent")}catch(e){}
+ renderRecent();toast("সম্প্রতি দেখা পণ্যের তালিকা মোছা হয়েছে")}
+function renderRecent(){const sec=$("recentSec"),grid=$("recentGrid");if(!sec||!grid)return;
+ const list=recentIds.map(function(id){return P.find(function(p){return p.id===id})}).filter(Boolean);
+ if(!list.length){sec.style.display="none";grid.innerHTML="";return}
+ sec.style.display="";grid.innerHTML=list.map(card).join("");
+ renderCompareTray();if(window.observeReveal)observeReveal()}
+renderRecent();
+
+
 fillAreaList();renderFlash();
 
 </script>
