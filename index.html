@@ -713,7 +713,7 @@ html[data-theme="dark"] header .cartbtn:hover{background:#ffe9b8;color:#5c1226}
 @media(hover:hover) and (pointer:fine){.card .quickadd{opacity:1;transform:none}}
 @media(max-width:640px){.card .quickadd{padding:10px 2px 2px;font-size:10px}.card .quickadd svg{width:18px;height:18px}}
 </style>
-<style>/*PERF-OPT*/img{content-visibility:auto}.card,.tile{content-visibility:auto;contain-intrinsic-size:auto 420px}section{content-visibility:auto;contain-intrinsic-size:auto 600px}.ph{background-size:200% 100%}@media(max-width:640px){header{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}.announce *{animation-duration:40s!important}*{scroll-behavior:smooth}body{-webkit-overflow-scrolling:touch}.card:hover,.tile:hover{transform:none!important}}</style>
+<style>/*PERF-OPT*/img{content-visibility:visible}.card,.tile,section{content-visibility:visible;contain-intrinsic-size:none}.card{min-height:320px}.card .ph{min-height:200px}.ph{background-size:200% 100%}@media(max-width:640px){header{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}.announce *{animation-duration:40s!important}*{scroll-behavior:smooth}body{-webkit-overflow-scrolling:touch}.card:hover,.tile:hover{transform:none!important}}</style>
 <style id="compactTheme">
 /* COMPACT THEME: same rose/maroon/gold theme, less text, less empty space */
 .announce{display:none!important}
@@ -845,6 +845,73 @@ footer .fline{padding:3px 0!important;font-size:12.5px!important}
 }
 @media(max-width:380px){.tile .tlabel b{font-size:10.5px!important}.tiles{gap:5px!important}}
 </style>
+
+<style id="auditFix">
+/* AUDIT FIX: render, clipping, floating buttons, footer, headings */
+html,body{overflow-x:clip}
+.visually-hidden{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.card.reveal,.tile.reveal{opacity:1!important;transform:none!important}
+.card .ph-letter{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:0}
+.card .ph img{z-index:1}
+.card .badge,.card .cod{z-index:2}
+/* category pills: no clipping either side */
+.topsearch{overflow:visible}
+.shopbar{overflow:visible;flex-wrap:wrap}
+.cats{max-width:100%;overflow-x:auto;overflow-y:hidden;flex-wrap:nowrap;justify-content:flex-start;padding:4px 8px;scroll-padding-inline:12px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.cats::-webkit-scrollbar{display:none}
+.cats button{flex:none;white-space:nowrap}
+.search{flex:1 1 200px;min-width:0}
+.search input{width:100%;max-width:100%;box-sizing:border-box}
+/* sort / price controls */
+.toolbar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:center}
+.toolgroup{display:flex;align-items:center;gap:7px;flex:1 1 240px;min-width:0;max-width:420px}
+.toolgroup label{white-space:nowrap;flex:none}
+.toolgroup select{flex:1 1 auto;min-width:0;max-width:100%;box-sizing:border-box;text-overflow:ellipsis}
+/* header account circle + badge inside */
+header{overflow:visible}
+header .hright{overflow:visible;padding-right:5px}
+header .acctbtn{width:38px;height:38px;min-width:38px;padding:0!important;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;flex:none;box-sizing:border-box;border:1px solid rgba(212,175,55,.75);background:linear-gradient(145deg,#fff,#fde8ee);color:#5c1226}
+header .acctbtn svg{width:20px;height:20px;display:block}
+header .acctbtn:hover{background:#5c1226;color:#ffe9b8}
+html[data-theme="dark"] header .acctbtn{background:linear-gradient(145deg,#3d0a1a,#5c1226);color:#ffe9b8}
+header .cartbtn #cartCount{top:-3px!important;right:0!important}
+/* floating buttons: smaller, below drawer/sheets, hidden when open */
+#faqBtn,#waChat,#installBtn,#backTop{width:42px!important;height:42px!important;min-width:42px!important;right:10px!important;font-size:18px!important;z-index:40!important}
+#faqBtn{bottom:calc(12px + env(safe-area-inset-bottom))!important}
+#waChat{bottom:calc(60px + env(safe-area-inset-bottom))!important}
+#installBtn{bottom:calc(108px + env(safe-area-inset-bottom))!important}
+#backTop{bottom:calc(156px + env(safe-area-inset-bottom))!important}
+#faqChat{z-index:45!important;right:10px;bottom:calc(60px + env(safe-area-inset-bottom));max-width:calc(100vw - 20px)}
+body.menu-open #faqBtn,body.menu-open #waChat,body.menu-open #installBtn,body.menu-open #backTop,body.menu-open #faqChat,
+body.sheet-open #faqBtn,body.sheet-open #waChat,body.sheet-open #installBtn,body.sheet-open #backTop,body.sheet-open #faqChat{display:none!important}
+/* size guide table */
+.size-wrap{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+table.size{min-width:0;width:100%}
+/* footer */
+.foot-in{grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr)}
+.foot-in>*{min-width:0}
+footer h3{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--gold2);margin-bottom:18px;font-weight:600}
+footer .logo-home{width:min(230px,82vw)!important;max-width:100%}
+footer .logo-anim{padding:8px 10px!important}
+footer .logo-anim img{height:48px!important}
+footer .logo-name{font-size:17px!important}
+footer .logo-sub{font-size:9px!important}
+footer button,footer .fline{white-space:normal;overflow-wrap:break-word;max-width:100%}
+@media(max-width:700px){
+ .card{min-height:0}.card .ph{min-height:150px}
+ .toolgroup{flex:1 1 100%;max-width:100%}
+ .toolgroup label{font-size:12.5px}
+ table.size{font-size:12.5px}
+ table.size th,table.size td{padding:9px 7px;font-size:12.5px;overflow-wrap:break-word}
+ .foot-in{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}
+ .foot-in>*:first-child{grid-column:1/-1}
+ footer h3{margin-bottom:8px}
+ header .acctbtn{width:34px;height:34px;min-width:34px}
+ header .acctbtn svg{width:18px;height:18px}
+ #faqBtn,#waChat,#installBtn,#backTop{width:40px!important;height:40px!important;min-width:40px!important;font-size:17px!important}
+}
+@media(max-width:380px){header .acctbtn{width:31px;height:31px;min-width:31px}}
+</style>
 </head>
 <body>
 <div class="announce"><div class="marquee"><span>✦ সারা বাংলাদেশে ক্যাশ অন ডেলিভারি</span><span>✦ হোম ডেলিভারি</span><span>✦ নতুন কালেকশন এসেছে</span><span>✦ প্রিমিয়াম কোয়ালিটি, সৎ দাম</span><span>✦ সারা বাংলাদেশে ক্যাশ অন ডেলিভারি</span><span>✦ হোম ডেলিভারি</span><span>✦ নতুন কালেকশন এসেছে</span><span>✦ প্রিমিয়াম কোয়ালিটি, সৎ দাম</span></div></div>
@@ -864,7 +931,7 @@ footer .fline{padding:3px 0!important;font-size:12.5px!important}
   <div class="hright">
     <button class="iconbtn langbtn" id="langBtn" onclick="toggleLang()" title="English / বাংলা">EN</button>
     <button class="iconbtn themebtn" id="themeBtn" onclick="toggleTheme()" title="ডার্ক মোড" aria-label="ডার্ক মোড">🌙</button>
-    <button class="iconbtn" id="acctBtn" onclick="openAccount()">অ্যাকাউন্ট</button>
+    <button class="iconbtn acctbtn" id="acctBtn" onclick="openAccount()" aria-label="অ্যাকাউন্ট" title="অ্যাকাউন্ট"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c1.4-3.4 4-5 7-5s5.6 1.6 7 5"/></svg><span class="visually-hidden">অ্যাকাউন্ট</span></button>
     <button class="iconbtn cartbtn" onclick="openCart()" aria-label="ব্যাগ" title="ব্যাগ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5.5 8h13l-1.1 11.2a2 2 0 0 1-2 1.8H8.6a2 2 0 0 1-2-1.8L5.5 8Z"/><path d="M9 10V6.5a3 3 0 0 1 6 0V10"/></svg><span id="cartCount">০</span></button>
   </div>
 </header>
@@ -895,6 +962,7 @@ footer .fline{padding:3px 0!important;font-size:12.5px!important}
   </nav>
 </aside>
 
+<h1 class="visually-hidden">তাইয়েবা বুটিক — শাড়ি, থ্রি-পিস, দুই-পিস ও বোরকার অনলাইন দোকান</h1>
 <section class="offer reveal" id="offerSec">
   <div class="offer-in" id="offerIn">
     <span class="offer-badge">বিশেষ অফার</span>
@@ -917,32 +985,30 @@ footer .fline{padding:3px 0!important;font-size:12.5px!important}
     <div class="search"><input id="q" type="search" placeholder="নাম বা কোড খুঁজুন" oninput="debRender()"></div>
   </div>
     <div class="toolbar">
-      <label for="sortSel">দাম অনুযায়ী সাজান:</label>
+      <div class="toolgroup"><label for="sortSel">দাম অনুযায়ী সাজান:</label>
       <select id="sortSel" onchange="render()">
         <option value="">সাধারণ ক্রম</option>
         <option value="low">কম থেকে বেশি</option>
         <option value="high">বেশি থেকে কম</option>
-      </select>
-      <label for="priceSel">দামের সীমা:</label>
+      </select></div>
+      <div class="toolgroup"><label for="priceSel">দামের সীমা:</label>
       <select id="priceSel" onchange="render()">
         <option value="">সব দাম</option>
         <option value="0-1500">৳১,৫০০ পর্যন্ত</option>
         <option value="1501-2500">৳১,৫০১ – ৳২,৫০০</option>
         <option value="2501-999999">৳২,৫০০ এর বেশি</option>
-      </select>
+      </select></div>
     </div>
   </div>
 
-<section class="section" id="shop" style="padding-top:18px">
-  <div class="sec-head">
+<section class="section" id="shop" style="padding-top:10px;padding-bottom:0">
+  <div class="sec-head" style="margin-bottom:6px">
     <div class="eyebrow">কালেকশন</div>
-    <h2>সব পণ্য দেখুন</h2>
+    <h2 class="sec" id="secTitle" style="margin:0">সব পণ্য দেখুন</h2>
     <div class="rule"></div>
   </div>
-
 </section>
 <main>
-  <h2 class="sec" id="secTitle">সব পণ্য</h2>
   <div class="grid" id="grid"></div>
   <p class="empty" id="empty" style="display:none">কোনো পণ্য পাওয়া যায়নি · No product found.</p>
 </main>
@@ -997,6 +1063,7 @@ footer .fline{padding:3px 0!important;font-size:12.5px!important}
 <section class="section reveal" id="eidSec">
   <div class="sec-head">
     <div class="eyebrow">☾ ঈদ স্পেশাল</div>
+    <h2 style="font-size:20px">ঈদ কালেকশন</h2>
     <div class="rule"></div>
   </div>
   <div class="grid" id="eidGrid"></div>
@@ -1013,7 +1080,7 @@ footer .fline{padding:3px 0!important;font-size:12.5px!important}
 </section>
 
 
-<section class="services reveal">
+<section class="services reveal"><h2 class="visually-hidden">আমাদের সেবা</h2>
   <div class="sv"><div class="ic">৳</div><h3>ক্যাশ অন ডেলিভারি</h3><p>পণ্য হাতে পেয়ে টাকা দিন, অগ্রিম লাগবে না।</p></div>
   <div class="sv"><div class="ic">⌂</div><h3>হোম ডেলিভারি</h3><p>ঢাকায় ৳৬০, বাইরে ৳১২০ — সারা দেশে পৌঁছে দেওয়া হয়।</p></div>
   <div class="sv"><div class="ic">✆</div><h3>বিকাশ ও নগদ</h3><p>সেন্ড মানি করেও পেমেন্ট করা যাবে। নম্বর শীঘ্রই আসছে।</p></div>
@@ -1078,14 +1145,14 @@ footer .fline{padding:3px 0!important;font-size:12.5px!important}
       <p>মহিলাদের শাড়ি, থ্রি-পিস, দুই-পিস ও বোরকা — প্রিমিয়াম কোয়ালিটি, সৎ দাম। সারা বাংলাদেশে ক্যাশ অন ডেলিভারি।</p>
     </div>
     <div>
-      <h4>কেনাকাটা</h4>
+      <h3>কেনাকাটা</h3>
       <button onclick="pickCat('Saree')">শাড়ি</button>
       <button onclick="pickCat('Three-Piece')">থ্রি-পিস</button>
       <button onclick="pickCat('Two-Piece')">দুই-পিস</button>
       <button onclick="pickCat('Burqa')">বোরকা</button>
     </div>
     <div>
-      <h4>সাহায্য</h4>
+      <h3>সাহায্য</h3>
       <button onclick="openAccount()">আমার অ্যাকাউন্ট</button>
       <button onclick="openCart()">শপিং ব্যাগ</button>
       <button onclick="openReturnForm()">রিটার্ন আবেদন</button>
@@ -1094,7 +1161,7 @@ footer .fline{padding:3px 0!important;font-size:12.5px!important}
       <div class="fline">ক্যাশ অন ডেলিভারি<br>ঢাকার ভিতরে ৳৬০ · ঢাকার বাইরে ৳১২০</div>
     </div>
     <div>
-      <h4>যোগাযোগ</h4>
+      <h3>যোগাযোগ</h3>
       <div class="fline">হোয়াটসঅ্যাপ নম্বর<br>শীঘ্রই আসছে</div>
       <button id="fbFooterBtn" onclick="openFacebook()">ফেসবুক পেজ শীঘ্রই আসছে</button>
       <div class="fline">অনলাইনে অর্ডার করুন—<br>আমরা ফোন করে নিশ্চিত করবো</div>
@@ -1184,7 +1251,7 @@ function cats(){const names=["All","Saree","Three-Piece","Two-Piece","Burqa"];
  $("cats").innerHTML=names.map(n=>{const c=n==="All"?P.length:P.filter(p=>p.cat===n).length;
  return `<button class="${cat===n?'on':''}" onclick="cat='${n}';render()">${catLabel(n)} (${bnNum(c)})</button>`}).join("")}
 function card(p){const out=p.stock!==undefined&&p.stock!==null&&+p.stock<=0;return `<article class="card reveal" onclick="openDetail(${p.id})">
- <div class="ph" style="background:linear-gradient(150deg,${p.c1},${p.c2});${out?'filter:grayscale(1);opacity:.75':''}">${p.sample===false?'':'<span class="badge">নমুনা</span>'}<span class="cod">${out?'স্টকে নাই':'ক্যাশ অন ডেলিভারি'}</span>${p.img?`<img decoding="async" src="${p.img}" alt="${esc(p.name)}" loading="lazy" width="600" height="800" sizes="(max-width:640px) 50vw, 300px" onerror="this.remove()">`:p.name[0]}</div>
+ <div class="ph" style="background:linear-gradient(150deg,${p.c1},${p.c2});${out?'filter:grayscale(1);opacity:.75':''}">${p.sample===false?'':'<span class="badge">নমুনা</span>'}<span class="cod">${out?'স্টকে নাই':'ক্যাশ অন ডেলিভারি'}</span><span class="ph-letter" aria-hidden="true">${p.name[0]}</span>${p.img?`<img decoding="async" src="${p.img}" alt="${esc(p.name)}" loading="lazy" width="600" height="800" sizes="(max-width:640px) 50vw, 300px" onerror="this.remove()">`:p.name[0]}</div>
  <div class="info"><h3>${p.name}</h3><div class="fabric">${catLabel(p.cat)} · কাপড়: ${p.fabric} · ${p.quality}</div>
  <span class="price">${money(p.price)}</span>${p.old?`<span class="old">${money(p.old)}</span>`:""}${p.stock!==undefined&&p.stock!==null&&+p.stock<=0?'<div style="color:#b3261e;font-weight:700;font-size:13px">স্টকে নাই</div>':""}
  <div class="code">${p.code}</div><div class="colordots" aria-hidden="true"><i style="background:${p.c1}"></i><i style="background:${p.c2}"></i><i style="background:#28418c"></i></div><button class="comparebtn" data-compare-id="${p.id}" onclick="event.stopPropagation();toggleCompare(${p.id})">⚖️ তুলনা করুন</button>${out?'':`<button class="quickadd" onclick="event.stopPropagation();quickAdd(${p.id})" aria-label="ব্যাগে যোগ করুন" title="ব্যাগে যোগ করুন"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 8h14l-1.2 12.2a1.8 1.8 0 0 1-1.8 1.6H8a1.8 1.8 0 0 1-1.8-1.6L5 8Z"/><path d="M8.5 10V6.5a3.5 3.5 0 0 1 7 0V10"/></svg><span>ADD TO BAG</span></button>`}</div></article>`}
@@ -1195,15 +1262,16 @@ function render(){cats();const q=$("q").value.trim().toLowerCase();
  const sv=$("sortSel")?$("sortSel").value:"";
  if(sv==="low")list=[...list].sort((a,b)=>a.price-b.price);
  if(sv==="high")list=[...list].sort((a,b)=>b.price-a.price);
- $("secTitle").textContent=(cat==="All"?"সব পণ্য":catLabel(cat))+" ("+bnNum(list.length)+")";
+ const _filtered=cat!=="All"||!!q||!!pr[1]||!!sv;
+ $("secTitle").textContent=(_filtered?"ফলাফল":"সব পণ্য দেখুন")+" ("+bnNum(list.length)+")";
  $("grid").innerHTML=list.map(card).join("");if(window.renderEid)renderEid();$("empty").style.display=list.length?"none":"block";if(window.observeReveal)observeReveal()}
-function openMenu(){$("menuDrawer").classList.add("open");$("menuOverlay").classList.add("open");document.body.style.overflow="hidden"}
-function closeMenu(){var d=$("menuDrawer"),o=$("menuOverlay");if(d)d.classList.remove("open");if(o)o.classList.remove("open");document.body.style.overflow=""}
+function openMenu(){$("menuDrawer").classList.add("open");$("menuOverlay").classList.add("open");document.body.classList.add("menu-open");document.body.style.overflow="hidden"}
+function closeMenu(){var d=$("menuDrawer"),o=$("menuOverlay");if(d)d.classList.remove("open");if(o)o.classList.remove("open");document.body.classList.remove("menu-open");if(!document.querySelector(".sheet.open"))document.body.style.overflow=""}
 document.addEventListener("keydown",function(e){if(e.key==="Escape")closeMenu()});
 function menuGo(a){closeMenu();setTimeout(function(){if(a==="home")goHome();else if(a==="all"){cat="All";render();document.getElementById("shop").scrollIntoView({behavior:"smooth"})}else if(a==="account")openAccount();else if(a==="bag")openCart();else if(a==="offer"||a==="gift"||a==="eid"||a==="delivery"||a==="size"||a==="faq"){var el=document.getElementById(a+"Sec");if(el)el.scrollIntoView({behavior:"smooth"})}else pickCat(a)},60)}
 function goHome(){closeMenu();cat="All";$("q").value="";if($("sortSel"))$("sortSel").value="";if($("priceSel"))$("priceSel").value="";if(window.closeViewer)closeViewer();closeSheet("detailSheet");closeSheet("cartSheet");closeSheet("accountSheet");closeSheet("compareSheet");render();window.scrollTo({top:0,behavior:"smooth"})}
-function closeSheet(id){$(id).classList.remove("open");document.body.style.overflow=""}
-function openSheet(id){$(id).classList.add("open");document.body.style.overflow="hidden";$(id).scrollTop=0}
+function closeSheet(id){$(id).classList.remove("open");if(!document.querySelector(".sheet.open")){document.body.classList.remove("sheet-open");document.body.style.overflow=""}}
+function openSheet(id){$(id).classList.add("open");document.body.classList.add("sheet-open");document.body.style.overflow="hidden";$(id).scrollTop=0}
 function openDetail(id){cur=P.find(p=>p.id===id);curSize=cur.size.split(" / ")[0];if(window.trackRecent)trackRecent(id);
  const sizes=cur.size.split(" / ").map(s=>`<button class="${s===curSize?'on':''}" onclick="curSize='${s}';openDetail(${cur.id})">${s}</button>`).join("");
  const more=[...P.filter(p=>p.id!==cur.id&&p.cat===cur.cat),...P.filter(p=>p.id!==cur.id&&p.cat!==cur.cat)];
@@ -1299,7 +1367,7 @@ function esc(v){return String(v==null?"":v).replace(/[&<>"']/g,c=>({"&":"&amp;",
 function authToken(){return session&&session.access_token?session.access_token:SUPABASE_ANON_KEY}
 function sbHeaders(extra){return Object.assign({apikey:SUPABASE_ANON_KEY,Authorization:"Bearer "+authToken(),"Content-Type":"application/json"},extra||{})}
 function saveSession(d){session=d;if(d)localStorage.setItem("tb_session",JSON.stringify(d));else localStorage.removeItem("tb_session");updateAcctBtn()}
-function updateAcctBtn(){const b=$("acctBtn");if(b)b.textContent=session&&session.user?"আমার অ্যাকাউন্ট":"অ্যাকাউন্ট"}
+function updateAcctBtn(){const b=$("acctBtn");if(!b)return;const t=session&&session.user?"আমার অ্যাকাউন্ট":"অ্যাকাউন্ট";b.setAttribute("aria-label",t);b.title=t;const sp=b.querySelector(".visually-hidden");if(sp)sp.textContent=t}
 function panelTop(title){return `<div class="top"><button class="brand" onclick="goHome()" style="display:flex;align-items:center;gap:8px">${LOGO_SM}<b class="logo-name-sm">TAIYEBA BOUTIQUE</b></button><button class="x" onclick="closeSheet('accountSheet');closeSheet('cartSheet')">✕</button></div><div class="pad"><h2 style="font-family:Georgia,serif">${title}</h2>`}
 function fieldErr(id,msg){const e=$(id);if(e){e.textContent=msg;e.style.display=msg?"block":"none"}return !msg}
 function validPhone(v){return /^01\d{9}$/.test(String(v).replace(/[\s-]/g,""))}
@@ -3262,7 +3330,7 @@ const I18N=[
 ["নতুন কালেকশন এসেছে","New collection has arrived"],
 ["হোম ডেলিভারি","Home Delivery"],["আমার অ্যাকাউন্ট","My Account"],["অ্যাকাউন্ট","Account"],
 ["শপিং ব্যাগ","Shopping Bag"],["ব্যাগে যোগ করুন","Add to Bag"],["ব্যাগ","Bag"],
-["হোম","Home"],["সব পণ্য দেখুন","Shop All Products"],["সব পণ্য","All Products"],
+["হোম","Home"],["সব পণ্য দেখুন","Shop All Products"],["সব পণ্য","All Products"],["ফলাফল","Results"],["সব (","All ("],["আমাদের সেবা","Our Services"],
 ["ঈদ কালেকশন","Eid Collection"],["অফার","Offers"],["গিফট কার্ড","Gift Card"],
 ["ডেলিভারি তথ্য","Delivery Info"],["সাইজ গাইড","Size Guide"],["সাধারণ প্রশ্ন","FAQ"],
 ["রিটার্ন আবেদন","Return Request"],["সাইজ বদলি","Size Exchange"],["সাইজ বদলির আবেদন","Size Exchange Request"],["জরুরি ডেলিভারি","Express Delivery"],["⚡ জরুরি ডেলিভারি (ঢাকায় একই দিনে)","⚡ Express Delivery (same day in Dhaka)"],["ফেসবুক পেজ শীঘ্রই আসছে","Facebook page coming soon"],
