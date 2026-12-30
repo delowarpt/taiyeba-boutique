@@ -448,8 +448,25 @@ table.size tr:nth-child(even) td{background:#fff8f4}
 /* invoice, supplier, chat, install */
 #waChat{position:fixed;left:16px;bottom:16px;z-index:80;background:#128c4a;color:#fff;border:none;border-radius:999px;padding:12px 16px;font:inherit;font-weight:700;cursor:pointer;box-shadow:0 12px 28px rgba(0,0,0,.25)}
 #installBtn{position:fixed;left:16px;bottom:70px;z-index:80;display:none;background:#5c1226;color:#ffe9b8;border:1px solid #c5a04a;border-radius:999px;padding:11px 16px;font:inherit;font-weight:700;cursor:pointer;box-shadow:0 12px 28px rgba(0,0,0,.25)}
-#invoicePrint,#labelPrint{display:none}
+#invoicePrint,#labelPrint,#catalogPrint,#qrPrint{display:none}
+.qrpanel{text-align:center}.qrpanel img.qrimg{width:220px;height:220px;border:1px solid #e7e1d8;border-radius:16px;background:#fff;padding:10px}
+#faqBtn{position:fixed;right:16px;bottom:16px;z-index:85;background:#5c1226;color:#ffe9b8;border:1px solid #c5a04a;border-radius:999px;padding:13px 18px;font:inherit;font-weight:800;cursor:pointer;box-shadow:0 12px 28px rgba(0,0,0,.28)}
+#faqChat{position:fixed;right:16px;bottom:76px;z-index:86;width:min(360px,calc(100vw - 32px));max-height:min(560px,calc(100vh - 110px));display:none;flex-direction:column;background:#fff;border:1px solid #e7d8c8;border-radius:20px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.3);font-family:'Hind Siliguri',sans-serif}
+#faqChat.open{display:flex}
+.faq-head{background:#5c1226;color:#fff;padding:14px 16px;display:flex;align-items:center;gap:10px}
+.faq-head b{flex:1}.faq-head button{background:none;border:none;color:#fff;font-size:18px;cursor:pointer}
+#faqMsgs{padding:14px;overflow-y:auto;background:#fdf8f0;flex:1}
+.faq-msg{max-width:88%;padding:10px 13px;border-radius:16px;margin:0 0 10px;line-height:1.65;font-size:14.5px;white-space:pre-line}
+.faq-msg.bot{background:#fff;border:1px solid #ecd9c8;border-bottom-left-radius:4px}
+.faq-msg.me{background:#5c1226;color:#fff;margin-left:auto;border-bottom-right-radius:4px}
+.faq-quick{display:flex;flex-wrap:wrap;gap:7px;padding:10px 12px;background:#fff;border-top:1px solid #f0e4d4}
+.faq-quick button{border:1px solid #d8b98a;background:#fff8f1;color:#5c1226;border-radius:999px;padding:7px 12px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.faq-form{display:flex;gap:8px;padding:10px 12px;background:#fff;border-top:1px solid #f0e4d4}
+.faq-form input{flex:1;border:1px solid #e5cfc9;border-radius:999px;padding:11px 14px;font:inherit;min-width:0}
+.faq-form button{background:#5c1226;color:#fff;border:none;border-radius:999px;padding:11px 18px;font:inherit;font-weight:800;cursor:pointer}
+.faq-prod{display:block;width:100%;text-align:left;background:#fdf8f0;border:1px solid #ecd9c8;border-radius:12px;padding:9px 12px;margin-top:7px;font:inherit;cursor:pointer;color:#5c1226;font-weight:700}
 .barcode-label{border:1px dashed #999;padding:10px;text-align:center}
+@media print{body.print-catalog #invoicePrint,body.print-qr #invoicePrint{display:none!important}body.print-catalog #catalogPrint{display:block!important;font-family:'Hind Siliguri',sans-serif;color:#111;padding:18px}body.print-qr #qrPrint{display:block!important;font-family:'Hind Siliguri',sans-serif;color:#111;text-align:center;padding:40px}.catalog-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.catalog-card{border:1px solid #ddd;border-radius:14px;padding:12px;page-break-inside:avoid;text-align:center}.catalog-card img{width:100%;height:260px;object-fit:cover;object-position:top center;border-radius:10px}.catalog-card h3{margin:10px 0 4px}.catalog-card .cp{font-size:20px;font-weight:800;color:#5c1226}}
 @media print{body.print-labels #invoicePrint{display:none!important}body.print-labels #labelPrint{display:block!important;font-family:'Hind Siliguri',sans-serif;color:#111;padding:12px}.label-sheet{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.barcode-label{page-break-inside:avoid}.barcode-label b{font-size:15px}.barcode-label .lp{font-size:18px;font-weight:800}}
 @media print{body>*{display:none!important}#invoicePrint{display:block!important;font-family:'Hind Siliguri',sans-serif;color:#111;padding:24px}#invoicePrint table{width:100%;border-collapse:collapse;margin:16px 0}#invoicePrint th,#invoicePrint td{border:1px solid #ccc;padding:8px;text-align:left}#invoicePrint .inv-head{text-align:center;border-bottom:2px solid #5c1226;padding-bottom:12px}#invoicePrint img{height:80px}}
 
@@ -885,6 +902,22 @@ img.logo-img-sm{height:46px;width:auto;display:block;flex:none}
 <button id="installBtn" onclick="installApp()">📱 অ্যাপ ইনস্টল করুন</button>
 <div id="invoicePrint"></div>
 <div id="labelPrint"></div>
+<div id="catalogPrint"></div>
+<div id="qrPrint"></div>
+<button id="faqBtn" onclick="toggleFaqChat()" aria-label="প্রশ্ন করুন">💬 প্রশ্ন করুন</button>
+<div id="faqChat" role="dialog" aria-label="সাধারণ প্রশ্নের চ্যাট">
+ <div class="faq-head"><b>তাইয়েবা বুটিক — সাহায্য</b><button onclick="toggleFaqChat(false)" aria-label="বন্ধ করুন">✕</button></div>
+ <div id="faqMsgs"></div>
+ <div class="faq-quick">
+  <button onclick="faqAsk('ডেলিভারি চার্জ কত?')">ডেলিভারি চার্জ</button>
+  <button onclick="faqAsk('ডেলিভারি পেতে কত দিন লাগবে?')">ডেলিভারির সময়</button>
+  <button onclick="faqAsk('পেমেন্ট কিভাবে করবো?')">পেমেন্ট</button>
+  <button onclick="faqAsk('রিটার্ন কিভাবে করবো?')">রিটার্ন</button>
+  <button onclick="faqAsk('সাইজ কিভাবে বুঝবো?')">সাইজ</button>
+  <button onclick="faqAsk('আমার অর্ডার কোথায়?')">অর্ডার ট্র্যাকিং</button>
+ </div>
+ <form class="faq-form" onsubmit="return faqSubmit(event)"><input id="faqInput" placeholder="প্রশ্ন লিখুন বা পণ্যের নাম লিখুন" autocomplete="off"><button type="submit">পাঠান</button></form>
+</div>
 <div class="toast" id="toast"></div>
 <button id="backTop" aria-label="উপরে যান" title="উপরে যান" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
 
@@ -893,6 +926,8 @@ const LOGO_URI="data:image/webp;base64,UklGRuQzAABXRUJQVlA4INgzAABwvwCdASq4AX8BP
 const LOGO_SM=`<img class="logo-img-sm" src="${LOGO_URI}" alt="তাইয়েবা বুটিক">`;
 document.querySelectorAll(".js-logo").forEach(i=>i.src=LOGO_URI);
 let revealIO=null,revealFallback=null;
+const SHOP_URL="https://delowarpt.github.io/taiyeba-boutique/";
+const SHOP_QR_URI="data:image/png;base64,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";
 const WA_NUMBER = ""; // owner: put WhatsApp number here, e.g. "8801XXXXXXXXX"
 const SUPABASE_URL = "https://ovhqwotqjhdazxxmmdiz.supabase.co";
 const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im92aHF3b3RxamhkYXp4eG1tZGl6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTg1NDE5ODAsImV4cCI6MjExNDExNzk4MH0.E273CXpypxasKeMMnSzWuNCcqovZ1gPBxfXYY8Svwpc";
@@ -1597,7 +1632,8 @@ async function setOrderStatus(id,status,skipReload){
 function renderAdminProducts(){
  const box=$("adminBody");
  box.innerHTML=`<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">${exportButtonHtml("stock","স্টক")}</div><button class="btn gold" onclick="productForm(null)">+ নতুন পণ্য যোগ করুন</button>
- <button class="btn plain" onclick="printAllLabels()">🏷️ সব পণ্যের বারকোড লেবেল প্রিন্ট</button>`+
+ <button class="btn plain" onclick="printAllLabels()">🏷️ সব পণ্যের বারকোড লেবেল প্রিন্ট</button>
+ <button class="btn plain" onclick="printCatalog()">📖 ক্যাটালগ PDF / প্রিন্ট</button>`+
   P.map(p=>`<div class="orderbox"><b>${esc(p.name)}</b> (${esc(p.code)})<br>
    ${catLabel(p.cat)} · বিক্রির দাম ${money(p.price)}${p.old?" · আগের দাম "+money(p.old):""} · কেনা দাম ${p.cost===undefined||p.cost===null?"বসানো হয়নি":money(p.cost)+(p.sample?" (নমুনা)":"")} · প্রতি পিসে লাভ ${p.cost===undefined||p.cost===null?"—":money(p.price-p.cost)} · স্টক: <b>${p.stock===undefined||p.stock===null?"—":p.stock}</b>${p.sample?" · নমুনা":""}
    <div style="display:flex;gap:8px;margin-top:8px">
@@ -2294,6 +2330,7 @@ function renderAdminSettings(){
   <label>ফেসবুক পেজের লিংক</label>
   <input id="fbUrl" type="url" placeholder="https://www.facebook.com/..." value="${esc(facebookUrl())}">
   <button class="btn gold" type="submit">সেভ করুন</button></form>
+ ${qrCatalogPanelHtml()}
  <p style="color:#8a7f72;font-size:14px;margin-top:14px">নিজের ডোমেইন (taiyebaboutique.com) এখনো কেনা হয়নি — কিনলে সাইটে জুড়ে দেওয়া যাবে।</p>`;}
 async function saveSettings(ev){ev.preventDefault();let u=$("fbUrl").value.trim();
  const flashCfg={on:!!($("flashOn")&&$("flashOn").checked),title:($("flashTitle")?$("flashTitle").value.trim():"")||"ফ্ল্যাশ সেল",percent:Math.max(0,Math.min(90,+$("flashPercent").value||0)),end:$("flashEnd")&&$("flashEnd").value?new Date($("flashEnd").value).toISOString():""};
@@ -2963,7 +3000,7 @@ const I18N=[
 ["তুলনা করুন","Compare"],["তুলনায় আছে","In compare"],["পণ্যের তুলনা","Product Comparison"],
 ["বৈশিষ্ট্য","Feature"],["দাম","Price"],["কাপড়","Fabric"],["স্টকে আছে","In stock"],["স্টক","Stock"],
 ["তুলনা দেখুন","View Comparison"],["মুছুন","Clear"],["বনাম","vs"],["আরেকটি পণ্য বাছুন","choose another product"],
-["ডার্ক মোড","Dark mode"],["লাইট মোড","Light mode"],
+["প্রশ্ন করুন","Ask a question"],["তাইয়েবা বুটিক — সাহায্য","Taiyeba Boutique — Help"],["ডার্ক মোড","Dark mode"],["লাইট মোড","Light mode"],
 ["সম্প্রতি দেখা পণ্য","Recently Viewed Products"],["সম্প্রতি দেখেছেন","Recently Viewed"],
 ["তালিকা মুছে ফেলুন","Clear List"],
 ["প্রিয়জনকে উপহার দিন","Gift your loved one"],["গিফট কার্ড কিনুন","Buy Gift Card"],
@@ -3034,7 +3071,114 @@ function renderRecent(){const sec=$("recentSec"),grid=$("recentGrid");if(!sec||!
 renderRecent();
 
 
-fillAreaList();renderFlash();
+
+/* ===== দোকানের QR, ভিজিটর সংখ্যা, ক্যাটালগ, FAQ চ্যাটবট ===== */
+function qrCatalogPanelHtml(){if(!isOwner())return "";
+ return `<div class="orderbox qrpanel"><h3 style="margin-top:0">🔳 দোকানের QR কোড ও ক্যাটালগ</h3>
+ <img class="qrimg" src="${SHOP_QR_URI}" alt="তাইয়েবা বুটিক QR কোড">
+ <p style="color:#8a7f72;font-size:14px">স্ক্যান করলেই ক্রেতা সাইটে আসবে। ছাপিয়ে দোকানে বা প্যাকেটে লাগাতে পারবেন।<br>${SHOP_URL}</p>
+ <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center">
+ <a class="btn plain" style="margin:0;text-decoration:none" href="${SHOP_QR_URI}" download="Taiyeba-Boutique-QR.png">⬇️ QR কোড নামান</a>
+ <button class="btn plain" style="margin:0" onclick="printShopQr()">🖨️ QR কার্ড প্রিন্ট</button>
+ <button class="btn plain" style="margin:0" onclick="printCatalog()">📖 ক্যাটালগ PDF / প্রিন্ট</button>
+ </div></div>`}
+function printShopQr(){
+ $("qrPrint").innerHTML=`<img src="${LOGO_URI}" alt="Taiyeba Boutique" style="height:150px"><h1>TAIYEBA BOUTIQUE</h1><h2>তাইয়েবা বুটিক</h2><p>শাড়ি - থ্রি-পিস - দুই-পিস - বোরকা</p><img src="${SHOP_QR_URI}" alt="QR কোড" style="width:340px;height:340px"><h3>স্ক্যান করে অনলাইন দোকানে আসুন</h3><p>সারা বাংলাদেশে ক্যাশ অন ডেলিভারি</p><p>${SHOP_URL}</p>`;
+ document.body.classList.remove("print-labels","print-catalog");document.body.classList.add("print-qr");window.print();
+ setTimeout(()=>document.body.classList.remove("print-qr"),500)}
+function catalogHtml(list){list=list||P;
+ return `<div style="text-align:center;border-bottom:2px solid #5c1226;padding-bottom:12px;margin-bottom:16px"><img src="${LOGO_URI}" alt="Taiyeba Boutique" style="height:90px"><h2>TAIYEBA BOUTIQUE — তাইয়েবা বুটিক</h2><p>পণ্যের ক্যাটালগ · সারা বাংলাদেশে ক্যাশ অন ডেলিভারি · ${SHOP_URL}</p></div>
+ <div class="catalog-grid">${list.map(p=>`<div class="catalog-card">${p.img?`<img src="${esc(p.img)}" alt="${esc(p.name)}" referrerpolicy="no-referrer">`:""}<h3>${esc(p.name)}${p.sample?" (নমুনা)":""}</h3><div>${esc(catLabel(p.cat))} · ${esc(p.fabric||"")} · কোড: ${esc(p.code)}</div><div class="cp">${money(p.price)}</div></div>`).join("")}</div>
+ <p style="text-align:center;margin-top:18px">অর্ডার করতে সাইটে আসুন: ${SHOP_URL}</p>`}
+function printCatalog(){
+ $("catalogPrint").innerHTML=catalogHtml(P);
+ document.body.classList.remove("print-labels","print-qr");document.body.classList.add("print-catalog");window.print();
+ setTimeout(()=>document.body.classList.remove("print-catalog"),500)}
+function visitDateStr(d){d=d||new Date();const p=n=>String(n).padStart(2,"0");return d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate())}
+function localVisits(){try{return JSON.parse(localStorage.getItem("tb_visits")||"{}")}catch(e){return{}}}
+async function recordVisit(){
+ const today=visitDateStr(new Date());
+ try{if(sessionStorage.getItem("tb_visit_day")===today)return;sessionStorage.setItem("tb_visit_day",today)}catch(e){}
+ try{const v=localVisits();v[today]=(+v[today]||0)+1;localStorage.setItem("tb_visits",JSON.stringify(v))}catch(e){}
+ try{await fetch(SUPABASE_URL+"/rest/v1/visits",{method:"POST",headers:sbHeaders({Prefer:"return=minimal"}),
+  body:JSON.stringify({visit_date:today,path:location.pathname})})}catch(e){}}
+async function loadVisits(){
+ try{const r=await fetch(SUPABASE_URL+"/rest/v1/visits?select=visit_date,created_at&order=created_at.desc&limit=5000",{headers:sbHeaders()});
+  if(r.ok){const rows=await r.json();if(Array.isArray(rows))return rows.map(x=>({date:String(x.visit_date||x.created_at||"").slice(0,10),db:true}))}}catch(e){}
+ const v=localVisits();const out=[];
+ Object.keys(v).forEach(d=>{for(let i=0;i<(+v[d]||0);i++)out.push({date:d,db:false})});
+ return out}
+function computeVisitorStats(list,now){now=now||new Date();const today=visitDateStr(now);
+ const monthPrefix=today.slice(0,7);let todayCount=0,monthCount=0;
+ (list||[]).forEach(x=>{if(x.date===today)todayCount++;if(String(x.date||"").startsWith(monthPrefix))monthCount++});
+ const days=[];for(let i=6;i>=0;i--){const d=new Date(now.getFullYear(),now.getMonth(),now.getDate()-i);
+  const ds=visitDateStr(d);days.push({date:ds,label:bnNum(d.getDate())+"/"+bnNum(d.getMonth()+1),
+   count:(list||[]).filter(x=>x.date===ds).length})}
+ return {today:todayCount,month:monthCount,total:(list||[]).length,days:days,fromDb:!!(list&&list[0]&&list[0].db)}}
+function visitorPanelHtml(st,list){
+ const max=Math.max(1,...st.days.map(d=>d.count));const bw=44,gap=14,base=110,H=145,W=st.days.length*(bw+gap)+20;
+ const bars=st.days.map((d,i)=>{const h=Math.round((d.count/max)*(base-26));const x=10+i*(bw+gap),y=base-h;
+  return `<rect x="${x}" y="${y}" width="${bw}" height="${h}" rx="5" fill="${d.count?"#8e2a4a":"#e8dcc8"}"></rect>`+
+   (d.count?`<text x="${x+bw/2}" y="${y-6}" text-anchor="middle" font-size="11" font-weight="700" fill="#5c1226">${bnNum(d.count)}</text>`:"")+
+   `<text x="${x+bw/2}" y="${base+18}" text-anchor="middle" font-size="11" fill="#8a7f72">${d.label}</text>`}).join("");
+ return `<div class="orderbox"><h3 style="margin-top:0">👀 ভিজিটর সংখ্যা</h3>
+ <div class="repgrid">
+ <div class="repcard"><small>আজকের ভিজিটর</small><b>${bnNum(st.today)} জন</b></div>
+ <div class="repcard"><small>এই মাসের ভিজিটর</small><b>${bnNum(st.month)} জন</b></div>
+ <div class="repcard"><small>মোট ভিজিটর</small><b>${bnNum(st.total)} জন</b></div>
+ </div>
+ <div class="chartwrap"><p style="color:#8a7f72;font-size:14px">শেষ ৭ দিনের ভিজিটর</p>
+ <svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="ভিজিটর চার্ট" style="max-width:none"><line x1="5" y1="${base}" x2="${W-5}" y2="${base}" stroke="#d8b98a" stroke-width="2"></line>${bars}</svg></div>
+ <p style="color:#8a7f72;font-size:13px">${st.fromDb?"ডেটাবেস থেকে হিসাব আসছে — সব ডিভাইসের ভিজিটর ধরা হয়।":"আপাতত এই ডিভাইসের হিসাব দেখাচ্ছে। ডেটাবেসের visits টেবিল চালু হলেই সব ডিভাইসের ভিজিটর একসাথে দেখা যাবে।"} একই ব্রাউজারে বারবার রিফ্রেশ করলে একবারই ধরা হয়।</p></div>`}
+/* FAQ চ্যাটবট — নিয়মভিত্তিক, ভুয়া তথ্য নয় */
+let faqOpened=false;
+function toggleFaqChat(force){const box=$("faqChat");if(!box)return;
+ const open=force!==undefined?!!force:!box.classList.contains("open");
+ box.classList.toggle("open",open);
+ if(open&&!faqOpened){faqOpened=true;
+  faqBot("আসসালামু আলাইকুম! আমি তাইয়েবা বুটিকের সাহায্যকারী। ডেলিভারি, পেমেন্ট, রিটার্ন, সাইজ বা অর্ডার নিয়ে প্রশ্ন করুন — অথবা পণ্যের নাম লিখুন, যেমন: জামদানি।")}}
+function faqAdd(html,me){const box=$("faqMsgs");if(!box)return;
+ const div=document.createElement("div");div.className="faq-msg "+(me?"me":"bot");div.innerHTML=html;
+ box.appendChild(div);box.scrollTop=box.scrollHeight;return div}
+function faqBot(text,extraHtml){faqAdd(esc(text)+(extraHtml||""),false)}
+function faqSubmit(ev){ev.preventDefault();const inp=$("faqInput");const q=inp.value.trim();if(!q)return false;
+ inp.value="";faqAsk(q);return false}
+function faqAsk(q){toggleFaqChat(true);faqAdd(esc(q),true);
+ const ans=faqAnswer(q);faqBot(ans.text,ans.html||"")}
+function faqWaHtml(){const n=whatsappNumber();
+ return n?`<br><button class="faq-prod" onclick="openLiveChat()">💬 হোয়াটসঅ্যাপে কথা বলুন</button>`:""}
+function faqAnswer(qRaw){const q=String(qRaw||"").toLowerCase();
+ const has=(...ws)=>ws.some(w=>q.includes(w));
+ if(has("ডেলিভারি চার্জ","চার্জ","delivery charge","কুরিয়ার খরচ"))
+  return {text:"ডেলিভারি চার্জ ঢাকার ভিতরে ৳৬০, ঢাকার বাইরে ৳১২০। সাইটের ডেলিভারি তথ্যের অংশে আপনার এলাকার নাম লিখলেই চার্জ ও সময় জানা যাবে।"};
+ if(has("কত দিন","কবে পাব","ডেলিভারির সময়","ডেলিভারি সময়","delivery time","কতদিন"))
+  return {text:"ঢাকার ভিতরে সাধারণত ১-২ দিন, ঢাকার বাইরে ২-৪ দিন লাগে। অর্ডার নিশ্চিত হলে কুরিয়ারের ট্র্যাকিং নম্বর পাবেন।"};
+ if(has("পেমেন্ট","বিকাশ","নগদ","ক্যাশ","টাকা দেব","payment","bkash","nagad"))
+  return {text:"পেমেন্ট তিনভাবে করা যাবে: ক্যাশ অন ডেলিভারি (পণ্য হাতে পেয়ে টাকা), বিকাশ ও নগদ। বিকাশ/নগদে টাকা পাঠিয়ে লেনদেন আইডি (TrxID) অর্ডারের সময় লিখে দেবেন।"+(whatsappNumber()?"":" বিকাশ/নগদ নম্বর শীঘ্রই সাইটে দেওয়া হবে।")};
+ if(has("রিটার্ন","ফেরত","বদলি","return","exchange"))
+  return {text:"পণ্যে সমস্যা থাকলে রিটার্নের আবেদন করতে পারবেন। মেনু বা আমার অর্ডার থেকে রিটার্ন আবেদন ফর্ম পূরণ করুন — অর্ডার নম্বর, ফোন, পণ্য ও কারণ লিখলেই হবে। যাচাই করে আমরা জানিয়ে দেবো।",html:faqWaHtml()};
+ if(has("সাইজ","মাপ","size","লম্বা"))
+  return {text:"প্রতিটি পণ্যের বিস্তারিতে সাইজ ও মাপ লেখা আছে। থ্রি-পিস/দুই-পিসে এস, এম, এল, এক্সএল; বোরকায় ৫২, ৫৪, ৫৬; শাড়ি ফ্রি সাইজ। সাইটের সাইজ গাইড অংশেও মাপের তালিকা আছে। কোন পণ্যের সাইজ জানতে চান, নামটা লিখুন।"};
+ if(has("অর্ডার কোথায়","ট্র্যাক","tracking","আমার অর্ডার","অর্ডারের অবস্থা"))
+  return {text:"অর্ডারের অবস্থা দেখতে অ্যাকাউন্টে লগইন করে আমার অর্ডার অংশে যান। কুরিয়ারে পাঠানো হলে সেখানে ট্র্যাকিং নম্বর ও ট্র্যাক করার লিংক পাবেন।",html:faqWaHtml()};
+ if(has("অফার","ছাড়","কুপন","discount","offer"))
+  return {text:"চলমান অফার থাকলে হোমপেজের উপরে দেখা যাবে। কুপন কোড থাকলে ব্যাগে কোড বসালেই ছাড় পাবেন। কেনাকাটায় পয়েন্টও জমে — প্রতি ১০০ টাকায় ১ পয়েন্ট।"};
+ if(has("দাম","price")&&!has("শাড়ি","থ্রি","বোরকা","জামদানি","সিল্ক","সুতি"))
+  return {text:"কোন পণ্যের দাম জানতে চান? পণ্যের নাম লিখুন, যেমন: জামদানি শাড়ি।"};
+ if(has("হোয়াটসঅ্যাপ","whatsapp","ফোন","যোগাযোগ","কথা বল"))
+  return {text:whatsappNumber()?"নিচের বোতামে চাপ দিলেই হোয়াটসঅ্যাপে কথা বলতে পারবেন।":"হোয়াটসঅ্যাপ নম্বর শীঘ্রই সাইটে দেওয়া হবে। ততদিন সাইট থেকেই অর্ডার করতে পারবেন।",html:faqWaHtml()};
+ if(has("আসসালামু","হ্যালো","hello","hi"))
+  return {text:"ওয়ালাইকুম আসসালাম! কিভাবে সাহায্য করতে পারি? ডেলিভারি, পেমেন্ট, রিটার্ন, সাইজ — অথবা পণ্যের নাম লিখুন।"};
+ /* পণ্য খোঁজা */
+ const words=q.split(/\s+/).filter(w=>w.length>1);
+ const found=P.filter(p=>{const hay=(p.name+" "+catLabel(p.cat)+" "+(p.fabric||"")+" "+p.code).toLowerCase();
+  return words.some(w=>hay.includes(w))}).slice(0,4);
+ if(found.length){
+  return {text:"আপনার জন্য এই পণ্যগুলো পেয়েছি। চাপ দিলেই বিস্তারিত দেখতে পারবেন:",
+   html:found.map(p=>`<button class="faq-prod" onclick="toggleFaqChat(false);openDetail(${p.id})">${esc(p.name)} — ${money(p.price)} (${esc(p.code)})</button>`).join("")}}
+ return {text:"দুঃখিত, এই প্রশ্নের উত্তর আমার কাছে নেই। ডেলিভারি, পেমেন্ট, রিটার্ন, সাইজ, অর্ডার ট্র্যাকিং নিয়ে প্রশ্ন করুন অথবা পণ্যের নাম লিখুন।",html:faqWaHtml()}}
+
+fillAreaList();renderFlash();recordVisit();
 
 </script>
 </body>
