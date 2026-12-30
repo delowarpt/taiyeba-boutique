@@ -419,12 +419,18 @@ footer .logo-anim img{height:118px}
 .story .logo-name{font-size:38px;margin-top:4px}
 footer .logo-name{font-size:30px;margin-top:4px}
 .logo-sub{display:block;font-family:'Playfair Display',Georgia,serif;color:#8a6a1f;letter-spacing:.55em;text-indent:.55em;white-space:nowrap;animation:logoSub 3.6s ease-in-out infinite}
-/* Fixed logo slot: letter animation never pushes Account/Bag or nav */
-header .brand{width:236px;flex:none;justify-self:center}
-header .brand .logo-anim{width:236px}
+/* Fixed logo slot: emblem picture completely static, ONLY Taiyeba Boutique text moves inside fixed box; Account/Bag never shift */
+header .brand{width:236px;flex:none;justify-self:center;padding:0;box-sizing:border-box}
+header .brand .logo-anim{width:236px;position:relative}
+.logo-anim img{animation:none!important;transform:none!important;flex:none;margin-left:auto;margin-right:auto}
+.logo-name,.logo-sub{width:100%;text-align:center;box-sizing:border-box}
 header .hright{flex:none;justify-self:end;white-space:nowrap}
 header .hnav{min-width:0;flex:none}
 header .iconbtn{white-space:nowrap;flex:none}
+.story .logo-home{width:360px;max-width:92vw}
+.story .logo-anim{width:100%}
+footer .logo-home{width:320px;max-width:92vw}
+footer .logo-anim{width:100%;box-sizing:border-box}
 .brand .logo-sub{font-size:9px;margin-top:2px}
 .story .logo-sub{font-size:14px;margin-top:5px}
 footer .logo-sub{font-size:11px;margin-top:4px}
