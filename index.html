@@ -3,6 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#5c1226">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon.svg">
 <title>তাইয়েবা বুটিক — শাড়ি, থ্রি-পিস, দুই-পিস ও বোরকার অনলাইন দোকান</title>
 <meta name="description" content="তাইয়েবা বুটিক — মহিলাদের শাড়ি, থ্রি-পিস, দুই-পিস ও বোরকার অনলাইন দোকান। সারা বাংলাদেশে ক্যাশ অন ডেলিভারি, বিকাশ ও নগদে পেমেন্টের সুবিধা।">
 <meta name="keywords" content="তাইয়েবা বুটিক, শাড়ি, থ্রি-পিস, দুই-পিস, বোরকা, মহিলাদের পোশাক, অনলাইন দোকান, ক্যাশ অন ডেলিভারি, বিকাশ, নগদ">
@@ -441,6 +444,12 @@ table.size tr:nth-child(even) td{background:#fff8f4}
 .faq-item .plus{transition:transform .3s;color:#b8862f;font-size:20px;line-height:1}
 .faq-item.open .plus{transform:rotate(45deg)}
 @media(max-width:640px){.offer-in{padding:32px 18px}.toolbar select{flex:1;min-width:150px}}
+
+/* invoice, supplier, chat, install */
+#waChat{position:fixed;left:16px;bottom:16px;z-index:80;background:#128c4a;color:#fff;border:none;border-radius:999px;padding:12px 16px;font:inherit;font-weight:700;cursor:pointer;box-shadow:0 12px 28px rgba(0,0,0,.25)}
+#installBtn{position:fixed;left:16px;bottom:70px;z-index:80;display:none;background:#5c1226;color:#ffe9b8;border:1px solid #c5a04a;border-radius:999px;padding:11px 16px;font:inherit;font-weight:700;cursor:pointer;box-shadow:0 12px 28px rgba(0,0,0,.25)}
+#invoicePrint{display:none}
+@media print{body>*{display:none!important}#invoicePrint{display:block!important;font-family:'Hind Siliguri',sans-serif;color:#111;padding:24px}#invoicePrint table{width:100%;border-collapse:collapse;margin:16px 0}#invoicePrint th,#invoicePrint td{border:1px solid #ccc;padding:8px;text-align:left}#invoicePrint .inv-head{text-align:center;border-bottom:2px solid #5c1226;padding-bottom:12px}#invoicePrint img{height:80px}}
 </style>
 
 <style>
@@ -768,6 +777,9 @@ img.logo-img-sm{height:46px;width:auto;display:block;flex:none}
   <div class="vbar"><button onclick="closeViewer()">✕ বন্ধ</button><span id="zoomPct">100%</span><div class="spacer"></div><button onclick="zoomStep(-0.5)">−</button><button onclick="zoomStep(0.5)">+</button></div>
   <div class="stage" id="stage"><div class="img" id="viewerImg">T</div></div>
 </div>
+<button id="waChat" onclick="openLiveChat()">💬 লাইভ চ্যাট</button>
+<button id="installBtn" onclick="installApp()">📱 অ্যাপ ইনস্টল করুন</button>
+<div id="invoicePrint"></div>
 <div class="toast" id="toast"></div>
 <button id="backTop" aria-label="উপরে যান" title="উপরে যান" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
 
@@ -1309,6 +1321,7 @@ async function openAdmin(){
  <button id="admTabReviews" onclick="adminTab('reviews')">রিভিউ</button>
  <button id="admTabExpenses" onclick="adminTab('expenses')">খরচ</button>
  <button id="admTabCustomers" onclick="adminTab('customers')">ক্রেতা</button>
+ <button id="admTabSuppliers" onclick="adminTab('suppliers')">সাপ্লায়ার</button>
  <button id="admTabSettings" onclick="adminTab('settings')">সেটিংস</button></div>
  <div id="adminBody"><p class="empty">লোড হচ্ছে......</p></div>
  <button class="btn plain" onclick="openAccount()">আমার অ্যাকাউন্টে ফিরুন</button></div>`;
@@ -1320,13 +1333,13 @@ function adminTab(t){
  $("admTabProducts").classList.toggle("on",t==="products");
  if($("admTabCoupons"))$("admTabCoupons").classList.toggle("on",t==="coupons");
  if($("admTabReviews"))$("admTabReviews").classList.toggle("on",t==="reviews");
- ["Expenses","Customers","Settings"].forEach(function(n){var el=$("admTab"+n);if(el)el.classList.toggle("on",t===n.toLowerCase())});
- if(t==="orders")loadAdminOrders();else if(t==="report")loadAdminReport();else if(t==="coupons")renderAdminCoupons();else if(t==="reviews")loadAdminReviews();else if(t==="expenses")renderAdminExpenses();else if(t==="customers")loadAdminCustomers();else if(t==="settings")renderAdminSettings();else renderAdminProducts();
+ ["Expenses","Customers","Suppliers","Settings"].forEach(function(n){var el=$("admTab"+n);if(el)el.classList.toggle("on",t===n.toLowerCase())});
+ if(t==="orders")loadAdminOrders();else if(t==="report")loadAdminReport();else if(t==="coupons")renderAdminCoupons();else if(t==="reviews")loadAdminReviews();else if(t==="expenses")renderAdminExpenses();else if(t==="customers")loadAdminCustomers();else if(t==="suppliers")renderAdminSuppliers();else if(t==="settings")renderAdminSettings();else renderAdminProducts();
 }
 async function loadAdminOrders(){
  const box=$("adminBody");box.innerHTML='<p class="empty">অর্ডার লোড হচ্ছে......</p>';
  try{
-  const rows=await fetchAdminOrders();
+  const rows=await fetchAdminOrders();window._adminOrders=rows;
   if(!rows.length){box.innerHTML='<p class="empty">এখনো কোনো অর্ডার নেই।</p>';return}
   box.innerHTML='<p style="color:#8a7f72;font-size:14px">ডেলিভারি হলে স্টক থেকে মাল কমবে। রিটার্ন বা বাতিল হলে মাল স্টকে ফিরে আসবে।</p>'+rows.map(o=>{
    const items=orderItems(o).map(i=>esc(i.name)+" ("+esc(i.code)+") সাইজ "+esc(i.size)+" × "+bnNum(i.qty)).join("<br>");
@@ -1346,6 +1359,7 @@ async function loadAdminOrders(){
    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
     <button class="btn plain" style="margin:0" onclick="saveCourier(${o.id})">ট্র্যাকিং সেভ করুন</button>
     <button class="btn wa" style="margin:0" onclick="waConfirm(${o.id})">💬 হোয়াটসঅ্যাপে নিশ্চিত করুন</button>
+    <button class="btn plain" style="margin:0" onclick="printInvoice(${o.id})">🖨️ ইনভয়েস প্রিন্ট</button>
    </div>${trackingHtml(o)}</div>`}).join("");
  }catch(e){box.innerHTML='<p class="empty">অর্ডার লোড করা যায়নি। অ্যাডমিন অনুমতি এখনো সেট করা হয়নি।</p>'}
 }
@@ -1764,11 +1778,14 @@ function openFacebook(){const u=facebookUrl();
 async function loadFacebookSetting(){
  try{const r=await fetch(SUPABASE_URL+"/rest/v1/settings?select=*&key=eq.facebook_url",{headers:sbHeaders()});
   if(r.ok){const rows=await r.json();if(rows&&rows[0]&&rows[0].value){try{localStorage.setItem("tb_fb_url",rows[0].value)}catch(e){}}}}catch(e){}
- applyFacebook();}
+ try{const r2=await fetch(SUPABASE_URL+"/rest/v1/settings?select=*&key=eq.whatsapp_number",{headers:sbHeaders()});if(r2.ok){const rows2=await r2.json();if(rows2&&rows2[0]&&rows2[0].value)try{localStorage.setItem("tb_wa_number",rows2[0].value)}catch(e){}}}catch(e){}
+ applyFacebook();applyWaChat();}
 function renderAdminSettings(){
  $("adminBody").innerHTML=`<h3>সেটিংস</h3>
  <p style="color:#8a7f72;font-size:14px">ফেসবুক পেজের লিংক বসালে মেনু ও ফুটার থেকে ক্রেতা সরাসরি পেজে যেতে পারবে।</p>
  <form onsubmit="return saveSettings(event)">
+  <label>হোয়াটসঅ্যাপ নম্বর (লাইভ চ্যাটের জন্য)</label>
+  <input id="waNumber" type="tel" placeholder="01XXXXXXXXX" value="${esc(whatsappNumber())}">
   <label>ফেসবুক পেজের লিংক</label>
   <input id="fbUrl" type="url" placeholder="https://www.facebook.com/..." value="${esc(facebookUrl())}">
   <button class="btn gold" type="submit">সেভ করুন</button></form>
@@ -1776,10 +1793,80 @@ function renderAdminSettings(){
 async function saveSettings(ev){ev.preventDefault();let u=$("fbUrl").value.trim();
  if(u&&!/^https?:\/\//i.test(u))u="https://"+u;
  try{localStorage.setItem("tb_fb_url",u)}catch(e){}
+ const wa=($("waNumber")?$("waNumber").value:"").replace(/[^0-9]/g,"");try{localStorage.setItem("tb_wa_number",wa)}catch(e){} applyWaChat();
+ try{await fetch(SUPABASE_URL+"/rest/v1/settings",{method:"POST",headers:sbHeaders({Prefer:"resolution=merge-duplicates,return=minimal"}),body:JSON.stringify({key:"whatsapp_number",value:wa})})}catch(e){}
  let savedDb=false;
  try{const r=await fetch(SUPABASE_URL+"/rest/v1/settings",{method:"POST",headers:sbHeaders({Prefer:"resolution=merge-duplicates,return=minimal"}),
   body:JSON.stringify({key:"facebook_url",value:u})});savedDb=r.ok}catch(e){}
  applyFacebook();toast("সেভ হয়েছে ✓"+(savedDb?"":" (এই ডিভাইসে)"));return false;}
+
+
+/* ===== ইনভয়েস, সাপ্লায়ার, লাইভ চ্যাট, PWA ===== */
+function whatsappNumber(){try{return localStorage.getItem("tb_wa_number")||""}catch(e){return ""}}
+function applyWaChat(){const b=$("waChat");if(!b)return;b.textContent=whatsappNumber()?"💬 লাইভ চ্যাট":"💬 লাইভ চ্যাট শীঘ্রই";}
+function openLiveChat(){const n=whatsappNumber();if(!n){toast("হোয়াটসঅ্যাপ নম্বর শীঘ্রই আসছে");return}
+ window.open("https://wa.me/"+bdWaNumber(n)+"?text="+encodeURIComponent("আসসালামু আলাইকুম, তাইয়েবা বুটিক থেকে একটি পণ্য সম্পর্কে জানতে চাই।"),"_blank","noopener");}
+function invoiceHtml(o){const items=orderItems(o);
+ const rows=items.map(i=>`<tr><td>${esc(i.name)} (${esc(i.code)})</td><td>${esc(i.size)}</td><td>${bnNum(i.qty)}</td><td>${money(i.price)}</td><td>${money((+i.price||0)*(+i.qty||0))}</td></tr>`).join("");
+ return `<div class="inv-head"><img src="${LOGO_URI}" alt="Taiyeba Boutique"><h2>TAIYEBA BOUTIQUE — তাইয়েবা বুটিক</h2><p>ইনভয়েস / রসিদ · অর্ডার #${bnNum(o.id)} · ${o.created_at?new Date(o.created_at).toLocaleString("bn-BD"):""}</p></div>
+ <p><b>ক্রেতা:</b> ${esc(o.customer_name)}<br><b>ফোন:</b> ${esc(o.phone)}<br><b>ঠিকানা:</b> ${esc(o.address)} (${esc(AREA_BN[o.area]||o.area)})</p>
+ <table><tr><th>পণ্য</th><th>সাইজ</th><th>পরিমাণ</th><th>দাম</th><th>মোট</th></tr>${rows}</table>
+ <p>উপমোট: ${money(o.subtotal)}<br>${orderDiscount(o)?"কুপন ছাড়: −"+money(orderDiscount(o))+"<br>":""}ডেলিভারি চার্জ: ${money(o.delivery_charge)}<br><b>সর্বমোট: ${money(o.total)}</b><br>পেমেন্ট: ${esc(payBn(o.payment_method||"cod"))}${o.trx_id?" · লেনদেন আইডি: "+esc(o.trx_id):""}</p>
+ <p style="text-align:center;margin-top:24px">ধন্যবাদ! আবার আসবেন ইনশাআল্লাহ।</p>`;}
+function printInvoice(id){const o=(window._adminOrders||[]).find(x=>String(x.id)===String(id));if(!o){toast("অর্ডার পাওয়া যায়নি");return}
+ $("invoicePrint").innerHTML=invoiceHtml(o);window.print();}
+function localPurchases(){try{return JSON.parse(localStorage.getItem("tb_purchases")||"[]")}catch(e){return[]}}
+function saveLocalPurchases(l){try{localStorage.setItem("tb_purchases",JSON.stringify(l))}catch(e){}}
+async function loadPurchases(){try{const r=await fetch(SUPABASE_URL+"/rest/v1/purchases?select=*&order=created_at.desc",{headers:sbHeaders()});
+ if(r.ok){const rows=await r.json();if(Array.isArray(rows))return rows.map(x=>({id:x.id,supplier:x.supplier,product:x.product,qty:+x.qty||0,cost:+x.cost||0,paid:+x.paid||0,date:x.purchase_date||x.created_at,db:true}))}}catch(e){}
+ return localPurchases();}
+function purchaseTotals(list){let cost=0,paid=0;(list||[]).forEach(x=>{cost+=+x.cost||0;paid+=+x.paid||0});return{cost:cost,paid:paid,due:cost-paid};}
+async function renderAdminSuppliers(){const box=$("adminBody");box.innerHTML='<p class="empty">সাপ্লায়ারের হিসাব লোড হচ্ছে......</p>';
+ const list=await loadPurchases();window._purchases=list;const t=purchaseTotals(list);const today=new Date().toISOString().slice(0,10);
+ box.innerHTML=`<h3>সাপ্লায়ারের কেনাকাটার হিসাব</h3>
+ <p style="color:#8a7f72;font-size:14px">কার কাছ থেকে কত মাল কিনলেন, কত টাকা দিলেন আর কত বাকি রইলো — এখানে থাকবে।</p>
+ <div class="repgrid"><div class="repcard"><small>মোট কেনাকাটা</small><b>${money(t.cost)}</b></div>
+ <div class="repcard"><small>মোট পরিশোধ</small><b>${money(t.paid)}</b></div>
+ <div class="repcard"><small>মোট বাকি</small><b>${money(t.due)}</b></div></div>
+ <form onsubmit="return addPurchase(event)">
+  <label>তারিখ</label><input id="purDate" type="date" value="${today}" required>
+  <label>সাপ্লায়ারের নাম</label><input id="purSupplier" placeholder="যেমন Taqwa Apparels BD" required>
+  <label>পণ্যের নাম</label><input id="purProduct" placeholder="কি মাল কিনলেন" required>
+  <label>পরিমাণ (পিস)</label><input id="purQty" type="number" min="1" required>
+  <label>মোট কেনা দাম (৳)</label><input id="purCost" type="number" min="1" required>
+  <label>পরিশোধ করেছেন (৳)</label><input id="purPaid" type="number" min="0" value="0">
+  <button class="btn gold" type="submit">কেনাকাটা যোগ করুন</button></form>
+ <h3 style="margin-top:18px">কেনাকাটার তালিকা</h3>`+
+ (list.length?list.map((x,i)=>`<div class="orderbox"><b>${esc(x.supplier)}</b> · ${esc(x.product)} × ${bnNum(x.qty)} পিস<br>
+  কেনা দাম ${money(x.cost)} · পরিশোধ ${money(x.paid)} · <b>বাকি ${money((+x.cost||0)-(+x.paid||0))}</b>${x.date?"<br>"+bnNum(String(x.date).slice(0,10)):""}
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+  <button class="btn plain" style="margin:0" onclick="payPurchase(${i})">টাকা পরিশোধ করুন</button>
+  <button class="btn plain" style="margin:0;color:#b3261e" onclick="deletePurchase(${i})">মুছুন</button></div></div>`).join("")
+ :'<p class="empty">এখনো কোনো কেনাকাটা লেখা হয়নি।</p>');}
+async function addPurchase(ev){ev.preventDefault();
+ const row={date:$("purDate").value,supplier:$("purSupplier").value.trim(),product:$("purProduct").value.trim(),qty:+$("purQty").value||0,cost:+$("purCost").value||0,paid:+$("purPaid").value||0};
+ if(!row.supplier||!row.cost){toast("সাপ্লায়ার আর কেনা দাম দিন");return false}
+ let savedDb=false;try{const r=await fetch(SUPABASE_URL+"/rest/v1/purchases",{method:"POST",headers:sbHeaders({Prefer:"return=minimal"}),
+  body:JSON.stringify({purchase_date:row.date,supplier:row.supplier,product:row.product,qty:row.qty,cost:row.cost,paid:row.paid})});savedDb=r.ok}catch(e){}
+ if(!savedDb){const l=localPurchases();l.unshift(Object.assign({id:"local-"+Date.now()},row));saveLocalPurchases(l)}
+ toast("কেনাকাটা সেভ হয়েছে ✓"+(savedDb?"":" (এই ডিভাইসে)"));await renderAdminSuppliers();return false;}
+async function payPurchase(i){const x=(window._purchases||[])[i];if(!x)return;const due=(+x.cost||0)-(+x.paid||0);
+ const amt=prompt("কত টাকা পরিশোধ করলেন? বাকি আছে "+money(due));if(amt===null)return;
+ const add=parseFloat(amt)||0;if(add<=0){toast("সঠিক টাকার পরিমাণ দিন");return}
+ const paid=(+x.paid||0)+add;
+ if(x.db){try{await fetch(SUPABASE_URL+"/rest/v1/purchases?id=eq."+x.id,{method:"PATCH",headers:sbHeaders({Prefer:"return=minimal"}),body:JSON.stringify({paid:paid})})}catch(e){}}
+ else{const l=localPurchases();const y=l.find(z=>String(z.id)===String(x.id));if(y)y.paid=paid;saveLocalPurchases(l)}
+ toast("পরিশোধ সেভ হয়েছে ✓");await renderAdminSuppliers();}
+async function deletePurchase(i){const x=(window._purchases||[])[i];if(!x)return;
+ if(x.db){try{await fetch(SUPABASE_URL+"/rest/v1/purchases?id=eq."+x.id,{method:"DELETE",headers:sbHeaders({Prefer:"return=minimal"})})}catch(e){}}
+ else{saveLocalPurchases(localPurchases().filter(z=>String(z.id)!==String(x.id)))}
+ toast("মুছে ফেলা হয়েছে");await renderAdminSuppliers();}
+let deferredInstall=null;
+window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();deferredInstall=e;const b=$("installBtn");if(b)b.style.display="block";});
+async function installApp(){if(!deferredInstall){toast("ব্রাউজারের মেনু থেকে 'হোম স্ক্রিনে যোগ করুন' চাপুন");return}
+ deferredInstall.prompt();try{await deferredInstall.userChoice}catch(e){}deferredInstall=null;const b=$("installBtn");if(b)b.style.display="none";}
+if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});}
+applyWaChat();
 
 // premium-zoom: magnifier lens (desktop) + pinch / double-tap / press-hold (touch) on detail photo
 (function(){
