@@ -1450,8 +1450,8 @@ async function loadAdminOrders(){
  const box=$("adminBody");box.innerHTML='<p class="empty">অর্ডার লোড হচ্ছে......</p>';
  try{
   const rows=await fetchAdminOrders();window._adminOrders=rows;
-  if(!rows.length){box.innerHTML='<p class="empty">এখনো কোনো অর্ডার নেই।</p>';return}
-  box.innerHTML=(isOwner()?lowStockAlertHtml():"")+'<p style="color:#8a7f72;font-size:14px">ডেলিভারি হলে স্টক থেকে মাল কমবে আর ক্রেতার পয়েন্ট জমবে (প্রতি ১০০ টাকায় ১ পয়েন্ট)। রিটার্ন বা বাতিল হলে মাল স্টকে ফিরে আসবে।</p>'+rows.map(o=>{
+  if(!rows.length){box.innerHTML=exportPanelHtml()+'<p class="empty">এখনো কোনো অর্ডার নেই।</p>';return}
+  box.innerHTML=(isOwner()?lowStockAlertHtml():"")+exportPanelHtml()+'<p style="color:#8a7f72;font-size:14px">ডেলিভারি হলে স্টক থেকে মাল কমবে আর ক্রেতার পয়েন্ট জমবে (প্রতি ১০০ টাকায় ১ পয়েন্ট)। রিটার্ন বা বাতিল হলে মাল স্টকে ফিরে আসবে।</p>'+rows.map(o=>{
    const items=orderItems(o).map(i=>esc(i.name)+" ("+esc(i.code)+") সাইজ "+esc(i.size)+" × "+bnNum(i.qty)).join("<br>");
    const dt=o.created_at?new Date(o.created_at).toLocaleString("bn-BD"):"";
    return `<div class="orderbox"><b>অর্ডার #${bnNum(o.id)}</b> · ${dt}<br>
@@ -1484,6 +1484,7 @@ async function loadAdminReport(){
   const low=P.filter(p=>p.stock!==undefined&&p.stock!==null&&+p.stock<=2);
   box.innerHTML=`
   ${lowStockAlertHtml()}
+  ${exportPanelHtml()}
   <h3>বিক্রির হিসাব</h3>
   <p style="color:#8a7f72;font-size:14px">শুধু ডেলিভারি হওয়া অর্ডারের টাকা বিক্রিতে ধরা হয়। লাভ = (বিক্রির দাম − কেনা দাম) × পরিমাণ − কুপন ছাড়; কেনা দাম পণ্য সম্পাদনায় বসান (নমুনা পণ্যে কেনা দাম নমুনা হিসেবে ধরা)। রিটার্ন/বাতিল ধরা হয় না। তারিখ অর্ডারের তারিখ অনুযায়ী।${productsFromDb?"":"<br><b>নমুনা পণ্যের স্টক শুধু এই ব্রাউজারে হিসাব হচ্ছে। আসল পণ্য যোগ হলে স্টক ডেটাবেসে থাকবে।</b>"}</p>
   <div class="repgrid">
@@ -1539,7 +1540,7 @@ async function setOrderStatus(id,status,skipReload){
 }
 function renderAdminProducts(){
  const box=$("adminBody");
- box.innerHTML=`<button class="btn gold" onclick="productForm(null)">+ নতুন পণ্য যোগ করুন</button>
+ box.innerHTML=`<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">${exportButtonHtml("stock","স্টক")}</div><button class="btn gold" onclick="productForm(null)">+ নতুন পণ্য যোগ করুন</button>
  <button class="btn plain" onclick="printAllLabels()">🏷️ সব পণ্যের বারকোড লেবেল প্রিন্ট</button>`+
   P.map(p=>`<div class="orderbox"><b>${esc(p.name)}</b> (${esc(p.code)})<br>
    ${catLabel(p.cat)} · বিক্রির দাম ${money(p.price)}${p.old?" · আগের দাম "+money(p.old):""} · কেনা দাম ${p.cost===undefined||p.cost===null?"বসানো হয়নি":money(p.cost)+(p.sample?" (নমুনা)":"")} · প্রতি পিসে লাভ ${p.cost===undefined||p.cost===null?"—":money(p.price-p.cost)} · স্টক: <b>${p.stock===undefined||p.stock===null?"—":p.stock}</b>${p.sample?" · নমুনা":""}
@@ -2007,6 +2008,111 @@ async function waConfirm(id){
 }
 
 
+
+/* ===== Excel রপ্তানি (CSV, UTF-8 BOM — Excel-এ বাংলা ঠিক দেখাবে) ===== */
+function exportRange(){return window._exportRange==="all"?"all":"month"}
+function setExportRange(v){window._exportRange=v==="all"?"all":"month";
+ document.querySelectorAll(".exportRangeSel").forEach(function(el){el.value=window._exportRange})}
+function exportRangeHtml(){return '<label>সময়কাল</label><select class="exportRangeSel" onchange="setExportRange(this.value)" style="width:100%;padding:10px;border:1px solid #e5cfc9;border-radius:10px"><option value="month"'+(exportRange()==="month"?" selected":"")+'>এই মাস</option><option value="all"'+(exportRange()==="all"?" selected":"")+'>সব সময়</option></select>'}
+function exportButtonHtml(type,label){return '<button class="btn plain" style="margin:0" onclick="exportExcel(\''+type+'\')">📥 '+label+' Excel নামান</button>'}
+function exportPanelHtml(){if(!isOwner())return "";
+ return '<div class="orderbox"><h3 style="margin-top:0">📥 Excel-এ হিসাব নামান</h3>'
+ +'<p style="color:#8a7f72;font-size:14px">এক চাপে ফাইল নামবে, Excel-এ খুললেই হিসাব দেখা যাবে। স্টকের হিসাব সবসময় বর্তমান স্টক অনুযায়ী নামবে।</p>'
+ +exportRangeHtml()
+ +'<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">'
+ +exportButtonHtml("orders","অর্ডার")+exportButtonHtml("sales","বিক্রির রিপোর্ট")+exportButtonHtml("expenses","খরচ")
+ +exportButtonHtml("customers","ক্রেতা")+exportButtonHtml("stock","স্টক")+exportButtonHtml("suppliers","সাপ্লায়ার")
+ +exportButtonHtml("referrals","রেফারেল")+'</div></div>'}
+function exportInRange(dateVal,range,now){if(range!=="month")return true;
+ const d=dateVal?new Date(dateVal):null;now=now||new Date();
+ return !!d&&!isNaN(d)&&d.getFullYear()===now.getFullYear()&&d.getMonth()===now.getMonth()}
+function csvCell(v){let s=v===null||v===undefined?"":String(v);
+ if(/^[=+\-@\t\r]/.test(s))s="'"+s;
+ return '"'+s.replace(/"/g,'""')+'"'}
+function rowsToCsv(rows){return "\ufeff"+rows.map(function(r){return r.map(csvCell).join(",")}).join("\r\n")}
+function downloadCsv(filename,rows){const csv=rowsToCsv(rows);
+ window._lastExport={filename:filename,csv:csv,rows:rows};
+ try{const blob=new Blob([csv],{type:"text/csv;charset=utf-8"});
+  const url=URL.createObjectURL(blob);const a=document.createElement("a");
+  a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(url)},1000)}catch(e){}
+ return filename}
+function exportDateStr(d){d=d||new Date();const p=function(n){return String(n).padStart(2,"0")};
+ return d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate())}
+function buildExport(type,data,range,now){now=now||new Date();range=range==="all"?"all":"month";
+ data=data||{};const orders=(data.orders||[]).filter(function(o){return exportInRange(o.created_at,range,now)});
+ const period=range==="month"?"এই মাস":"সব সময়";let rows=[],base="Taiyeba-Export";
+ if(type==="orders"){base="Taiyeba-Orders";
+  rows=[["অর্ডার নম্বর","তারিখ","ক্রেতা","ফোন","ইমেইল","ঠিকানা","এলাকা","পণ্য","উপমোট (৳)","ছাড় (৳)","ডেলিভারি চার্জ (৳)","সর্বমোট (৳)","পেমেন্ট","পেমেন্ট অবস্থা","লেনদেন আইডি (TrxID)","অবস্থা","কুরিয়ার","ট্র্যাকিং নম্বর"]];
+  orders.forEach(function(o){rows.push([o.id,o.created_at?new Date(o.created_at).toLocaleString("bn-BD"):"",o.customer_name||"",o.phone||"",o.email||"",o.address||"",AREA_BN[o.area]||o.area||"",
+   orderItems(o).map(function(i){return i.name+" ("+i.code+") সাইজ "+i.size+" × "+i.qty+" — ৳"+i.price}).join("; "),
+   +o.subtotal||0,orderDiscount(o),+o.delivery_charge||0,+o.total||0,payBn(o.payment_method||"cod"),
+   o.payment_status?statusBn(o.payment_status):"",o.trx_id||"",statusBn(o.status||"pending"),orderCourier(o),orderTracking(o)])});
+ }else if(type==="sales"){base="Taiyeba-Sales-Report";
+  const del=orders.filter(function(o){return o.status==="delivered"});
+  const sales=del.reduce(function(a,o){return a+(+o.total||0)},0);
+  const profit=del.reduce(function(a,o){return a+orderProfit(o)},0);
+  const exps=(data.expenses||[]).filter(function(x){return exportInRange(x.date,range,now)});
+  const expTotal=exps.reduce(function(a,x){return a+(+x.amount||0)},0);
+  const pay={cod:0,bkash:0,nagad:0};
+  del.forEach(function(o){const k=String(o.payment_method||"cod").toLowerCase();if(pay[k]!==undefined)pay[k]+=(+o.total||0);else pay.cod+=(+o.total||0)});
+  rows=[["তাইয়েবা বুটিক — বিক্রির রিপোর্ট"],["সময়কাল",period],["তৈরির তারিখ",exportDateStr(now)],[],
+   ["বিবরণ","পরিমাণ"],["মোট বিক্রি (ডেলিভারি হওয়া, ৳)",sales],["মোট লাভ (৳)",profit],
+   ["মোট খরচ (৳)",expTotal],["আসল লাভ (লাভ − খরচ, ৳)",profit-expTotal],
+   ["ডেলিভারি হয়েছে (টি)",del.length],
+   ["রিটার্ন (টি)",orders.filter(function(o){return o.status==="returned"}).length],
+   ["বাতিল (টি)",orders.filter(function(o){return o.status==="cancelled"}).length],
+   ["ক্যাশে পেয়েছেন (৳)",pay.cod],["বিকাশে পেয়েছেন (৳)",pay.bkash],["নগদে পেয়েছেন (৳)",pay.nagad],[],
+   ["তারিখ","ডেলিভারি অর্ডার (টি)","বিক্রি (৳)","লাভ (৳)"]];
+  const byDay={};
+  del.forEach(function(o){const d=o.created_at?exportDateStr(new Date(o.created_at)):"";
+   if(!byDay[d])byDay[d]={n:0,sales:0,profit:0};byDay[d].n++;byDay[d].sales+=(+o.total||0);byDay[d].profit+=orderProfit(o)});
+  Object.keys(byDay).sort().forEach(function(d){rows.push([d,byDay[d].n,byDay[d].sales,byDay[d].profit])});
+ }else if(type==="expenses"){base="Taiyeba-Expenses";
+  const list=(data.expenses||[]).filter(function(x){return exportInRange(x.date,range,now)});
+  rows=[["তারিখ","খাত","পরিমাণ (৳)","নোট"]];
+  list.forEach(function(x){rows.push([String(x.date||"").slice(0,10),x.category||"অন্যান্য",+x.amount||0,x.note||""])});
+  rows.push(["","মোট খরচ",list.reduce(function(a,x){return a+(+x.amount||0)},0),""]);
+ }else if(type==="customers"){base="Taiyeba-Customers";
+  rows=[["ক্রেতার নাম","ফোন","মোট অর্ডার (টি)","মোট কেনা (ডেলিভারি হওয়া, ৳)","শেষ অর্ডারের তারিখ"]];
+  computeCustomers(orders).forEach(function(c){rows.push([c.name,c.phone,c.orders,c.spent,c.last?exportDateStr(c.last):""])});
+ }else if(type==="stock"){base="Taiyeba-Stock";
+  rows=[["পণ্যের কোড","পণ্যের নাম","ক্যাটাগরি","বিক্রির দাম (৳)","কেনা দাম (৳)","প্রতি পিসে লাভ (৳)","স্টকে আছে (পিস)","স্টকের কেনা মূল্য (৳)","নমুনা পণ্য"]];
+  (data.products||P).forEach(function(p){const cost=p.cost===undefined||p.cost===null?"":+p.cost;
+   const stock=p.stock===undefined||p.stock===null?"":+p.stock;
+   rows.push([p.code,p.name,catLabel(p.cat),+p.price||0,cost,cost===""?"":(+p.price||0)-cost,stock,
+    cost===""||stock===""?"":cost*stock,p.sample?"হ্যাঁ":"না"])});
+ }else if(type==="suppliers"){base="Taiyeba-Suppliers";
+  const list=(data.purchases||[]).filter(function(x){return exportInRange(x.date,range,now)});
+  rows=[["তারিখ","সাপ্লায়ার","পণ্য","পরিমাণ (পিস)","মোট কেনা দাম (৳)","পরিশোধ (৳)","বাকি (৳)"]];
+  list.forEach(function(x){rows.push([String(x.date||"").slice(0,10),x.supplier||"",x.product||"",+x.qty||0,+x.cost||0,+x.paid||0,(+x.cost||0)-(+x.paid||0)])});
+  const t=purchaseTotals(list);rows.push(["","","মোট","",t.cost,t.paid,t.due]);
+ }else if(type==="referrals"){base="Taiyeba-Referrals";
+  const list=(data.referrals||[]).filter(function(x){return exportInRange(x.date,range,now)});
+  rows=[["রেফারেল কোড","অর্ডার নম্বর","তারিখ","বন্ধুর ছাড় (৳)","বোনাস পয়েন্ট","অবস্থা"]];
+  list.forEach(function(x){rows.push([x.code,x.order_id||"",x.date?new Date(x.date).toLocaleString("bn-BD"):"",+x.discount||0,+x.bonus||0,x.status==="delivered"?"ডেলিভারি হয়েছে":"অপেক্ষমাণ"])});
+ }
+ return {filename:base+"-"+exportDateStr(now)+".csv",rows:rows}}
+async function exportExcel(type){
+ if(!isOwner()){toast("Excel নামানো শুধু মালিকের জন্য");return}
+ const range=exportRange();const data={products:P};
+ try{
+  if(type==="orders"||type==="customers"||type==="sales"||type==="referrals")data.orders=await fetchAdminOrders();
+  if(type==="sales"||type==="expenses")data.expenses=await loadExpenses();
+  if(type==="suppliers")data.purchases=await loadPurchases();
+  if(type==="referrals"){const saved=await loadReferrals();
+   const fromOrders=(data.orders||[]).filter(function(o){return o.referral_code||orderMeta(o).referral_code})
+    .map(function(o){return{code:o.referral_code||orderMeta(o).referral_code,order_id:o.id,
+     discount:+orderMeta(o).referral_discount||0,bonus:+orderMeta(o).referral_bonus||0,
+     status:o.status==="delivered"?"delivered":"pending",date:o.created_at}});
+   const seen=new Set();data.referrals=[];
+   fromOrders.concat(saved).forEach(function(x){const k=x.code+"|"+(x.order_id||x.date||"");
+    if(seen.has(k))return;seen.add(k);data.referrals.push(x)})}
+  const out=buildExport(type,data,range,new Date());
+  downloadCsv(out.filename,out.rows);
+  toast("Excel ফাইল নেমেছে ✓ "+out.filename);
+ }catch(e){toast("Excel নামানো যায়নি, আবার চেষ্টা করুন")}}
+
 /* ===== খরচ, ক্রেতা, ঈদ কালেকশন, ফেসবুক ===== */
 function localExpenses(){try{return JSON.parse(localStorage.getItem("tb_expenses")||"[]")}catch(e){return[]}}
 function saveLocalExpenses(l){try{localStorage.setItem("tb_expenses",JSON.stringify(l))}catch(e){}}
@@ -2023,7 +2129,7 @@ async function renderAdminExpenses(){
  const box=$("adminBody");box.innerHTML='<p class="empty">খরচ লোড হচ্ছে......</p>';
  const list=await loadExpenses();window._expenses=list;const et=expenseTotals(list,new Date());
  const today=new Date().toISOString().slice(0,10);
- box.innerHTML=`<h3>খরচের হিসাব</h3>
+ box.innerHTML=`<h3>খরচের হিসাব</h3><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:end;margin-bottom:10px"><div style="flex:1;min-width:140px">${exportRangeHtml()}</div>${exportButtonHtml("expenses","খরচ")}</div>
  <p style="color:#8a7f72;font-size:14px">ভাড়া, কুরিয়ার, প্যাকেজিংসহ দোকানের খরচ লিখুন। হিসাব রিপোর্টে লাভ থেকে খরচ বাদ দিয়ে আসল লাভ দেখাবে।</p>
  <div class="repgrid"><div class="repcard"><small>এই মাসের খরচ</small><b>${money(et.month)}</b></div>
  <div class="repcard"><small>মোট খরচ</small><b>${money(et.total)}</b></div></div>
@@ -2062,7 +2168,7 @@ function computeCustomers(orders){const map={};
 async function loadAdminCustomers(){
  const box=$("adminBody");box.innerHTML='<p class="empty">ক্রেতার তালিকা লোড হচ্ছে......</p>';
  try{const rows=await fetchAdminOrders();window._customers=computeCustomers(rows);
-  box.innerHTML=`<h3>ক্রেতার তালিকা (${bnNum(window._customers.length)} জন)</h3>
+  box.innerHTML=`<h3>ক্রেতার তালিকা (${bnNum(window._customers.length)} জন)</h3><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:end;margin-bottom:10px"><div style="flex:1;min-width:140px">${exportRangeHtml()}</div>${exportButtonHtml("customers","ক্রেতা")}</div>
   <p style="color:#8a7f72;font-size:14px">অর্ডার থেকে তৈরি তালিকা। মোট কেনা শুধু ডেলিভারি হওয়া অর্ডারের টাকা।</p>
   <input id="custQ" type="search" placeholder="নাম বা ফোন নম্বর খুঁজুন" oninput="renderCustomers()">
   <div id="custList" style="margin-top:12px"></div>`;renderCustomers();
@@ -2181,7 +2287,7 @@ async function loadPurchases(){try{const r=await fetch(SUPABASE_URL+"/rest/v1/pu
 function purchaseTotals(list){let cost=0,paid=0;(list||[]).forEach(x=>{cost+=+x.cost||0;paid+=+x.paid||0});return{cost:cost,paid:paid,due:cost-paid};}
 async function renderAdminSuppliers(){const box=$("adminBody");box.innerHTML='<p class="empty">সাপ্লায়ারের হিসাব লোড হচ্ছে......</p>';
  const list=await loadPurchases();window._purchases=list;const t=purchaseTotals(list);const today=new Date().toISOString().slice(0,10);
- box.innerHTML=`<h3>সাপ্লায়ারের কেনাকাটার হিসাব</h3>
+ box.innerHTML=`<h3>সাপ্লায়ারের কেনাকাটার হিসাব</h3><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:end;margin-bottom:10px"><div style="flex:1;min-width:140px">${exportRangeHtml()}</div>${exportButtonHtml("suppliers","সাপ্লায়ার")}</div>
  <p style="color:#8a7f72;font-size:14px">কার কাছ থেকে কত মাল কিনলেন, কত টাকা দিলেন আর কত বাকি রইলো — এখানে থাকবে।</p>
  <div class="repgrid"><div class="repcard"><small>মোট কেনাকাটা</small><b>${money(t.cost)}</b></div>
  <div class="repcard"><small>মোট পরিশোধ</small><b>${money(t.paid)}</b></div>
@@ -2665,7 +2771,8 @@ async function renderAdminReferrals(){const box=$("adminBody");box.innerHTML='<p
  const seen=new Set();const list=[];
  fromOrders.concat(saved).forEach(x=>{const k=x.code+"|"+(x.order_id||x.date||"");if(seen.has(k))return;seen.add(k);list.push(x)});
  const delivered=list.filter(x=>x.status==="delivered");
- box.innerHTML='<h3>🎁 রেফারেল তালিকা</h3><p style="color:#8a7f72;font-size:14px">বন্ধুর কোডে অর্ডার হলে এখানে আসবে। ডেলিভারি হলে রেফারেলকারী বোনাস পয়েন্ট পাবেন। ছাড়ের পরিমাণ সেটিংস থেকে বদলানো যাবে।</p>'
+ box.innerHTML='<h3>🎁 রেফারেল তালিকা</h3><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:end;margin-bottom:10px"><div style="flex:1;min-width:140px">'+exportRangeHtml()+'</div>'+exportButtonHtml("referrals","রেফারেল")+'</div>'
+ +'<p style="color:#8a7f72;font-size:14px">বন্ধুর কোডে অর্ডার হলে এখানে আসবে। ডেলিভারি হলে রেফারেলকারী বোনাস পয়েন্ট পাবেন। ছাড়ের পরিমাণ সেটিংস থেকে বদলানো যাবে।</p>'
  +'<div class="repgrid"><div class="repcard"><small>মোট রেফারেল অর্ডার</small><b>'+bnNum(list.length)+'টি</b></div>'
  +'<div class="repcard"><small>ডেলিভারি হওয়া</small><b>'+bnNum(delivered.length)+'টি</b></div>'
  +'<div class="repcard"><small>দেওয়া ছাড়</small><b>'+money(list.reduce((a,x)=>a+(+x.discount||0),0))+'</b></div>'
