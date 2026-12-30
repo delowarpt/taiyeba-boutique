@@ -409,17 +409,17 @@ html,body{overflow-x:hidden}
 <style>
 /* YELLOW-style letter animation: emblem static, name letters spread & contract in place */
 .logo-anim{display:flex;flex-direction:column;align-items:center;line-height:1;text-align:center}
-.logo-anim img{display:block;width:auto;filter:drop-shadow(0 3px 10px rgba(184,134,11,.30))}
-.brand .logo-anim img{height:76px}
+.logo-anim img{display:block;width:auto;mix-blend-mode:multiply;filter:none;background:transparent}
+.brand .logo-anim img{height:58px}
 .story .logo-anim img{height:150px}
 footer .logo-anim{background:#fff;border-radius:14px;padding:14px 18px 16px;margin-bottom:14px}
 footer .logo-anim img{height:118px}
 .logo-name{display:block;font-family:'Playfair Display',Georgia,serif;font-weight:600;color:#8a6a1f;white-space:nowrap;transform-origin:center center;animation:logoLetters 3.6s ease-in-out infinite;text-indent:0}
-.brand .logo-name{font-size:27px;margin-top:2px}
+.brand .logo-name{font-size:23px;margin-top:1px}
 .story .logo-name{font-size:38px;margin-top:4px}
 footer .logo-name{font-size:30px;margin-top:4px}
 .logo-sub{display:block;font-family:'Playfair Display',Georgia,serif;color:#8a6a1f;letter-spacing:.55em;text-indent:.55em;white-space:nowrap;animation:logoSub 3.6s ease-in-out infinite}
-.brand .logo-sub{font-size:10px;margin-top:3px}
+.brand .logo-sub{font-size:9px;margin-top:2px}
 .story .logo-sub{font-size:14px;margin-top:5px}
 footer .logo-sub{font-size:11px;margin-top:4px}
 @keyframes logoLetters{
@@ -436,14 +436,15 @@ img.logo-img-sm{height:46px;width:auto;display:block;flex:none}
 .logo-name-sm{font-family:'Playfair Display',Georgia,serif;font-weight:600;color:#8a6a1f;white-space:nowrap;animation:logoLettersSm 3.6s ease-in-out infinite}
 @keyframes logoLettersSm{0%,100%{letter-spacing:0;transform:scaleX(.88)}52%,70%{letter-spacing:.34em;transform:scaleX(1.05)}}
 @media(max-width:640px){
- .brand .logo-anim img{height:56px}
- .brand .logo-name{font-size:18px}
+ .brand .logo-anim img{height:44px}
+ .brand .logo-name{font-size:17px}
  .brand .logo-sub{font-size:7.5px}
  img.logo-img-sm{height:40px}
 }
 @media (prefers-reduced-motion: reduce){
- .logo-name,.logo-sub,.logo-name-sm{animation:none!important;letter-spacing:.14em}
- .logo-sub{letter-spacing:.55em}
+ .logo-name{animation:logoLetters 3.6s ease-in-out infinite!important;animation-duration:3.6s!important}
+ .logo-sub{animation:logoSub 3.6s ease-in-out infinite!important;animation-duration:3.6s!important}
+ .logo-name-sm{animation:logoLettersSm 3.6s ease-in-out infinite!important;animation-duration:3.6s!important}
 }
 </style>
 </head>
@@ -1292,6 +1293,24 @@ function observeReveal(){
   else{el.classList.add('pre');revealIO.observe(el)}});
 }
 window.addEventListener('scroll',()=>{document.getElementById('siteHeader').classList.toggle('scrolled',window.scrollY>10);var b=document.getElementById('backTop');if(b)b.classList.toggle('show',window.scrollY>700)},{passive:true});
+/* Logo letter animation driver: emblem static, TAIYEBA/BOUTIQUE letters spread & contract */
+(function(){
+ if(!document.documentElement.animate) return;
+ var nameKF=[
+  {letterSpacing:'0em',textIndent:'0em',transform:'scaleX(.8)',offset:0},
+  {letterSpacing:'.18em',textIndent:'.18em',transform:'scaleX(.96)',offset:.28},
+  {letterSpacing:'.55em',textIndent:'.55em',transform:'scaleX(1.08)',offset:.55},
+  {letterSpacing:'.55em',textIndent:'.55em',transform:'scaleX(1.08)',offset:.7},
+  {letterSpacing:'.14em',textIndent:'.14em',transform:'scaleX(.94)',offset:.86},
+  {letterSpacing:'0em',textIndent:'0em',transform:'scaleX(.8)',offset:1}];
+ var subKF=[
+  {letterSpacing:'.18em',textIndent:'.18em',transform:'scaleX(.85)',opacity:.7,offset:0},
+  {letterSpacing:'.95em',textIndent:'.95em',transform:'scaleX(1.08)',opacity:1,offset:.55},
+  {letterSpacing:'.95em',textIndent:'.95em',transform:'scaleX(1.08)',opacity:1,offset:.7},
+  {letterSpacing:'.18em',textIndent:'.18em',transform:'scaleX(.85)',opacity:.7,offset:1}];
+ document.querySelectorAll('.logo-name').forEach(function(el){el.animate(nameKF,{duration:3600,iterations:Infinity,easing:'ease-in-out'});});
+ document.querySelectorAll('.logo-sub').forEach(function(el){el.animate(subKF,{duration:3600,iterations:Infinity,easing:'ease-in-out'});});
+})();
 setHeroTiles();
 </script>
 </body>
