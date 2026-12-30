@@ -500,6 +500,36 @@ img.logo-img-sm{height:46px;width:auto;display:block;flex:none}
  .logo-sub{animation:logoSub 3.6s ease-in-out infinite!important;animation-duration:3.6s!important}
  .logo-name-sm{animation:logoLettersSm 3.6s ease-in-out infinite!important;animation-duration:3.6s!important}
 }
+
+/* ===== Compact smart service grid (user request) ===== */
+.services{max-width:1180px;margin:0 auto;padding:38px 22px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px;text-align:center}
+.services .sv{background:#fff;border:1px solid rgba(212,175,55,.5);border-radius:16px;padding:20px 14px 18px;box-shadow:0 8px 24px rgba(92,18,38,.07);transition:.3s}
+.services .sv:hover{transform:translateY(-4px);box-shadow:0 16px 34px rgba(92,18,38,.14)}
+.services .ic{width:42px;height:42px;margin:0 auto 10px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700;color:#5c1226;background:linear-gradient(145deg,#fff,#fde8ee);border:1px solid rgba(212,175,55,.7);box-shadow:0 6px 16px rgba(184,134,47,.25)}
+.services h3{font-size:15.5px;letter-spacing:.2px;text-transform:none;font-weight:700;color:var(--maroon);margin-bottom:6px;line-height:1.35}
+.services p{font-size:12.5px;line-height:1.6;color:var(--mut)}
+.info-sec{padding:48px 22px 8px}
+.info-grid{grid-template-columns:repeat(4,1fr);gap:14px;margin-top:22px}
+.info-card{border-radius:16px;padding:18px 16px}
+.info-card h3{font-size:16px;margin-bottom:8px}
+.info-card p,.info-card li{font-size:13px;line-height:1.65}
+.offer-in{padding:30px 24px;border-radius:22px}
+.wa-in{padding:56px 24px}
+@media(max-width:860px){
+ .services{grid-template-columns:repeat(2,1fr);gap:10px;padding:28px 14px}
+ .services .sv{padding:16px 10px 14px;border-radius:14px}
+ .services .ic{width:36px;height:36px;font-size:15px;margin-bottom:8px}
+ .services h3{font-size:14px}
+ .services p{font-size:12px;line-height:1.55}
+ .info-sec{padding:38px 14px 6px}
+ .info-grid{grid-template-columns:repeat(2,1fr);gap:10px}
+ .info-card{padding:14px 12px;border-radius:14px}
+ .info-card h3{font-size:14.5px}
+ .info-card p,.info-card li{font-size:12px;line-height:1.6}
+ .info-card ul{padding-left:15px}
+ .offer{padding:0 14px}.offer-in{padding:26px 16px}
+ .wa-in{padding:44px 20px}
+}
 </style>
 </head>
 <body>
@@ -597,10 +627,10 @@ img.logo-img-sm{height:46px;width:auto;display:block;flex:none}
 </section>
 
 <section class="services reveal">
-  <div class="sv"><div class="ic">✦</div><h3>ক্যাশ অন ডেলিভারি</h3><p>পণ্য হাতে পেয়ে টাকা দিন, অগ্রিম লাগবে না।</p></div>
-  <div class="sv"><div class="ic">✦</div><h3>হোম ডেলিভারি</h3><p>ঢাকার ভিতরে ৳৬০, ঢাকার বাইরে ৳১২০ — সারা বাংলাদেশে পৌঁছে দেওয়া হয়।</p></div>
-  <div class="sv"><div class="ic">✦</div><h3>বিকাশ ও নগদ</h3><p>ক্যাশ অন ডেলিভারির পাশাপাশি বিকাশ ও নগদে সেন্ড মানি করেও পেমেন্ট করতে পারবেন। নম্বর শীঘ্রই আসছে।</p></div>
-  <div class="sv"><div class="ic">✦</div><h3>সহজ অর্ডার</h3><p>কয়েক মিনিটেই অনলাইনে অর্ডার করুন, প্রতিটি অর্ডার আমরা ফোন করে নিশ্চিত করি।</p></div>
+  <div class="sv"><div class="ic">৳</div><h3>ক্যাশ অন ডেলিভারি</h3><p>পণ্য হাতে পেয়ে টাকা দিন, অগ্রিম লাগবে না।</p></div>
+  <div class="sv"><div class="ic">⌂</div><h3>হোম ডেলিভারি</h3><p>ঢাকায় ৳৬০, বাইরে ৳১২০ — সারা দেশে পৌঁছে দেওয়া হয়।</p></div>
+  <div class="sv"><div class="ic">✆</div><h3>বিকাশ ও নগদ</h3><p>সেন্ড মানি করেও পেমেন্ট করা যাবে। নম্বর শীঘ্রই আসছে।</p></div>
+  <div class="sv"><div class="ic">✓</div><h3>সহজ অর্ডার</h3><p>কয়েক মিনিটে অর্ডার করুন, ফোনে নিশ্চিত করি।</p></div>
 </section>
 
 
