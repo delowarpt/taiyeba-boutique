@@ -671,6 +671,7 @@ img.logo-img-sm{height:46px;width:auto;display:block;flex:none}
     <button onclick="menuGo('size')"><span class="mi">↔</span>সাইজ গাইড</button>
     <button onclick="menuGo('faq')"><span class="mi">?</span>সাধারণ প্রশ্ন</button>
     <button onclick="closeMenu();openReturnForm()"><span class="mi">↩</span>রিটার্ন আবেদন</button>
+    <button onclick="closeMenu();openExchangeForm()"><span class="mi">⇄</span>সাইজ বদলি</button>
     <div class="menu-sep"></div>
     <button onclick="menuGo('account')"><span class="mi">☺</span>অ্যাকাউন্ট</button>
     <button onclick="menuGo('bag')"><span class="mi">👜</span>ব্যাগ</button>
@@ -876,6 +877,7 @@ img.logo-img-sm{height:46px;width:auto;display:block;flex:none}
       <button onclick="openAccount()">আমার অ্যাকাউন্ট</button>
       <button onclick="openCart()">শপিং ব্যাগ</button>
       <button onclick="openReturnForm()">রিটার্ন আবেদন</button>
+      <button onclick="openExchangeForm()">সাইজ বদলি</button>
       <div class="fline">পেমেন্ট: ক্যাশ অন ডেলিভারি, বিকাশ ও নগদ (নম্বর শীঘ্রই আসছে)</div>
       <div class="fline">ক্যাশ অন ডেলিভারি<br>ঢাকার ভিতরে ৳৬০ · ঢাকার বাইরে ৳১২০</div>
     </div>
@@ -1078,7 +1080,7 @@ async function loadProducts(){
 loadProducts();
 
 /* ===== Account, profile, cart & checkout ===== */
-let session=null, profile=null, coStep=1, coArea=60, payMethod="cod";
+let session=null, profile=null, coStep=1, coArea=60, payMethod="cod", expressDelivery=false;
 try{session=JSON.parse(localStorage.getItem("tb_session")||"null")}catch(e){session=null}
 function esc(v){return String(v==null?"":v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function authToken(){return session&&session.access_token?session.access_token:SUPABASE_ANON_KEY}
@@ -1216,16 +1218,20 @@ async function loadMyOrders(){
   box.innerHTML=rows.map(o=>{
    const items=Array.isArray(o.items)?o.items.filter(i=>!i._meta).map(i=>esc(i.name)+" × "+bnNum(i.qty)).join(", "):"";
    const dt=o.created_at?new Date(o.created_at).toLocaleDateString("bn-BD"):"";
-   return `<div class="orderbox"><b>অর্ডার #${bnNum(o.id)}</b> · ${dt}<br>${items}<br>
+   return `<div class="orderbox"><b>অর্ডার #${bnNum(o.id)}</b>${orderExpress(o)?' <span style="background:#b3261e;color:#fff;padding:2px 10px;border-radius:99px;font-weight:700">⚡ জরুরি ডেলিভারি</span>':""} · ${dt}<br>${items}<br>
    মোট: <b>${money(o.total)}</b> · অবস্থা: <b>${esc(statusBn(o.status||"pending"))}</b>
    ${o.payment_method?`<br>পেমেন্ট: ${esc(payBn(o.payment_method))}${o.payment_status?" ("+esc(statusBn(o.payment_status))+")":""}`:""}
    ${orderDiscount(o)?`<br>মোট ছাড়: −${money(orderDiscount(o))}${orderCoupon(o)?" · কুপন "+esc(orderCoupon(o)):""}${orderGiftDiscount(o)?" · গিফট কার্ড −"+money(orderGiftDiscount(o)):""}${orderPointsRedeemed(o)?" · পয়েন্ট −"+money(orderPointsRedeemed(o)):""}`:""}
    ${o.status==="delivered"&&orderPointsEarned(o)?`<br>⭐ এই অর্ডারে পেয়েছেন <b>${bnNum(orderPointsEarned(o))} পয়েন্ট</b>`:""}
-   ${trackingHtml(o)}<div style="margin-top:8px"><button class="btn plain" style="margin:0" onclick="openReturnForm(${o.id},'${esc(o.phone||"")}')">↩ রিটার্ন আবেদন করুন</button></div></div>`}).join("");
+   ${trackingHtml(o)}<div style="margin-top:8px"><button class="btn plain" style="margin:0" onclick="openReturnForm(${o.id},'${esc(o.phone||"")}')">↩ রিটার্ন আবেদন করুন</button> <button class="btn plain" style="margin:0" onclick="openExchangeForm(${o.id},'${esc(o.phone||"")}')">⇄ সাইজ বদলি করুন</button></div></div>`}).join("");
  }catch(e){box.innerHTML='<p class="empty">অর্ডার লোড করা যায়নি</p>'}
 }
 
 /* Cart with quantity controls */
+function expressCharge(){try{const v=parseFloat(localStorage.getItem("tb_express_charge"));return isNaN(v)?150:Math.max(0,v)}catch(e){return 150}}
+function expressOn(){return !!expressDelivery&&coArea===60}
+function deliveryTotal(){return coArea+(expressOn()?expressCharge():0)}
+function expressHtml(inCheckout){return `<label style="display:flex;gap:8px;align-items:flex-start;margin:12px 0;padding:12px;border:1px solid #e8c87a;border-radius:12px;background:#fff8e6;cursor:pointer"><input type="checkbox" id="expressChk" style="width:auto;margin-top:3px" ${expressOn()?"checked":""} ${coArea!==60?"disabled":""} onchange="expressDelivery=this.checked;'+(inCheckout?"renderCheckout()":"openCart()")+'"><span><b>⚡ জরুরি ডেলিভারি (ঢাকায় একই দিনে)</b><br><small>${coArea===60?"অতিরিক্ত "+money(expressCharge())+" — আজই পৌঁছে দেওয়ার চেষ্টা করা হবে ইনশাআল্লাহ":"শুধু ঢাকার ভিতরে পাওয়া যায়"}</small></span></label>`}
 function cartSub(){return cart.reduce((a,i)=>{const p=P.find(x=>x.id===i.id);return a+(p?p.price*i.qty:0)},0)}
 function syncCartCount(){$("cartCount").textContent=bnNum(cart.reduce((a,i)=>a+i.qty,0))}
 function chQty(idx,d){cart[idx].qty+=d;if(cart[idx].qty<1)cart.splice(idx,1);syncCartCount();openCart()}
@@ -1240,7 +1246,7 @@ function openCart(){
  $("cartPanel").innerHTML=panelTop("আপনার ব্যাগ")+lines+
  (cart.length?`
   <label style="display:block;font-size:13px;font-weight:600;margin:14px 0 4px">ডেলিভারি এলাকা</label>
-  <select id="cartArea" onchange="coArea=+this.value;openCart()" style="width:100%;padding:11px;border:1px solid #e5cfc9;border-radius:10px;font-size:15px">
+  <select id="cartArea" onchange="coArea=+this.value;if(coArea!==60)expressDelivery=false;openCart()" style="width:100%;padding:11px;border:1px solid #e5cfc9;border-radius:10px;font-size:15px">
    <option value="60" ${coArea===60?"selected":""}>ঢাকার ভিতরে— ৳৬০</option>
    <option value="120" ${coArea===120?"selected":""}>ঢাকার বাইরে— ৳১২০</option></select>
   <label style="display:block;font-size:13px;font-weight:600;margin:14px 0 4px">কুপন কোড (থাকলে)</label>
@@ -1262,7 +1268,9 @@ function openCart(){
   ${discountBreakdown(sub).gift?`<div class="line"><span>গিফট কার্ড ছাড় (${esc(appliedGift.code)})</span><b>−${money(discountBreakdown(sub).gift)}</b></div>`:""}
   ${discountBreakdown(sub).points?`<div class="line"><span>পয়েন্ট ছাড় (${bnNum(discountBreakdown(sub).points)} পয়েন্ট)</span><b>−${money(discountBreakdown(sub).points)}</b></div>`:""}
   ${discountBreakdown(sub).referral?`<div class="line"><span>রেফারেল ছাড় (${esc(appliedReferral.code)})</span><b>−${money(discountBreakdown(sub).referral)}</b></div>`:""}
+  ${expressHtml()}
   <div class="line"><span>ডেলিভারি চার্জ</span><b>${money(coArea)}</b></div>
+  ${expressOn()?`<div class="line"><span>⚡ জরুরি ডেলিভারি</span><b>${money(expressCharge())}</b></div>`:""}
   <div class="line"><span>মোট</span><b>${money(cartTotal())}</b></div>
   <button class="btn gold" onclick="openCheckout()">অর্ডার করতে এগিয়ে যান</button>
   <button class="btn wa" onclick="waCart()">হোয়াটসঅ্যাপে অর্ডার</button>`:"")+"</div>";
@@ -1292,6 +1300,7 @@ function orderSummary(){
  ${bd.points?`<div class="line"><span>পয়েন্ট ছাড় (${bnNum(bd.points)} পয়েন্ট)</span><b>−${money(bd.points)}</b></div>`:""}
  ${bd.referral?`<div class="line"><span>রেফারেল ছাড় (${esc(appliedReferral.code)})</span><b>−${money(bd.referral)}</b></div>`:""}
  <div class="line"><span>ডেলিভারি (${coArea===60?"ঢাকার ভিতরে":"ঢাকার বাইরে"})</span><b>${money(coArea)}</b></div>
+ ${expressOn()?`<div class="line"><span>⚡ জরুরি ডেলিভারি (একই দিনে)</span><b>${money(expressCharge())}</b></div>`:""}
  <div class="line"><span>মোট</span><b>${money(cartTotal())}</b></div>`;
 }
 function renderCheckout(){
@@ -1307,8 +1316,9 @@ function renderCheckout(){
    <div class="couponrow"><input id="coAreaName" list="areaList" placeholder="যেমন: উত্তরা / সিলেট" value="${esc(co.areaName||"")}" oninput="autoDeliveryArea(this.value)"></div>
    <div id="coAreaMsg" style="font-size:13px;margin:4px 0;font-weight:700">${co.areaName?esc(deliveryForArea(co.areaName).label):""}</div>
    <label>ডেলিভারি এলাকা</label>
-   <select id="coAreaSel" onchange="coArea=+this.value"><option value="60" ${coArea===60?"selected":""}>ঢাকার ভিতরে— ৳৬০</option>
+   <select id="coAreaSel" onchange="coArea=+this.value;if(coArea!==60)expressDelivery=false;renderCheckout()"><option value="60" ${coArea===60?"selected":""}>ঢাকার ভিতরে— ৳৬০</option>
    <option value="120" ${coArea===120?"selected":""}>ঢাকার বাইরে— ৳১২০</option></select>
+   ${expressHtml(true)}
    <button class="btn gold" type="submit">পেমেন্টে যান</button>
   </form>`;
  }else if(coStep===2){
@@ -1322,7 +1332,7 @@ function renderCheckout(){
      <button class="btn plain" onclick="coStep=1;renderCheckout()">পেছনে</button>`;
  }else{
   const payName=payBn(payMethod)+(co.trx?" · লেনদেন আইডি (TrxID): "+esc(co.trx):"");
-  body=`<div class="orderbox"><b>যার কাছে পৌঁছাবে:</b> ${esc(co.name)}<br>${esc(co.phone)}${co.email?"<br>"+esc(co.email):""}<br>${esc(co.address)}<br>${coArea===60?"ঢাকার ভিতরে":"ঢাকার বাইরে"}</div>
+  body=`<div class="orderbox"><b>যার কাছে পৌঁছাবে:</b> ${esc(co.name)}<br>${esc(co.phone)}${co.email?"<br>"+esc(co.email):""}<br>${esc(co.address)}<br>${coArea===60?"ঢাকার ভিতরে":"ঢাকার বাইরে"}${expressOn()?"<br><b style=\"color:#b3261e\">⚡ জরুরি ডেলিভারি — একই দিনে</b>":""}</div>
    <div class="orderbox"><b>পেমেন্ট:</b> ${payName}</div>
    <h3 style="margin-top:16px">আপনার পণ্য</h3>${orderSummary()}
    <button class="btn gold" id="confirmBtn" onclick="confirmOrder()">অর্ডার নিশ্চিত করুন</button>
@@ -1351,8 +1361,8 @@ async function confirmOrder(){
    coupon_code:appliedCoupon?appliedCoupon.code:"",discount:bd.total,coupon_discount:bd.coupon,
    gift_card_code:appliedGift?appliedGift.code:"",gift_discount:bd.gift,
    points_redeemed:bd.points,points_earned:Math.floor(finalTotal/100),
-   flash_discount:bd.flash,referral_code:appliedReferral?appliedReferral.code:"",referral_discount:bd.referral,referral_bonus:appliedReferral?referralConfig().bonus:0}]),
-  subtotal:sub,delivery_charge:coArea,total:finalTotal,
+   flash_discount:bd.flash,referral_code:appliedReferral?appliedReferral.code:"",referral_discount:bd.referral,referral_bonus:appliedReferral?referralConfig().bonus:0,express_delivery:expressOn(),express_charge:expressOn()?expressCharge():0}]),
+  subtotal:sub,delivery_charge:deliveryTotal(),total:finalTotal,express_delivery:expressOn(),express_charge:expressOn()?expressCharge():0,
   coupon_code:appliedCoupon?appliedCoupon.code:null,discount:bd.total,
   gift_card_code:appliedGift?appliedGift.code:null,gift_discount:bd.gift,
   points_redeemed:bd.points,points_earned:Math.floor(finalTotal/100),
@@ -1371,14 +1381,14 @@ async function confirmOrder(){
    const basic=Object.assign({},payload);
    delete basic.email;delete basic.user_id;delete basic.payment_method;
    delete basic.payment_status;delete basic.trx_id;delete basic.coupon_code;delete basic.discount;
-   delete basic.gift_card_code;delete basic.gift_discount;delete basic.points_redeemed;delete basic.points_earned;delete basic.flash_discount;delete basic.referral_code;delete basic.referral_discount;
+   delete basic.gift_card_code;delete basic.gift_discount;delete basic.points_redeemed;delete basic.points_earned;delete basic.flash_discount;delete basic.referral_code;delete basic.referral_discount;delete basic.express_delivery;delete basic.express_charge;
    r=await post(basic);
   }
   if(!r.ok)throw new Error("HTTP "+r.status);
   const total=payload.total,itemsHtml=orderSummary(),payLabel=payBn(payMethod);
   if(appliedGift&&bd.gift)await deductGiftCard(appliedGift.code,bd.gift);
   if(bd.points)myPointsBalance=Math.max(0,myPointsBalance-bd.points);
-  if(appliedReferral&&bd.referral)recordReferralLocal(appliedReferral.code,bd.referral,referralConfig().bonus);clearAbandonedBag(co.phone);cart=[];appliedCoupon=null;appliedGift=null;redeemPoints=0;syncCartCount();co={name:"",phone:"",email:"",address:"",trx:"",areaName:""};payMethod="cod";appliedReferral=null;
+  if(appliedReferral&&bd.referral)recordReferralLocal(appliedReferral.code,bd.referral,referralConfig().bonus);clearAbandonedBag(co.phone);cart=[];appliedCoupon=null;appliedGift=null;redeemPoints=0;syncCartCount();co={name:"",phone:"",email:"",address:"",trx:"",areaName:""};payMethod="cod";appliedReferral=null;expressDelivery=false;
   $("cartPanel").innerHTML=panelTop("অর্ডার নিশ্চিত হয়েছে ✓")+`
    <p style="margin-top:8px">ধন্যবাদ! আপনার অর্ডার পৌঁছেছে।</p>
    <p style="margin-top:6px">⭐ ডেলিভারি হলে এই অর্ডারে <b>${bnNum(Math.floor(total/100))} পয়েন্ট</b> জমবে।</p>
@@ -1411,6 +1421,8 @@ function itemsWithMeta(o,patch){
 function itemsWithStockMarker(o,applied){return itemsWithMeta(o,{stock_applied:!!applied})}
 function orderDiscount(o){return +(o.discount!==undefined&&o.discount!==null?o.discount:(orderMeta(o).discount||0))||0}
 function orderCoupon(o){return o.coupon_code||orderMeta(o).coupon_code||""}
+function orderExpress(o){return o.express_delivery!==undefined&&o.express_delivery!==null?!!o.express_delivery:!!orderMeta(o).express_delivery}
+function orderExpressCharge(o){return +(o.express_charge!==undefined&&o.express_charge!==null?o.express_charge:(orderMeta(o).express_charge||0))||0}
 function orderCourier(o){return o.courier||orderMeta(o).courier||""}
 function orderTracking(o){return o.tracking_number||orderMeta(o).tracking_number||""}
 function trackingUrl(o){
@@ -1515,6 +1527,7 @@ async function openAdmin(){
  <button id="admTabGiftCards" onclick="adminTab('giftcards')">গিফট কার্ড</button>
  <button id="admTabAbandoned" onclick="adminTab('abandoned')">ছেড়ে যাওয়া ব্যাগ</button>
  <button id="admTabReturns" onclick="adminTab('returns')">রিটার্ন আবেদন</button>
+ <button id="admTabExchanges" onclick="adminTab('exchanges')">সাইজ বদলি</button>
  <button id="admTabReferrals" onclick="adminTab('referrals')">রেফারেল</button>
 <button id="admTabSettings" onclick="adminTab('settings')">সেটিংস</button></div>
  <div id="adminBody"><p class="empty">লোড হচ্ছে......</p></div>
@@ -1534,8 +1547,8 @@ function adminTab(t){
  ["Expenses","Customers","Suppliers","Settings"].forEach(function(n){var el=$("admTab"+n);if(el)el.classList.toggle("on",t===n.toLowerCase())});
  if($("admTabGiftCards"))$("admTabGiftCards").classList.toggle("on",t==="giftcards");
  if($("admTabAbandoned"))$("admTabAbandoned").classList.toggle("on",t==="abandoned");
- if($("admTabReturns"))$("admTabReturns").classList.toggle("on",t==="returns");if($("admTabReferrals"))$("admTabReferrals").classList.toggle("on",t==="referrals");
- if(t==="orders")loadAdminOrders();else if(t==="report")loadAdminReport();else if(t==="coupons")renderAdminCoupons();else if(t==="reviews")loadAdminReviews();else if(t==="expenses")renderAdminExpenses();else if(t==="customers")loadAdminCustomers();else if(t==="suppliers")renderAdminSuppliers();else if(t==="settings")renderAdminSettings();else if(t==="giftcards")renderAdminGiftCards();else if(t==="abandoned")renderAdminAbandoned();else if(t==="returns")renderAdminReturns();else if(t==="referrals")renderAdminReferrals();else renderAdminProducts();
+ if($("admTabReturns"))$("admTabReturns").classList.toggle("on",t==="returns");if($("admTabExchanges"))$("admTabExchanges").classList.toggle("on",t==="exchanges");if($("admTabReferrals"))$("admTabReferrals").classList.toggle("on",t==="referrals");
+ if(t==="orders")loadAdminOrders();else if(t==="report")loadAdminReport();else if(t==="coupons")renderAdminCoupons();else if(t==="reviews")loadAdminReviews();else if(t==="expenses")renderAdminExpenses();else if(t==="customers")loadAdminCustomers();else if(t==="suppliers")renderAdminSuppliers();else if(t==="settings")renderAdminSettings();else if(t==="giftcards")renderAdminGiftCards();else if(t==="abandoned")renderAdminAbandoned();else if(t==="returns")renderAdminReturns();else if(t==="exchanges")renderAdminExchanges();else if(t==="referrals")renderAdminReferrals();else renderAdminProducts();
 }
 async function loadAdminOrders(){
  const box=$("adminBody");box.innerHTML='<p class="empty">অর্ডার লোড হচ্ছে......</p>';
@@ -1837,7 +1850,7 @@ function discountBreakdown(sub){
  const points=Math.max(0,Math.min(+redeemPoints||0,+myPointsBalance||0,sub-flash-coupon-referral-gift));
  return {flash:flash,coupon:coupon,referral:referral,gift:gift,points:points,total:flash+coupon+referral+gift+points};
 }
-function cartTotal(){const sub=cartSub();return Math.max(0,sub-discountBreakdown(sub).total+coArea)}
+function cartTotal(){const sub=cartSub();return Math.max(0,sub-discountBreakdown(sub).total+deliveryTotal())}
 function localGiftCards(){try{return JSON.parse(localStorage.getItem("tb_gift_cards")||"[]")}catch(e){return[]}}
 function saveLocalGiftCards(l){try{localStorage.setItem("tb_gift_cards",JSON.stringify(l))}catch(e){}}
 function normalizeGift(x){
@@ -2295,8 +2308,8 @@ async function loadFacebookSetting(){
   if(r4.ok){const rows4=await r4.json();if(rows4&&rows4[0]&&rows4[0].value){
    const cur=smsConfig();const inc=JSON.parse(rows4[0].value);
    try{localStorage.setItem("tb_sms_config",JSON.stringify(Object.assign({},cur,inc)))}catch(e){}}}}catch(e){}
- try{const r5=await fetch(SUPABASE_URL+"/rest/v1/settings?select=*&key=in.(flash_sale,referral_config)",{headers:sbHeaders()});
-  if(r5.ok){const rows5=await r5.json();(rows5||[]).forEach(function(row){try{if(row.key==="flash_sale")localStorage.setItem("tb_flash_sale",row.value);if(row.key==="referral_config")localStorage.setItem("tb_referral_config",row.value)}catch(e){}})}}catch(e){}
+ try{const r5=await fetch(SUPABASE_URL+"/rest/v1/settings?select=*&key=in.(flash_sale,referral_config,express_charge)",{headers:sbHeaders()});
+  if(r5.ok){const rows5=await r5.json();(rows5||[]).forEach(function(row){try{if(row.key==="flash_sale")localStorage.setItem("tb_flash_sale",row.value);if(row.key==="referral_config")localStorage.setItem("tb_referral_config",row.value);if(row.key==="express_charge")localStorage.setItem("tb_express_charge",row.value)}catch(e){}})}}catch(e){}
  applyFacebook();applyWaChat();if(typeof renderFlash==='function')renderFlash();}
 function renderAdminSettings(){
  $("adminBody").innerHTML=`<h3>সেটিংস</h3>
@@ -2323,6 +2336,9 @@ function renderAdminSettings(){
   <label>অফারের নাম</label><input id="flashTitle" placeholder="যেমন: ঈদ ফ্ল্যাশ সেল" value="${esc(flashSale().title)}">
   <label>ছাড় (%)</label><input id="flashPercent" type="number" min="0" max="90" value="${flashSale().percent||""}" placeholder="যেমন: 10">
   <label>শেষ হওয়ার তারিখ ও সময়</label><input id="flashEnd" type="datetime-local" value="${flashSale().end?flashSale().end.slice(0,16):""}">
+  <h3 style="margin-top:20px">⚡ জরুরি ডেলিভারি</h3>
+  <p style="color:#8a7f72;font-size:13px">ঢাকার ভিতরে একই দিনে ডেলিভারির অতিরিক্ত চার্জ। ক্রেতা চেকআউটে বেছে নিতে পারবে, অর্ডারে লাল "জরুরি" ব্যাজ আসবে।</p>
+  <label>জরুরি ডেলিভারির অতিরিক্ত চার্জ (টাকা)</label><input id="expressChargeInput" type="number" min="0" value="${expressCharge()}">
   <h3 style="margin-top:20px">🎁 রেফারেল ছাড়</h3>
   <label>বন্ধুর ছাড়ের ধরন</label><select id="refType"><option value="percent" ${referralConfig().type==="percent"?"selected":""}>শতাংশ (%)</option><option value="fixed" ${referralConfig().type==="fixed"?"selected":""}>নির্দিষ্ট টাকা</option></select>
   <label>ছাড়ের পরিমাণ (% বা টাকা, ০ দিলে বন্ধ)</label><input id="refValue" type="number" min="0" value="${referralConfig().value}">
@@ -2340,6 +2356,9 @@ async function saveSettings(ev){ev.preventDefault();let u=$("fbUrl").value.trim(
  try{localStorage.setItem("tb_referral_config",JSON.stringify(refCfg))}catch(e){}
  try{await fetch(SUPABASE_URL+"/rest/v1/settings",{method:"POST",headers:sbHeaders({Prefer:"resolution=merge-duplicates,return=minimal"}),body:JSON.stringify({key:"referral_config",value:JSON.stringify(refCfg)})})}catch(e){}
  renderFlash();
+ const exCharge=Math.max(0,+$("expressChargeInput").value||0);
+ try{localStorage.setItem("tb_express_charge",String(exCharge))}catch(e){}
+ try{await fetch(SUPABASE_URL+"/rest/v1/settings",{method:"POST",headers:sbHeaders({Prefer:"resolution=merge-duplicates,return=minimal"}),body:JSON.stringify({key:"express_charge",value:String(exCharge)})})}catch(e){}
  const smsCfg={provider:($("smsProvider")?$("smsProvider").value.trim():""),apiKey:($("smsApiKey")?$("smsApiKey").value.trim():""),
   sender:($("smsSender")?$("smsSender").value.trim():""),template:($("smsTemplate")?$("smsTemplate").value.trim():"")||SMS_DEFAULT_TEMPLATE};
  try{localStorage.setItem("tb_sms_config",JSON.stringify(smsCfg))}catch(e){}
@@ -2368,7 +2387,7 @@ function invoiceHtml(o){const items=orderItems(o);
  return `<div class="inv-head"><img src="${LOGO_URI}" alt="Taiyeba Boutique"><h2>TAIYEBA BOUTIQUE — তাইয়েবা বুটিক</h2><p>ইনভয়েস / রসিদ · অর্ডার #${bnNum(o.id)} · ${o.created_at?new Date(o.created_at).toLocaleString("bn-BD"):""}</p></div>
  <p><b>ক্রেতা:</b> ${esc(o.customer_name)}<br><b>ফোন:</b> ${esc(o.phone)}<br><b>ঠিকানা:</b> ${esc(o.address)} (${esc(AREA_BN[o.area]||o.area)})</p>
  <table><tr><th>পণ্য</th><th>সাইজ</th><th>পরিমাণ</th><th>দাম</th><th>মোট</th></tr>${rows}</table>
- <p>উপমোট: ${money(o.subtotal)}<br>${orderDiscount(o)?"মোট ছাড়: −"+money(orderDiscount(o))+(orderGiftDiscount(o)?" (গিফট কার্ড −"+money(orderGiftDiscount(o))+")":"")+(orderPointsRedeemed(o)?" (পয়েন্ট −"+money(orderPointsRedeemed(o))+")":"")+"<br>":""}ডেলিভারি চার্জ: ${money(o.delivery_charge)}<br><b>সর্বমোট: ${money(o.total)}</b><br>পেমেন্ট: ${esc(payBn(o.payment_method||"cod"))}${o.trx_id?" · লেনদেন আইডি: "+esc(o.trx_id):""}</p>
+ <p>উপমোট: ${money(o.subtotal)}<br>${orderDiscount(o)?"মোট ছাড়: −"+money(orderDiscount(o))+(orderGiftDiscount(o)?" (গিফট কার্ড −"+money(orderGiftDiscount(o))+")":"")+(orderPointsRedeemed(o)?" (পয়েন্ট −"+money(orderPointsRedeemed(o))+")":"")+"<br>":""}ডেলিভারি চার্জ: ${money(o.delivery_charge)}${orderExpress(o)?" (⚡ জরুরি ডেলিভারি "+money(orderExpressCharge(o))+"সহ)":""}<br><b>সর্বমোট: ${money(o.total)}</b><br>পেমেন্ট: ${esc(payBn(o.payment_method||"cod"))}${o.trx_id?" · লেনদেন আইডি: "+esc(o.trx_id):""}</p>
  <p style="text-align:center;margin-top:24px">ধন্যবাদ! আবার আসবেন ইনশাআল্লাহ।</p>`;}
 function printInvoice(id){const o=(window._adminOrders||[]).find(x=>String(x.id)===String(id));if(!o){toast("অর্ডার পাওয়া যায়নি");return}
  document.body.classList.remove("print-labels");$("invoicePrint").innerHTML=invoiceHtml(o);window.print();}
@@ -2721,6 +2740,80 @@ function waReturn(i){const x=(window._returns||[])[i];if(!x)return;
  window.open("https://wa.me/"+bdWaNumber(x.phone)+"?text="+encodeURIComponent(msg),"_blank","noopener")}
 
 
+
+/* ===== সাইজ বদলির আবেদন ===== */
+function localExchanges(){try{return JSON.parse(localStorage.getItem("tb_size_exchanges")||"[]")}catch(e){return[]}}
+function saveLocalExchanges(l){try{localStorage.setItem("tb_size_exchanges",JSON.stringify(l))}catch(e){}}
+function openExchangeForm(orderId,phone){
+ const meta=session&&session.user?(session.user.user_metadata||{}):{};
+ const ph=phone||(profile&&profile.phone)||meta.phone||"";
+ const sizes=["S","M","L","XL","XXL","ফ্রি সাইজ"];
+ const opts=sel=>sizes.map(x=>`<option ${x===sel?"selected":""}>${x}</option>`).join("");
+ $("accountPanel").innerHTML=panelTop("⇄ সাইজ বদলির আবেদন")+`
+ <p style="color:#8a7f72;font-size:14px;margin-top:6px">সাইজ না মিললে বদলির আবেদন করুন। স্টকে থাকলে আমরা ফোন করে নিশ্চিত করে পাঠিয়ে দেবো ইনশাআল্লাহ।</p>
+ <form onsubmit="return submitExchange(event)">
+  <label>অর্ডার নম্বর (জানা থাকলে)</label><input id="exOrder" type="number" min="0" value="${orderId||""}" placeholder="যেমন: 123">
+  <label>মোবাইল নম্বর</label><input id="exPhone" value="${esc(ph)}" placeholder="01XXXXXXXXX" inputmode="tel"><div class="err" id="eExPhone"></div>
+  <label>কোন পণ্য?</label><input id="exProduct" placeholder="পণ্যের নাম / কোড"><div class="err" id="eExProduct"></div>
+  <label>এখনকার সাইজ</label><select id="exOldSize">${opts("M")}</select>
+  <label>যে সাইজ চান</label><select id="exNewSize">${opts("L")}</select><div class="err" id="eExSize"></div>
+  <label>কারণ (ঐচ্ছিক)</label><textarea id="exReason" rows="2" placeholder="যেমন: একটু ছোট হয়েছে"></textarea>
+  <button class="btn gold" type="submit">আবেদন পাঠান</button>
+ </form></div>`;
+ openSheet("accountSheet")}
+async function submitExchange(e){e.preventDefault();
+ const phone=$("exPhone").value.trim(),product=$("exProduct").value.trim();
+ const oldSize=$("exOldSize").value,newSize=$("exNewSize").value;
+ let ok=true;
+ ok=fieldErr("eExPhone",validPhone(phone)?"":"01 দিয়ে শুরু ১১ ডিজিটের সঠিক মোবাইল নম্বর লিখুন")&&ok;
+ ok=fieldErr("eExProduct",product?"":"কোন পণ্যের সাইজ বদলাবেন লিখুন")&&ok;
+ ok=fieldErr("eExSize",oldSize!==newSize?"":"নতুন সাইজ আগেরটার থেকে আলাদা বেছে নিন")&&ok;
+ if(!ok)return false;
+ const entry={order_id:$("exOrder").value?+$("exOrder").value:null,phone:phone,product:product,
+  old_size:oldSize,new_size:newSize,reason:$("exReason").value.trim()||null,
+  status:"pending",created_at:new Date().toISOString()};
+ const list=localExchanges();list.unshift(entry);saveLocalExchanges(list);
+ let savedDb=false;
+ try{const r=await fetch(SUPABASE_URL+"/rest/v1/size_exchanges",{method:"POST",
+  headers:sbHeaders({Prefer:"return=minimal"}),body:JSON.stringify(entry)});savedDb=r.ok}catch(err){}
+ $("accountPanel").innerHTML=panelTop("আবেদন পৌঁছেছে ✓")+`
+ <p style="margin-top:8px">ধন্যবাদ! আপনার সাইজ বদলির আবেদন পেয়েছি${savedDb?"":" (এই ডিভাইসে সেভ হয়েছে)"} — ${esc(product)}: ${esc(oldSize)} → ${esc(newSize)}। যাচাই করে ${esc(phone)} নম্বরে ফোন করে জানাবো ইনশাআল্লাহ।</p>
+ <button class="btn gold" onclick="goHome()">আরো কেনাকাটা করুন</button></div>`;
+ return false}
+async function loadExchanges(){
+ let rows=[];
+ try{const r=await fetch(SUPABASE_URL+"/rest/v1/size_exchanges?select=*&order=created_at.desc",{headers:sbHeaders()});
+  if(r.ok){const d=await r.json();if(Array.isArray(d))rows=d.map(x=>Object.assign({},x,{db:true}))}}catch(e){}
+ const key=x=>[x.phone,x.order_id||"",x.product,x.old_size,x.new_size,x.created_at||""].join("|");
+ const seen=new Set(rows.map(key));
+ localExchanges().forEach(x=>{if(!seen.has(key(x)))rows.push(x)});
+ rows.sort((a,b)=>String(b.created_at||"").localeCompare(String(a.created_at||"")));
+ return rows}
+async function renderAdminExchanges(){
+ const box=$("adminBody");box.innerHTML='<p class="empty">লোড হচ্ছে......</p>';
+ const rows=await loadExchanges();window._exchanges=rows;
+ if(!rows.length){box.innerHTML='<p class="empty">কোনো সাইজ বদলির আবেদন নেই।</p>';return}
+ box.innerHTML='<p style="color:#8a7f72;font-size:14px">অনুমোদন দিলে ক্রেতাকে হোয়াটসঅ্যাপে জানিয়ে নতুন সাইজ পাঠিয়ে দিন।</p>'+rows.map((x,i)=>{
+  const dt=x.created_at?new Date(x.created_at).toLocaleString("bn-BD"):"";
+  return `<div class="orderbox"><b>${esc(x.product)}</b> · ${esc(x.phone)}${x.order_id?" · অর্ডার #"+bnNum(x.order_id):""}<br>
+  ${dt}<br>সাইজ: <b>${esc(x.old_size)} → ${esc(x.new_size)}</b>${x.reason?"<br>কারণ: "+esc(x.reason):""}<br>অবস্থা: <b>${esc(returnStatusBn(x.status))}</b>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+  <button class="btn gold" style="margin:0" onclick="decideExchange(${i},'approved')">✓ অনুমোদন দিন</button>
+  <button class="btn plain" style="margin:0;color:#b3261e" onclick="decideExchange(${i},'rejected')">✕ বাতিল করুন</button>
+  <button class="btn wa" style="margin:0" onclick="waExchange(${i})">💬 হোয়াটসঅ্যাপ</button></div></div>`}).join("")}
+async function decideExchange(i,decision){
+ const x=(window._exchanges||[])[i];if(!x)return;
+ x.status=decision;
+ const list=localExchanges();const idx=list.findIndex(y=>y.phone===x.phone&&y.product===x.product&&String(y.created_at||"")===String(x.created_at||""));
+ if(idx>=0){list[idx].status=decision;saveLocalExchanges(list)}
+ if(x.db&&x.id){try{await fetch(SUPABASE_URL+"/rest/v1/size_exchanges?id=eq."+x.id,{method:"PATCH",
+  headers:sbHeaders({Prefer:"return=minimal"}),body:JSON.stringify({status:decision})})}catch(e){}}
+ toast(decision==="approved"?"সাইজ বদলি অনুমোদিত ✓":"সাইজ বদলির আবেদন বাতিল করা হয়েছে");
+ renderAdminExchanges()}
+function waExchange(i){const x=(window._exchanges||[])[i];if(!x)return;
+ const msg="আসসালামু আলাইকুম! তাইয়েবা বুটিক থেকে আপনার সাইজ বদলির আবেদন ("+x.product+": "+x.old_size+" → "+x.new_size+") সম্পর্কে জানাচ্ছি: "+returnStatusBn(x.status)+"।";
+ window.open("https://wa.me/"+bdWaNumber(x.phone)+"?text="+encodeURIComponent(msg),"_blank","noopener")}
+
 /* ===== SMS কাঠামো (সার্ভিস বসালে চালু হবে, এখন বন্ধ) ===== */
 const SMS_DEFAULT_TEMPLATE="আসসালামু আলাইকুম {name}, তাইয়েবা বুটিকে আপনার অর্ডার #{order} নিশ্চিত হয়েছে। মোট {total}। ধন্যবাদ!";
 function smsConfig(){try{const c=JSON.parse(localStorage.getItem("tb_sms_config")||"{}");
@@ -2944,7 +3037,7 @@ const I18N=[
 ["হোম","Home"],["সব পণ্য দেখুন","Shop All Products"],["সব পণ্য","All Products"],
 ["ঈদ কালেকশন","Eid Collection"],["অফার","Offers"],["গিফট কার্ড","Gift Card"],
 ["ডেলিভারি তথ্য","Delivery Info"],["সাইজ গাইড","Size Guide"],["সাধারণ প্রশ্ন","FAQ"],
-["রিটার্ন আবেদন","Return Request"],["ফেসবুক পেজ শীঘ্রই আসছে","Facebook page coming soon"],
+["রিটার্ন আবেদন","Return Request"],["সাইজ বদলি","Size Exchange"],["সাইজ বদলির আবেদন","Size Exchange Request"],["জরুরি ডেলিভারি","Express Delivery"],["⚡ জরুরি ডেলিভারি (ঢাকায় একই দিনে)","⚡ Express Delivery (same day in Dhaka)"],["ফেসবুক পেজ শীঘ্রই আসছে","Facebook page coming soon"],
 ["ফেসবুক পেজ","Facebook Page"],["মেনু","Menu"],
 ["থ্রি-পিস","Three-Piece"],["দুই-পিস","Two-Piece"],["শাড়ি","Saree"],["বোরকা","Burqa"],
 ["নতুন সিজন","New Season"],["নতুন","New"],["কালেকশন","Collection"],
