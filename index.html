@@ -414,31 +414,31 @@ html,body{overflow-x:hidden}
 .story .logo-anim img{height:150px}
 footer .logo-anim{background:#fff;border-radius:14px;padding:14px 18px 16px;margin-bottom:14px}
 footer .logo-anim img{height:118px}
-.logo-name{display:block;font-family:'Playfair Display',Georgia,serif;font-weight:600;color:#8a6a1f;white-space:nowrap;transform-origin:center center;animation:logoLetters 4.6s ease-in-out infinite;text-indent:.08em}
+.logo-name{display:block;font-family:'Playfair Display',Georgia,serif;font-weight:600;color:#8a6a1f;white-space:nowrap;transform-origin:center center;animation:logoLetters 3.6s ease-in-out infinite;text-indent:0}
 .brand .logo-name{font-size:27px;margin-top:2px}
 .story .logo-name{font-size:38px;margin-top:4px}
 footer .logo-name{font-size:30px;margin-top:4px}
-.logo-sub{display:block;font-family:'Playfair Display',Georgia,serif;color:#8a6a1f;letter-spacing:.55em;text-indent:.55em;white-space:nowrap;animation:logoSub 4.6s ease-in-out infinite}
+.logo-sub{display:block;font-family:'Playfair Display',Georgia,serif;color:#8a6a1f;letter-spacing:.55em;text-indent:.55em;white-space:nowrap;animation:logoSub 3.6s ease-in-out infinite}
 .brand .logo-sub{font-size:10px;margin-top:3px}
 .story .logo-sub{font-size:14px;margin-top:5px}
 footer .logo-sub{font-size:11px;margin-top:4px}
 @keyframes logoLetters{
- 0%,100%{letter-spacing:-.02em;transform:scaleX(.86)}
- 30%{letter-spacing:.10em;transform:scaleX(1)}
- 55%,72%{letter-spacing:.34em;transform:scaleX(1.04)}
- 88%{letter-spacing:.08em;transform:scaleX(.98)}
+ 0%,100%{letter-spacing:0;text-indent:0;transform:scaleX(.8)}
+ 28%{letter-spacing:.18em;text-indent:.18em;transform:scaleX(.96)}
+ 52%,70%{letter-spacing:.55em;text-indent:.55em;transform:scaleX(1.08)}
+ 86%{letter-spacing:.14em;text-indent:.14em;transform:scaleX(.94)}
 }
 @keyframes logoSub{
- 0%,100%{letter-spacing:.30em;text-indent:.30em;opacity:.75}
- 55%,72%{letter-spacing:.72em;text-indent:.72em;opacity:1}
+ 0%,100%{letter-spacing:.18em;text-indent:.18em;opacity:.7;transform:scaleX(.85)}
+ 52%,70%{letter-spacing:.95em;text-indent:.95em;opacity:1;transform:scaleX(1.08)}
 }
 img.logo-img-sm{height:46px;width:auto;display:block;flex:none}
-.logo-name-sm{font-family:'Playfair Display',Georgia,serif;font-weight:600;color:#8a6a1f;white-space:nowrap;animation:logoLettersSm 4.6s ease-in-out infinite}
-@keyframes logoLettersSm{0%,100%{letter-spacing:0}55%,72%{letter-spacing:.22em}}
+.logo-name-sm{font-family:'Playfair Display',Georgia,serif;font-weight:600;color:#8a6a1f;white-space:nowrap;animation:logoLettersSm 3.6s ease-in-out infinite}
+@keyframes logoLettersSm{0%,100%{letter-spacing:0;transform:scaleX(.88)}52%,70%{letter-spacing:.34em;transform:scaleX(1.05)}}
 @media(max-width:640px){
  .brand .logo-anim img{height:56px}
- .brand .logo-name{font-size:20px}
- .brand .logo-sub{font-size:8px}
+ .brand .logo-name{font-size:18px}
+ .brand .logo-sub{font-size:7.5px}
  img.logo-img-sm{height:40px}
 }
 @media (prefers-reduced-motion: reduce){
