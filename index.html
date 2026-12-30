@@ -583,7 +583,9 @@ img.logo-img-sm{height:46px;width:auto;display:block;flex:none}
     <button onclick="menuGo('Burqa')"><span class="mi">✦</span>বোরকা</button>
     <button onclick="menuGo('all')"><span class="mi">❀</span>সব পণ্য</button>
     <div class="menu-sep"></div>
+    <button onclick="menuGo('eid')"><span class="mi">☾</span>ঈদ কালেকশন</button>
     <button onclick="menuGo('offer')"><span class="mi">%</span>অফার</button>
+    <button onclick="closeMenu();openFacebook()"><span class="mi">f</span><span id="fbMenuLabel">ফেসবুক পেজ শীঘ্রই আসছে</span></button>
     <button onclick="menuGo('delivery')"><span class="mi">⌂</span>ডেলিভারি তথ্য</button>
     <button onclick="menuGo('size')"><span class="mi">↔</span>সাইজ গাইড</button>
     <button onclick="menuGo('faq')"><span class="mi">?</span>সাধারণ প্রশ্ন</button>
@@ -612,6 +614,15 @@ img.logo-img-sm{height:46px;width:auto;display:block;flex:none}
     <p>ঈদ ও বিশেষ দিনে আকর্ষণীয় অফার আসবে ইনশাআল্লাহ। ততদিন আমাদের নতুন কালেকশন দেখে নিন।</p>
     <button class="btn-gold" onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'})">পণ্য দেখুন</button>
   </div>
+</section>
+<section class="section reveal" id="eidSec">
+  <div class="sec-head">
+    <div class="eyebrow">☾ ঈদ স্পেশাল</div>
+    <h2>ঈদ কালেকশন</h2>
+    <div class="rule"></div>
+    <p id="eidNote" style="color:#8a7f72">ঈদের নতুন কালেকশন শীঘ্রই আসছে ইনশাআল্লাহ। আপাতত নমুনা পণ্য থেকে পছন্দ দেখে নিন।</p>
+  </div>
+  <div class="grid" id="eidGrid"></div>
 </section>
 <section class="section reveal">
   <div class="sec-head">
@@ -743,6 +754,7 @@ img.logo-img-sm{height:46px;width:auto;display:block;flex:none}
     <div>
       <h4>যোগাযোগ</h4>
       <div class="fline">হোয়াটসঅ্যাপ নম্বর<br>শীঘ্রই আসছে</div>
+      <button id="fbFooterBtn" onclick="openFacebook()">ফেসবুক পেজ শীঘ্রই আসছে</button>
       <div class="fline">অনলাইনে অর্ডার করুন—<br>আমরা ফোন করে নিশ্চিত করবো</div>
     </div>
   </div>
@@ -817,11 +829,11 @@ function render(){cats();const q=$("q").value.trim().toLowerCase();
  if(sv==="low")list=[...list].sort((a,b)=>a.price-b.price);
  if(sv==="high")list=[...list].sort((a,b)=>b.price-a.price);
  $("secTitle").textContent=(cat==="All"?"সব পণ্য":catLabel(cat))+" ("+bnNum(list.length)+")";
- $("grid").innerHTML=list.map(card).join("");$("empty").style.display=list.length?"none":"block";if(window.observeReveal)observeReveal()}
+ $("grid").innerHTML=list.map(card).join("");if(window.renderEid)renderEid();$("empty").style.display=list.length?"none":"block";if(window.observeReveal)observeReveal()}
 function openMenu(){$("menuDrawer").classList.add("open");$("menuOverlay").classList.add("open");document.body.style.overflow="hidden"}
 function closeMenu(){var d=$("menuDrawer"),o=$("menuOverlay");if(d)d.classList.remove("open");if(o)o.classList.remove("open");document.body.style.overflow=""}
 document.addEventListener("keydown",function(e){if(e.key==="Escape")closeMenu()});
-function menuGo(a){closeMenu();setTimeout(function(){if(a==="home")goHome();else if(a==="all"){cat="All";render();document.getElementById("shop").scrollIntoView({behavior:"smooth"})}else if(a==="account")openAccount();else if(a==="bag")openCart();else if(a==="offer"||a==="delivery"||a==="size"||a==="faq"){var el=document.getElementById(a+"Sec");if(el)el.scrollIntoView({behavior:"smooth"})}else pickCat(a)},60)}
+function menuGo(a){closeMenu();setTimeout(function(){if(a==="home")goHome();else if(a==="all"){cat="All";render();document.getElementById("shop").scrollIntoView({behavior:"smooth"})}else if(a==="account")openAccount();else if(a==="bag")openCart();else if(a==="offer"||a==="eid"||a==="delivery"||a==="size"||a==="faq"){var el=document.getElementById(a+"Sec");if(el)el.scrollIntoView({behavior:"smooth"})}else pickCat(a)},60)}
 function goHome(){closeMenu();cat="All";$("q").value="";if($("sortSel"))$("sortSel").value="";if($("priceSel"))$("priceSel").value="";if(window.closeViewer)closeViewer();closeSheet("detailSheet");closeSheet("cartSheet");closeSheet("accountSheet");render();window.scrollTo({top:0,behavior:"smooth"})}
 function closeSheet(id){$(id).classList.remove("open");document.body.style.overflow=""}
 function openSheet(id){$(id).classList.add("open");document.body.style.overflow="hidden";$(id).scrollTop=0}
@@ -892,7 +904,7 @@ stage.addEventListener("pointermove",e=>{if(!pointers.has(e.pointerId))return;
 const endP=e=>{pointers.delete(e.pointerId);if(scale<=1){scale=1;tx=0;ty=0;applyT()}};
 stage.addEventListener("pointerup",endP);stage.addEventListener("pointercancel",endP);
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeViewer();closeSheet("detailSheet");closeSheet("cartSheet");closeSheet("accountSheet")}});
-render();
+render();applyFacebook();loadFacebookSetting();
 const GRADS=[["#0b5136","#2e8b6e"],["#93335f","#d16a9c"],["#31517d","#6d90bd"],["#8a4b2a","#d19a5b"],["#5b3a8e","#9a7bc8"],["#1c1c22","#454552"],["#b3541e","#e08a4c"]];
 async function loadProducts(){
  try{
@@ -1294,7 +1306,10 @@ async function openAdmin(){
  <button id="admTabReport" onclick="adminTab('report')">হিসাব রিপোর্ট</button>
  <button id="admTabProducts" onclick="adminTab('products')">পণ্য ও স্টক</button>
  <button id="admTabCoupons" onclick="adminTab('coupons')">কুপন</button>
- <button id="admTabReviews" onclick="adminTab('reviews')">রিভিউ</button></div>
+ <button id="admTabReviews" onclick="adminTab('reviews')">রিভিউ</button>
+ <button id="admTabExpenses" onclick="adminTab('expenses')">খরচ</button>
+ <button id="admTabCustomers" onclick="adminTab('customers')">ক্রেতা</button>
+ <button id="admTabSettings" onclick="adminTab('settings')">সেটিংস</button></div>
  <div id="adminBody"><p class="empty">লোড হচ্ছে......</p></div>
  <button class="btn plain" onclick="openAccount()">আমার অ্যাকাউন্টে ফিরুন</button></div>`;
  openSheet("accountSheet");adminTab("orders");
@@ -1305,7 +1320,8 @@ function adminTab(t){
  $("admTabProducts").classList.toggle("on",t==="products");
  if($("admTabCoupons"))$("admTabCoupons").classList.toggle("on",t==="coupons");
  if($("admTabReviews"))$("admTabReviews").classList.toggle("on",t==="reviews");
- if(t==="orders")loadAdminOrders();else if(t==="report")loadAdminReport();else if(t==="coupons")renderAdminCoupons();else if(t==="reviews")loadAdminReviews();else renderAdminProducts();
+ ["Expenses","Customers","Settings"].forEach(function(n){var el=$("admTab"+n);if(el)el.classList.toggle("on",t===n.toLowerCase())});
+ if(t==="orders")loadAdminOrders();else if(t==="report")loadAdminReport();else if(t==="coupons")renderAdminCoupons();else if(t==="reviews")loadAdminReviews();else if(t==="expenses")renderAdminExpenses();else if(t==="customers")loadAdminCustomers();else if(t==="settings")renderAdminSettings();else renderAdminProducts();
 }
 async function loadAdminOrders(){
  const box=$("adminBody");box.innerHTML='<p class="empty">অর্ডার লোড হচ্ছে......</p>';
@@ -1338,6 +1354,7 @@ async function loadAdminReport(){
  try{
   const rows=await fetchAdminOrders();
   const rep=computeReport(rows,new Date());
+  const exps=await loadExpenses();const et=expenseTotals(exps,new Date());
   const low=P.filter(p=>p.stock!==undefined&&p.stock!==null&&+p.stock<=2);
   box.innerHTML=`
   <h3>বিক্রির হিসাব</h3>
@@ -1349,6 +1366,10 @@ async function loadAdminReport(){
    <div class="repcard"><small>আজকের লাভ</small><b>${money(rep.todayProfit)}</b></div>
    <div class="repcard"><small>এই মাসের লাভ</small><b>${money(rep.monthProfit)}</b></div>
    <div class="repcard"><small>মোট লাভ</small><b>${money(rep.totalProfit)}</b></div>
+   <div class="repcard"><small>এই মাসের খরচ</small><b>${money(et.month)}</b></div>
+   <div class="repcard"><small>মোট খরচ</small><b>${money(et.total)}</b></div>
+   <div class="repcard"><small>এই মাসের আসল লাভ</small><b>${money(rep.monthProfit-et.month)}</b></div>
+   <div class="repcard"><small>মোট আসল লাভ</small><b>${money(rep.totalProfit-et.total)}</b></div>
    <div class="repcard"><small>ডেলিভারি হয়েছে</small><b>${bnNum(rep.delivered)}টি</b></div>
    <div class="repcard"><small>রিটার্ন</small><b>${bnNum(rep.returned)}টি</b></div>
    <div class="repcard"><small>বাতিল</small><b>${bnNum(rep.cancelled)}টি</b></div>
@@ -1657,6 +1678,108 @@ async function waConfirm(id){
   window.open(waConfirmLink(o),"_blank");
  }catch(e){toast("অর্ডার লোড করা যায়নি")}
 }
+
+
+/* ===== খরচ, ক্রেতা, ঈদ কালেকশন, ফেসবুক ===== */
+function localExpenses(){try{return JSON.parse(localStorage.getItem("tb_expenses")||"[]")}catch(e){return[]}}
+function saveLocalExpenses(l){try{localStorage.setItem("tb_expenses",JSON.stringify(l))}catch(e){}}
+async function loadExpenses(){
+ try{const r=await fetch(SUPABASE_URL+"/rest/v1/expenses?select=*&order=expense_date.desc",{headers:sbHeaders()});
+  if(r.ok){const rows=await r.json();if(Array.isArray(rows))return rows.map(x=>({id:x.id,date:x.expense_date||x.date,category:x.category,amount:+x.amount||0,note:x.note||"",db:true}))}}catch(e){}
+ return localExpenses();
+}
+function expenseTotals(list,now){now=now||new Date();let month=0,total=0;
+ (list||[]).forEach(x=>{const a=+x.amount||0;total+=a;const d=x.date?new Date(x.date):null;
+  if(d&&d.getFullYear()===now.getFullYear()&&d.getMonth()===now.getMonth())month+=a});
+ return {month:month,total:total};}
+async function renderAdminExpenses(){
+ const box=$("adminBody");box.innerHTML='<p class="empty">খরচ লোড হচ্ছে......</p>';
+ const list=await loadExpenses();window._expenses=list;const et=expenseTotals(list,new Date());
+ const today=new Date().toISOString().slice(0,10);
+ box.innerHTML=`<h3>খরচের হিসাব</h3>
+ <p style="color:#8a7f72;font-size:14px">ভাড়া, কুরিয়ার, প্যাকেজিংসহ দোকানের খরচ লিখুন। হিসাব রিপোর্টে লাভ থেকে খরচ বাদ দিয়ে আসল লাভ দেখাবে।</p>
+ <div class="repgrid"><div class="repcard"><small>এই মাসের খরচ</small><b>${money(et.month)}</b></div>
+ <div class="repcard"><small>মোট খরচ</small><b>${money(et.total)}</b></div></div>
+ <form onsubmit="return addExpense(event)">
+  <label>তারিখ</label><input id="expDate" type="date" value="${today}" required>
+  <label>খাত</label><select id="expCat" style="width:100%;padding:12px;border:1px solid #e5cfc9;border-radius:12px">
+   <option>ভাড়া</option><option>কুরিয়ার</option><option>প্যাকেজিং</option><option>অন্যান্য</option></select>
+  <label>টাকার পরিমাণ</label><input id="expAmt" type="number" min="1" placeholder="যেমন ৫০০" required>
+  <label>নোট (ঐচ্ছিক)</label><input id="expNote" placeholder="কিসের খরচ">
+  <button class="btn gold" type="submit">খরচ যোগ করুন</button></form>
+ <h3 style="margin-top:18px">খরচের তালিকা</h3>`+
+ (list.length?list.map((x,i)=>`<div class="orderbox"><b>${esc(x.category||"অন্যান্য")}</b> · ${money(x.amount)}<br>
+  ${x.date?bnNum(String(x.date)):""}${x.note?" · "+esc(x.note):""}
+  <div style="margin-top:8px"><button class="btn plain" style="margin:0;color:#b3261e" onclick="deleteExpense(${i})">মুছুন</button></div></div>`).join("")
+  :'<p class="empty">এখনো কোনো খরচ লেখা হয়নি।</p>');
+}
+async function addExpense(ev){ev.preventDefault();
+ const row={date:$("expDate").value,category:$("expCat").value,amount:+$("expAmt").value||0,note:$("expNote").value.trim()};
+ if(!row.amount){toast("টাকার পরিমাণ দিন");return false}
+ let savedDb=false;
+ try{const r=await fetch(SUPABASE_URL+"/rest/v1/expenses",{method:"POST",headers:sbHeaders({Prefer:"return=minimal"}),
+  body:JSON.stringify({expense_date:row.date,category:row.category,amount:row.amount,note:row.note})});savedDb=r.ok}catch(e){}
+ if(!savedDb){const l=localExpenses();l.unshift(Object.assign({id:"local-"+Date.now()},row));saveLocalExpenses(l)}
+ toast("খরচ সেভ হয়েছে ✓"+(savedDb?"":" (এই ডিভাইসে)"));await renderAdminExpenses();return false;}
+async function deleteExpense(i){const x=(window._expenses||[])[i];if(!x)return;
+ if(x.db){try{await fetch(SUPABASE_URL+"/rest/v1/expenses?id=eq."+x.id,{method:"DELETE",headers:sbHeaders({Prefer:"return=minimal"})})}catch(e){}}
+ else{const l=localExpenses();const idx=l.findIndex(y=>String(y.id)===String(x.id));if(idx>=0)l.splice(idx,1);saveLocalExpenses(l)}
+ toast("খরচ মুছে ফেলা হয়েছে");await renderAdminExpenses();}
+function computeCustomers(orders){const map={};
+ (orders||[]).forEach(o=>{const phone=String(o.phone||"").trim();if(!phone)return;
+  if(!map[phone])map[phone]={name:o.customer_name||"",phone:phone,orders:0,spent:0,last:null};
+  const c=map[phone];c.orders++;if(o.status==="delivered")c.spent+=(+o.total||0);
+  if(o.customer_name)c.name=o.customer_name;
+  const d=o.created_at?new Date(o.created_at):null;if(d&&(!c.last||d>c.last))c.last=d;});
+ return Object.values(map).sort((a,b)=>b.spent-a.spent||b.orders-a.orders);}
+async function loadAdminCustomers(){
+ const box=$("adminBody");box.innerHTML='<p class="empty">ক্রেতার তালিকা লোড হচ্ছে......</p>';
+ try{const rows=await fetchAdminOrders();window._customers=computeCustomers(rows);
+  box.innerHTML=`<h3>ক্রেতার তালিকা (${bnNum(window._customers.length)} জন)</h3>
+  <p style="color:#8a7f72;font-size:14px">অর্ডার থেকে তৈরি তালিকা। মোট কেনা শুধু ডেলিভারি হওয়া অর্ডারের টাকা।</p>
+  <input id="custQ" type="search" placeholder="নাম বা ফোন নম্বর খুঁজুন" oninput="renderCustomers()">
+  <div id="custList" style="margin-top:12px"></div>`;renderCustomers();
+ }catch(e){box.innerHTML='<p class="empty">ক্রেতার তালিকা লোড করা যায়নি।</p>'}}
+function renderCustomers(){const q=($("custQ")?$("custQ").value:"").trim().toLowerCase();
+ const list=(window._customers||[]).filter(c=>!q||c.name.toLowerCase().includes(q)||c.phone.includes(q));
+ $("custList").innerHTML=list.length?list.map(c=>`<div class="orderbox"><b>${esc(c.name)}</b> · ${esc(c.phone)}<br>
+  অর্ডার: ${bnNum(c.orders)}টি · মোট কিনেছেন: <b>${money(c.spent)}</b>${c.last?"<br>শেষ অর্ডার: "+c.last.toLocaleDateString("bn-BD"):""}
+  <div style="margin-top:8px"><a class="btn wa" style="display:inline-block;text-decoration:none" target="_blank" rel="noopener"
+   href="https://wa.me/${bdWaNumber(c.phone)}?text=${encodeURIComponent("আসসালামু আলাইকুম "+c.name+", তাইয়েবা বুটিকে নতুন কালেকশন এসেছে। দেখে নিন: https://delowarpt.github.io/taiyeba-boutique/")}">💬 হোয়াটসঅ্যাপ করুন</a></div></div>`).join("")
+  :'<p class="empty">কোনো ক্রেতা পাওয়া যায়নি।</p>';}
+function eidProducts(){const tagged=P.filter(p=>p.eid===true||(Array.isArray(p.tags)&&p.tags.includes("eid"))||String(p.tags||"").toLowerCase().includes("eid"));
+ return tagged.length?tagged:P.filter(p=>p.sample).slice(0,4);}
+function renderEid(){const g=$("eidGrid");if(!g)return;const list=eidProducts();
+ const tagged=P.some(p=>p.eid===true||String(p.tags||"").toLowerCase().includes("eid"));
+ const note=$("eidNote");if(note)note.textContent=tagged?"ঈদের জন্য বাছাই করা পণ্য।":"ঈদের নতুন কালেকশন শীঘ্রই আসছে ইনশাআল্লাহ। আপাতত নমুনা পণ্য থেকে পছন্দ দেখে নিন।";
+ g.innerHTML=list.map(card).join("");if(window.observeReveal)observeReveal();}
+function facebookUrl(){try{return localStorage.getItem("tb_fb_url")||""}catch(e){return ""}}
+function applyFacebook(){const u=facebookUrl();
+ const label=u?"ফেসবুক পেজ":"ফেসবুক পেজ শীঘ্রই আসছে";
+ const m=$("fbMenuLabel");if(m)m.textContent=label;
+ const f=$("fbFooterBtn");if(f)f.textContent=label;}
+function openFacebook(){const u=facebookUrl();
+ if(!u){toast("ফেসবুক পেজ শীঘ্রই আসছে");return}
+ window.open(u,"_blank","noopener");}
+async function loadFacebookSetting(){
+ try{const r=await fetch(SUPABASE_URL+"/rest/v1/settings?select=*&key=eq.facebook_url",{headers:sbHeaders()});
+  if(r.ok){const rows=await r.json();if(rows&&rows[0]&&rows[0].value){try{localStorage.setItem("tb_fb_url",rows[0].value)}catch(e){}}}}catch(e){}
+ applyFacebook();}
+function renderAdminSettings(){
+ $("adminBody").innerHTML=`<h3>সেটিংস</h3>
+ <p style="color:#8a7f72;font-size:14px">ফেসবুক পেজের লিংক বসালে মেনু ও ফুটার থেকে ক্রেতা সরাসরি পেজে যেতে পারবে।</p>
+ <form onsubmit="return saveSettings(event)">
+  <label>ফেসবুক পেজের লিংক</label>
+  <input id="fbUrl" type="url" placeholder="https://www.facebook.com/..." value="${esc(facebookUrl())}">
+  <button class="btn gold" type="submit">সেভ করুন</button></form>
+ <p style="color:#8a7f72;font-size:14px;margin-top:14px">নিজের ডোমেইন (taiyebaboutique.com) এখনো কেনা হয়নি — কিনলে সাইটে জুড়ে দেওয়া যাবে।</p>`;}
+async function saveSettings(ev){ev.preventDefault();let u=$("fbUrl").value.trim();
+ if(u&&!/^https?:\/\//i.test(u))u="https://"+u;
+ try{localStorage.setItem("tb_fb_url",u)}catch(e){}
+ let savedDb=false;
+ try{const r=await fetch(SUPABASE_URL+"/rest/v1/settings",{method:"POST",headers:sbHeaders({Prefer:"resolution=merge-duplicates,return=minimal"}),
+  body:JSON.stringify({key:"facebook_url",value:u})});savedDb=r.ok}catch(e){}
+ applyFacebook();toast("সেভ হয়েছে ✓"+(savedDb?"":" (এই ডিভাইসে)"));return false;}
 
 // premium-zoom: magnifier lens (desktop) + pinch / double-tap / press-hold (touch) on detail photo
 (function(){
