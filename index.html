@@ -627,6 +627,14 @@ img.logo-img-sm{height:46px;width:auto;display:block;flex:none}
 .menu-list .mi{width:30px;height:30px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#fff;border:1px solid rgba(212,175,55,.65);color:#a4133c;font-size:14px}
 .menu-sep{height:1px;background:rgba(212,175,55,.45);margin:8px 14px}
 @media(max-width:640px){.hleft{gap:8px}.hamburger{width:40px;height:40px;font-size:19px}}
+/* Header cart icon only */
+header .cartbtn{position:relative;width:44px;height:44px;padding:0!important;display:inline-flex;align-items:center;justify-content:center;border:1px solid rgba(212,175,55,.75);background:linear-gradient(145deg,#fff,#fde8ee);color:#5c1226;box-shadow:0 6px 16px rgba(92,18,38,.12)}
+header .cartbtn:hover{background:#5c1226;color:#ffe9b8;transform:translateY(-1px)}
+header .cartbtn svg{width:23px;height:23px;display:block}
+header .cartbtn #cartCount{position:absolute;top:-6px;right:-6px;min-width:20px;height:20px;padding:0 5px;border:2px solid #fffaf4;box-shadow:0 3px 8px rgba(92,18,38,.28);font-size:11px;line-height:1}
+html[data-theme="dark"] header .cartbtn{background:linear-gradient(145deg,#3d0a1a,#5c1226);color:#ffe9b8}
+html[data-theme="dark"] header .cartbtn:hover{background:#ffe9b8;color:#5c1226}
+@media(max-width:640px){header .cartbtn{width:40px;height:40px}header .cartbtn svg{width:21px;height:21px}}
 </style>
 </head>
 <body>
@@ -648,7 +656,7 @@ img.logo-img-sm{height:46px;width:auto;display:block;flex:none}
     <button class="iconbtn langbtn" id="langBtn" onclick="toggleLang()" title="English / বাংলা">EN</button>
     <button class="iconbtn themebtn" id="themeBtn" onclick="toggleTheme()" title="ডার্ক মোড" aria-label="ডার্ক মোড">🌙</button>
     <button class="iconbtn" id="acctBtn" onclick="openAccount()">অ্যাকাউন্ট</button>
-    <button class="iconbtn" onclick="openCart()">ব্যাগ (<span id="cartCount">০</span>)</button>
+    <button class="iconbtn cartbtn" onclick="openCart()" aria-label="ব্যাগ" title="ব্যাগ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5.5 8h13l-1.1 11.2a2 2 0 0 1-2 1.8H8.6a2 2 0 0 1-2-1.8L5.5 8Z"/><path d="M9 10V6.5a3 3 0 0 1 6 0V10"/></svg><span id="cartCount">০</span></button>
   </div>
 </header>
 <div class="menu-overlay" id="menuOverlay" onclick="closeMenu()"></div>
