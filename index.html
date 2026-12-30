@@ -404,6 +404,42 @@ html,body{overflow-x:hidden}
  .viewer .img{width:min(94vw,calc((100dvh - 104px)*0.75))}
  .viewer .stage{padding:60px 10px 18px}
 }
+
+/* ===== IMPROVEMENTS ===== */
+.section{padding-left:22px;padding-right:22px}
+.sec-head h2{letter-spacing:.2px}
+.card{border-radius:20px;overflow:hidden;box-shadow:0 10px 34px rgba(92,18,38,.08);transition:transform .35s,box-shadow .35s;background:#fff}
+.card:hover{transform:translateY(-6px);box-shadow:0 22px 48px rgba(92,18,38,.16)}
+.card .info{padding:16px 16px 18px}
+.offer{margin:10px auto 0;max-width:1180px;padding:0 22px}
+.offer-in{border-radius:26px;padding:38px 30px;text-align:center;color:#fff;background:linear-gradient(120deg,#5c1226,#a4133c 55%,#c21847);box-shadow:0 24px 54px rgba(164,19,60,.32);position:relative;overflow:hidden}
+.offer-in:before{content:'❀ ❀ ❀';position:absolute;top:14px;left:50%;transform:translateX(-50%);color:rgba(255,233,184,.45);letter-spacing:18px}
+.offer-in h2{font-size:clamp(28px,4.5vw,44px);margin:10px 0 8px;color:#ffe9b8}
+.offer-in p{color:#ffe9ec;max-width:640px;margin:0 auto 18px;line-height:1.7}
+.offer-badge{display:inline-block;background:#ffe9b8;color:#5c1226;font-weight:800;border-radius:999px;padding:6px 16px;font-size:12.5px}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:center;margin-top:14px}
+.toolbar label{font-size:13px;font-weight:700;color:var(--maroon,#5c1226)}
+.toolbar select{font:inherit;font-size:14px;padding:10px 14px;border:1px solid rgba(184,134,47,.65);border-radius:999px;background:#fff;color:#5c1226;cursor:pointer;outline:none}
+.toolbar select:focus{box-shadow:0 0 0 4px rgba(212,175,55,.18)}
+.info-sec{max-width:1180px;margin:0 auto;padding:64px 22px 10px}
+.info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:26px}
+.info-card{background:#fff;border:1px solid rgba(212,175,55,.45);border-radius:20px;padding:24px;box-shadow:0 12px 34px rgba(92,18,38,.07)}
+.info-card h3{color:#5c1226;margin-bottom:10px;font-size:18px}
+.info-card p,.info-card li{line-height:1.75;color:#5a4a4e;font-size:14.5px}
+.info-card ul{padding-left:18px}
+.size-wrap{overflow-x:auto;margin-top:24px;border-radius:18px;box-shadow:0 12px 34px rgba(92,18,38,.08)}
+table.size{width:100%;border-collapse:collapse;background:#fff;min-width:560px}
+table.size th{background:linear-gradient(120deg,#5c1226,#a4133c);color:#ffe9b8;padding:14px;text-align:left;font-size:14px}
+table.size td{padding:13px 14px;border-top:1px solid #f0e2e4;font-size:14.5px;color:#4a3a3e}
+table.size tr:nth-child(even) td{background:#fff8f4}
+.faq{max-width:820px;margin:26px auto 0}
+.faq-item{background:#fff;border:1px solid rgba(212,175,55,.45);border-radius:16px;margin-bottom:12px;overflow:hidden}
+.faq-q{width:100%;text-align:left;background:none;border:none;font:inherit;font-weight:700;color:#5c1226;padding:18px 20px;cursor:pointer;display:flex;justify-content:space-between;gap:14px;font-size:15.5px}
+.faq-a{display:none;padding:0 20px 18px;line-height:1.8;color:#5a4a4e;font-size:14.5px}
+.faq-item.open .faq-a{display:block}
+.faq-item .plus{transition:transform .3s;color:#b8862f;font-size:20px;line-height:1}
+.faq-item.open .plus{transform:rotate(45deg)}
+@media(max-width:640px){.offer-in{padding:32px 18px}.toolbar select{flex:1;min-width:150px}}
 </style>
 
 <style>
@@ -494,6 +530,15 @@ img.logo-img-sm{height:46px;width:auto;display:block;flex:none}
   </div>
 </section>
 
+
+<section class="offer reveal">
+  <div class="offer-in">
+    <span class="offer-badge">বিশেষ অফার</span>
+    <h2>বিশেষ অফার শীঘ্রই আসছে</h2>
+    <p>ঈদ ও বিশেষ দিনে আকর্ষণীয় অফার আসবে ইনশাআল্লাহ। ততদিন আমাদের নতুন কালেকশন দেখে নিন।</p>
+    <button class="btn-gold" onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'})">পণ্য দেখুন</button>
+  </div>
+</section>
 <section class="section reveal">
   <div class="sec-head">
     <div class="eyebrow">ক্যাটাগরি</div>
@@ -511,8 +556,24 @@ img.logo-img-sm{height:46px;width:auto;display:block;flex:none}
   </div>
   <div class="shopbar">
     <nav class="cats" id="cats"></nav>
-    <div class="search"><input id="q" type="search" placeholder="নাম বা কোড খুঁজুন · Search name or code…" oninput="render()"></div>
+    <div class="search"><input id="q" type="search" placeholder="নাম বা কোড খুঁজুন" oninput="render()"></div>
   </div>
+    <div class="toolbar">
+      <label for="sortSel">দাম অনুযায়ী সাজান:</label>
+      <select id="sortSel" onchange="render()">
+        <option value="">সাধারণ ক্রম</option>
+        <option value="low">কম থেকে বেশি</option>
+        <option value="high">বেশি থেকে কম</option>
+      </select>
+      <label for="priceSel">দামের সীমা:</label>
+      <select id="priceSel" onchange="render()">
+        <option value="">সব দাম</option>
+        <option value="0-1500">৳১,৫০০ পর্যন্ত</option>
+        <option value="1501-2500">৳১,৫০১ – ৳২,৫০০</option>
+        <option value="2501-999999">৳২,৫০০ এর বেশি</option>
+      </select>
+    </div>
+
 </section>
 <main>
   <h2 class="sec" id="secTitle">সব পণ্য</h2>
@@ -541,6 +602,41 @@ img.logo-img-sm{height:46px;width:auto;display:block;flex:none}
   <div class="sv"><div class="ic">✦</div><h3>সহজ অর্ডার</h3><p>কয়েক মিনিটেই অনলাইনে অর্ডার করুন, প্রতিটি অর্ডার আমরা ফোন করে নিশ্চিত করি।</p></div>
 </section>
 
+
+<section class="info-sec reveal">
+  <div class="sec-head"><div class="eyebrow">ডেলিভারি ও রিটার্ন</div><h2>ডেলিভারি ও রিটার্নের তথ্য</h2><div class="rule"></div></div>
+  <div class="info-grid">
+    <div class="info-card"><h3>ডেলিভারি চার্জ</h3><ul><li>ঢাকার ভিতরে: ৳৬০</li><li>ঢাকার বাইরে: ৳১২০</li><li>সারা বাংলাদেশে হোম ডেলিভারি</li></ul></div>
+    <div class="info-card"><h3>পেমেন্ট</h3><ul><li>ক্যাশ অন ডেলিভারি — পণ্য হাতে পেয়ে টাকা দিন</li><li>বিকাশে সেন্ড মানি</li><li>নগদে সেন্ড মানি</li></ul></div>
+    <div class="info-card"><h3>রিটার্ন</h3><p>ডেলিভারির সময় পণ্যে কোনো ত্রুটি বা ভুল পণ্য পেলে ডেলিভারি ম্যানের সামনেই জানান। বিস্তারিত রিটার্ন নিয়ম আসল দোকান চালুর আগে ঠিক করে এখানে লেখা হবে।</p></div>
+    <div class="info-card"><h3>অর্ডার নিশ্চিতকরণ</h3><p>অর্ডারের পর আমরা ফোন করে নিশ্চিত করবো। ফোন নম্বরটি ঠিকমতো লিখুন এবং ফোন খোলা রাখুন।</p></div>
+  </div>
+</section>
+
+<section class="info-sec reveal">
+  <div class="sec-head"><div class="eyebrow">সাইজ গাইড</div><h2>সাইজ বুঝে নিন</h2><div class="rule"></div></div>
+  <div class="size-wrap"><table class="size">
+    <tr><th>সাইজ</th><th>বুক (ইঞ্চি)</th><th>কামিজের লম্বা (ইঞ্চি)</th><th>কার জন্য</th></tr>
+    <tr><td>এস (S)</td><td>৩৬</td><td>৪৪</td><td>ছোট গড়ন</td></tr>
+    <tr><td>এম (M)</td><td>৩৮</td><td>৪৫</td><td>মাঝারি গড়ন</td></tr>
+    <tr><td>এল (L)</td><td>৪০</td><td>৪৬</td><td>বড় গড়ন</td></tr>
+    <tr><td>এক্সএল (XL)</td><td>৪২</td><td>৪৮</td><td>আরো বড় গড়ন</td></tr>
+    <tr><td>বোরকা ৫২ / ৫৪ / ৫৬</td><td>—</td><td>৫২ / ৫৪ / ৫৬</td><td>উচ্চতা অনুযায়ী বেছে নিন</td></tr>
+    <tr><td>শাড়ি</td><td>—</td><td>১২ হাত</td><td>ফ্রি সাইজ</td></tr>
+  </table></div>
+  <p style="text-align:center;margin-top:14px;color:#8a6a72;font-size:13.5px">সাইজ নিয়ে সন্দেহ হলে অর্ডারের আগে আমাদের জিজ্ঞেস করুন।</p>
+</section>
+
+<section class="info-sec reveal">
+  <div class="sec-head"><div class="eyebrow">সাধারণ প্রশ্ন</div><h2>যা জানতে চান</h2><div class="rule"></div></div>
+  <div class="faq">
+    <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">কিভাবে অর্ডার করবো?<span class="plus">+</span></button><div class="faq-a">পছন্দের পণ্যে চাপ দিন, সাইজ বেছে “এখনই অর্ডার করুন” বোতামে চাপ দিন। তারপর নাম, মোবাইল নম্বর ও ঠিকানা লিখে অর্ডার নিশ্চিত করুন। আমরা ফোন করে নিশ্চিত করবো।</div></div>
+    <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">ডেলিভারি চার্জ কত?<span class="plus">+</span></button><div class="faq-a">ঢাকার ভিতরে ৳৬০, ঢাকার বাইরে ৳১২০।</div></div>
+    <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">টাকা কিভাবে দেবো?<span class="plus">+</span></button><div class="faq-a">ক্যাশ অন ডেলিভারিতে পণ্য হাতে পেয়ে টাকা দিতে পারবেন। চাইলে বিকাশ বা নগদে সেন্ড মানি করেও পেমেন্ট করা যাবে।</div></div>
+    <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">পণ্যে সমস্যা থাকলে কি করবো?<span class="plus">+</span></button><div class="faq-a">ডেলিভারির সময় পণ্য দেখে নিন। ত্রুটি বা ভুল পণ্য হলে ডেলিভারি ম্যানের সামনেই জানান, আমরা ব্যবস্থা নেবো।</div></div>
+    <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">সাইজ কিভাবে বুঝবো?<span class="plus">+</span></button><div class="faq-a">উপরের সাইজ গাইড দেখুন। তবু সন্দেহ হলে অর্ডারের আগে আমাদের জিজ্ঞেস করুন, আমরা সাহায্য করবো।</div></div>
+  </div>
+</section>
 <section class="wa-cta reveal">
   <div class="wa-in">
     <div class="eyebrow light">সাথে থাকুন</div>
@@ -637,10 +733,14 @@ function card(p){const out=p.stock!==undefined&&p.stock!==null&&+p.stock<=0;retu
  <span class="price">${money(p.price)}</span>${p.old?`<span class="old">${money(p.old)}</span>`:""}${p.stock!==undefined&&p.stock!==null&&+p.stock<=0?'<div style="color:#b3261e;font-weight:700;font-size:13px">স্টকে নাই</div>':""}
  <div class="code">${p.code}</div></div></article>`}
 function render(){cats();const q=$("q").value.trim().toLowerCase();
- const list=P.filter(p=>(cat==="All"||p.cat===cat)&&(!q||p.name.toLowerCase().includes(q)||p.code.toLowerCase().includes(q)));
+ const pr=($("priceSel")?$("priceSel").value:"").split("-").map(Number);
+ let list=P.filter(p=>(cat==="All"||p.cat===cat)&&(!q||p.name.toLowerCase().includes(q)||p.code.toLowerCase().includes(q))&&(!pr[1]||(p.price>=pr[0]&&p.price<=pr[1])));
+ const sv=$("sortSel")?$("sortSel").value:"";
+ if(sv==="low")list=[...list].sort((a,b)=>a.price-b.price);
+ if(sv==="high")list=[...list].sort((a,b)=>b.price-a.price);
  $("secTitle").textContent=(cat==="All"?"সব পণ্য":catLabel(cat))+" ("+bnNum(list.length)+")";
  $("grid").innerHTML=list.map(card).join("");$("empty").style.display=list.length?"none":"block";if(window.observeReveal)observeReveal()}
-function goHome(){cat="All";$("q").value="";if(window.closeViewer)closeViewer();closeSheet("detailSheet");closeSheet("cartSheet");closeSheet("accountSheet");render();window.scrollTo({top:0,behavior:"smooth"})}
+function goHome(){cat="All";$("q").value="";if($("sortSel"))$("sortSel").value="";if($("priceSel"))$("priceSel").value="";if(window.closeViewer)closeViewer();closeSheet("detailSheet");closeSheet("cartSheet");closeSheet("accountSheet");render();window.scrollTo({top:0,behavior:"smooth"})}
 function closeSheet(id){$(id).classList.remove("open");document.body.style.overflow=""}
 function openSheet(id){$(id).classList.add("open");document.body.style.overflow="hidden";$(id).scrollTop=0}
 function openDetail(id){cur=P.find(p=>p.id===id);curSize=cur.size.split(" / ")[0];
@@ -1337,6 +1437,10 @@ window.addEventListener('scroll',()=>{document.getElementById('siteHeader').clas
  document.querySelectorAll('.logo-sub').forEach(function(el){el.animate(subKF,{duration:3600,iterations:Infinity,easing:'ease-in-out'});});
 })();
 setHeroTiles();
+</script>
+
+<script>
+function toggleFaq(btn){btn.parentElement.classList.toggle("open")}
 </script>
 </body>
 </html>
