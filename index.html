@@ -900,6 +900,39 @@ footer .fline{padding:3px 0!important;font-size:12.5px!important}
   <div class="tiles" id="tiles"></div>
 </section>
 
+<section class="section" id="shop" style="padding-top:18px">
+  <div class="sec-head">
+    <div class="eyebrow">কালেকশন</div>
+    <h2>সব পণ্য দেখুন</h2>
+    <div class="rule"></div>
+  </div>
+  <div class="shopbar">
+    <nav class="cats" id="cats"></nav>
+    <div class="search"><input id="q" type="search" placeholder="নাম বা কোড খুঁজুন" oninput="debRender()"></div>
+  </div>
+    <div class="toolbar">
+      <label for="sortSel">দাম অনুযায়ী সাজান:</label>
+      <select id="sortSel" onchange="render()">
+        <option value="">সাধারণ ক্রম</option>
+        <option value="low">কম থেকে বেশি</option>
+        <option value="high">বেশি থেকে কম</option>
+      </select>
+      <label for="priceSel">দামের সীমা:</label>
+      <select id="priceSel" onchange="render()">
+        <option value="">সব দাম</option>
+        <option value="0-1500">৳১,৫০০ পর্যন্ত</option>
+        <option value="1501-2500">৳১,৫০১ – ৳২,৫০০</option>
+        <option value="2501-999999">৳২,৫০০ এর বেশি</option>
+      </select>
+    </div>
+
+</section>
+<main>
+  <h2 class="sec" id="secTitle">সব পণ্য</h2>
+  <div class="grid" id="grid"></div>
+  <p class="empty" id="empty" style="display:none">কোনো পণ্য পাওয়া যায়নি · No product found.</p>
+</main>
+
 <section class="story story-top reveal" id="storySec">
   <div class="story-in">
     <img decoding="async" id="storyImg" alt="তাইয়েবা বুটিকের শাড়ির কালেকশন" loading="lazy">
@@ -946,38 +979,6 @@ footer .fline{padding:3px 0!important;font-size:12.5px!important}
     <p style="color:#8a7f72;font-size:13px;margin-top:10px">কার্ড তৈরি হলে একটি কোড পাবেন। টাকা পরিশোধ নিশ্চিত হলে আমরা কার্ডটি চালু করে দেবো, তারপর কোডটি চেকআউটে ব্যবহার করা যাবে।</p>
   </form>
 </section>
-<section class="section" id="shop" style="padding-top:70px">
-  <div class="sec-head">
-    <div class="eyebrow">কালেকশন</div>
-    <h2>সব পণ্য দেখুন</h2>
-    <div class="rule"></div>
-  </div>
-  <div class="shopbar">
-    <nav class="cats" id="cats"></nav>
-    <div class="search"><input id="q" type="search" placeholder="নাম বা কোড খুঁজুন" oninput="debRender()"></div>
-  </div>
-    <div class="toolbar">
-      <label for="sortSel">দাম অনুযায়ী সাজান:</label>
-      <select id="sortSel" onchange="render()">
-        <option value="">সাধারণ ক্রম</option>
-        <option value="low">কম থেকে বেশি</option>
-        <option value="high">বেশি থেকে কম</option>
-      </select>
-      <label for="priceSel">দামের সীমা:</label>
-      <select id="priceSel" onchange="render()">
-        <option value="">সব দাম</option>
-        <option value="0-1500">৳১,৫০০ পর্যন্ত</option>
-        <option value="1501-2500">৳১,৫০১ – ৳২,৫০০</option>
-        <option value="2501-999999">৳২,৫০০ এর বেশি</option>
-      </select>
-    </div>
-
-</section>
-<main>
-  <h2 class="sec" id="secTitle">সব পণ্য</h2>
-  <div class="grid" id="grid"></div>
-  <p class="empty" id="empty" style="display:none">কোনো পণ্য পাওয়া যায়নি · No product found.</p>
-</main>
 
 <section class="section reveal" id="eidSec">
   <div class="sec-head">
