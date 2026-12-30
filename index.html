@@ -705,7 +705,99 @@ html[data-theme="dark"] header .cartbtn:hover{background:#ffe9b8;color:#5c1226}
 @media(hover:hover) and (pointer:fine){.card .quickadd{opacity:1;transform:none}}
 @media(max-width:640px){.card .quickadd{padding:10px 2px 2px;font-size:10px}.card .quickadd svg{width:18px;height:18px}}
 </style>
-<style>/*PERF-OPT*/img{content-visibility:auto}.card,.tile{content-visibility:auto;contain-intrinsic-size:auto 420px}section{content-visibility:auto;contain-intrinsic-size:auto 600px}.ph{background-size:200% 100%}@media(max-width:640px){header{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}.announce *{animation-duration:40s!important}*{scroll-behavior:smooth}body{-webkit-overflow-scrolling:touch}.card:hover,.tile:hover{transform:none!important}}</style></head>
+<style>/*PERF-OPT*/img{content-visibility:auto}.card,.tile{content-visibility:auto;contain-intrinsic-size:auto 420px}section{content-visibility:auto;contain-intrinsic-size:auto 600px}.ph{background-size:200% 100%}@media(max-width:640px){header{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}.announce *{animation-duration:40s!important}*{scroll-behavior:smooth}body{-webkit-overflow-scrolling:touch}.card:hover,.tile:hover{transform:none!important}}</style>
+<style id="compactTheme">
+/* COMPACT THEME: same rose/maroon/gold theme, less text, less empty space */
+.announce{display:none!important}
+header{top:0!important;padding:6px 14px!important}
+header .brand{width:176px!important}
+header .brand .logo-anim{width:176px!important}
+.brand .logo-anim img{height:40px!important}
+.brand .logo-name{font-size:17px!important}
+.brand .logo-sub{font-size:8px!important}
+.hero{min-height:0!important}
+.hero-copy{padding:26px 20px 22px!important;align-items:center;text-align:center}
+.hero .eyebrow{margin-bottom:6px!important;font-size:11px!important}
+.hero h1{font-size:clamp(30px,4.5vw,46px)!important;line-height:1.1!important}
+.hero h1 br{display:none}
+.hero p,.hero-badges,.hero-orn{display:none!important}
+.hero .btn-dark{margin-top:14px!important;padding:10px 26px!important}
+.hero-links{margin-top:12px!important;gap:8px!important}
+.offer{margin-top:14px!important;padding:0 14px!important}
+.offer-in{padding:18px 16px!important;border-radius:16px!important}
+.offer-in h2{font-size:22px!important;margin:6px 0!important}
+.offer-in p{display:none!important}
+.section{padding:26px 16px 4px!important}
+#shop{padding-top:26px!important}
+#recentSec{padding-top:16px!important}
+.sec-head{margin-bottom:14px!important}
+.sec-head .eyebrow{margin-bottom:4px!important;font-size:11px!important}
+.sec-head h2{font-size:24px!important}
+.sec-head .rule{margin-top:6px!important;font-size:14px!important}
+.sec-head p{display:none!important}
+.tiles{gap:10px!important}
+.tile{aspect-ratio:4/3!important;border-radius:12px!important}
+.tile .tlabel{padding:10px!important}
+.tile .tlabel b{font-size:16px!important}
+.shopbar{padding:8px 2px!important;margin-bottom:16px!important;gap:8px!important}
+.cats button{padding:6px 10px!important}
+.toolbar{margin:8px 0!important}
+.grid{gap:20px 12px!important}
+.card .ph{aspect-ratio:3/4!important}
+.card .badge,.card .cod,.card .fabric,.card .code,.card .comparebtn{display:none!important}
+.card .info{padding:8px 2px 0!important}
+.card h3{font-size:13px!important;min-height:34px!important;margin:0 0 2px!important}
+.card .price{font-size:14px!important}
+.card .colordots{margin:5px 0 0!important}
+.card .quickadd{padding:8px 4px 2px!important;margin-top:6px!important;font-size:10.5px!important}
+.gift-amounts{margin:8px 0!important}
+.gift-amounts button{padding:9px 16px!important;font-size:15px!important}
+.gift-form{padding:14px!important}
+.gift-form p{display:none!important}
+.story{margin-top:26px!important}
+.story-in{padding:26px 16px!important;gap:20px!important}
+.story h2{font-size:24px!important;margin-bottom:8px!important}
+.story p{display:none!important}
+.story .logo-anim img{height:90px!important}
+.story .logo-name{font-size:24px!important}
+.services{padding:22px 16px!important;gap:12px!important}
+.services .sv{padding:6px 8px!important}
+.services .ic{font-size:20px!important;margin-bottom:6px!important}
+.services h3{margin-bottom:4px!important}
+.services p{display:none!important}
+.info-sec{padding:24px 16px 4px!important}
+.info-grid{gap:10px!important;margin-top:12px!important}
+.faq-item{margin-bottom:8px!important}
+.wa-cta{margin-top:24px!important}
+.wa-in{padding:28px 18px!important}
+.wa-cta h2{font-size:26px!important}
+.wa-cta p{display:none!important}
+.wa-in .btn-gold{margin-top:14px!important}
+footer{margin-top:0!important}
+.foot-in{padding:28px 16px 16px!important;gap:22px!important}
+footer .logo-anim{padding:10px 12px!important;margin-bottom:8px!important}
+footer .logo-anim img{height:70px!important}
+footer .logo-name{font-size:20px!important}
+footer p{display:none!important}
+footer h4{margin-bottom:8px!important}
+footer button{padding:3px 0!important}
+footer .fline{padding:3px 0!important;font-size:12.5px!important}
+.foot-base{padding:12px!important}
+@media(max-width:700px){
+ header{padding:5px 10px!important}
+ header .brand,header .brand .logo-anim{width:124px!important}
+ .brand .logo-anim img{height:34px!important}
+ .brand .logo-name{font-size:14px!important}
+ .hero-copy{padding:20px 14px 18px!important}
+ .section,.info-sec{padding:20px 12px 2px!important}
+ .grid{gap:16px 10px!important}
+ .tiles{gap:8px!important}
+ .services{grid-template-columns:repeat(2,1fr)!important;padding:18px 12px!important}
+ .story-in{padding:20px 14px!important;gap:14px!important}
+ .foot-in{grid-template-columns:1fr 1fr!important;gap:18px!important;padding:22px 14px 12px!important}
+}
+</style>
+</head>
 <body>
 <div class="announce"><div class="marquee"><span>✦ সারা বাংলাদেশে ক্যাশ অন ডেলিভারি</span><span>✦ হোম ডেলিভারি</span><span>✦ নতুন কালেকশন এসেছে</span><span>✦ প্রিমিয়াম কোয়ালিটি, সৎ দাম</span><span>✦ সারা বাংলাদেশে ক্যাশ অন ডেলিভারি</span><span>✦ হোম ডেলিভারি</span><span>✦ নতুন কালেকশন এসেছে</span><span>✦ প্রিমিয়াম কোয়ালিটি, সৎ দাম</span></div></div>
 <header id="siteHeader">
@@ -3352,5 +3444,6 @@ function faqAnswer(qRaw){const q=String(qRaw||"").toLowerCase();
 fillAreaList();renderFlash();recordVisit();
 
 </script>
+
 </body>
 </html>
