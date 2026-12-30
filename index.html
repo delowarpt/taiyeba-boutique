@@ -155,7 +155,7 @@ form input:focus,form textarea:focus,form select:focus{border-color:var(--gold)}
 .tabs button{flex:1;padding:13px;border:none;background:none;font:inherit;font-size:12px;letter-spacing:2px;text-transform:uppercase;font-weight:600;cursor:pointer;color:var(--mut);border-bottom:2px solid transparent}
 .tabs button.on{color:var(--ink);border-color:var(--gold)}
 .orderbox{border:1px solid var(--line);padding:14px;margin-top:10px;font-size:14px}
-.repgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}.repcard{border:1px solid #ecd9c8;background:#fff8f1;border-radius:14px;padding:14px}.repcard small{color:#8a7f72;font-weight:700}.repcard b{display:block;font-size:22px;color:#5c1226;margin-top:4px}.lowstock{color:#b3261e;font-weight:800}.stockrow{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid #f0e2d6}
+.stars{color:#d4a017;font-size:18px;letter-spacing:2px}.reviewbox{border:1px solid #ecd9c8;border-radius:12px;padding:12px;margin-top:10px;background:#fffdf9}.couponrow{display:flex;gap:8px}.couponrow input{flex:1}.repgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}.repcard{border:1px solid #ecd9c8;background:#fff8f1;border-radius:14px;padding:14px}.repcard small{color:#8a7f72;font-weight:700}.repcard b{display:block;font-size:22px;color:#5c1226;margin-top:4px}.lowstock{color:#b3261e;font-weight:800}.stockrow{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid #f0e2d6}
 /* premium-zoom: magnifier lens on detail photo, simple hover on cards */
 .ph,.bigph{overflow:hidden}
 .ph img{transition:transform .5s cubic-bezier(.2,.6,.2,1);will-change:transform}
@@ -715,8 +715,9 @@ let P = [
 ];
 let cat="All", cart=[], cur=null, curSize="";
 let productsFromDb=false;
-try{const _ss=JSON.parse(localStorage.getItem("tb_sample_stock")||"{}");P.forEach(p=>{p.stock=(_ss[p.code]!==undefined?_ss[p.code]:10);p.sample=true})}catch(e){P.forEach(p=>{if(p.stock===undefined)p.stock=10})}
+try{const _ss=JSON.parse(localStorage.getItem("tb_sample_stock")||"{}");const _cs=JSON.parse(localStorage.getItem("tb_costs")||"{}");P.forEach(p=>{p.stock=(_ss[p.code]!==undefined?_ss[p.code]:10);p.sample=true;p.cost=(_cs[p.code]!==undefined?_cs[p.code]:Math.round(p.price*0.6))})}catch(e){P.forEach(p=>{if(p.stock===undefined)p.stock=10;if(p.cost===undefined)p.cost=Math.round(p.price*0.6)})}
 function saveSampleStock(){try{const o={};P.forEach(p=>o[p.code]=p.stock);localStorage.setItem("tb_sample_stock",JSON.stringify(o))}catch(e){}}
+function saveCosts(){try{const o=JSON.parse(localStorage.getItem("tb_costs")||"{}");P.forEach(p=>{if(p.cost!==undefined&&p.cost!==null)o[p.code]=+p.cost});localStorage.setItem("tb_costs",JSON.stringify(o))}catch(e){}}
 const $=id=>document.getElementById(id);
 const bnNum=n=>String(n).replace(/\d/g,d=>"০১২৩৪৫৬৭৮৯"[d]);
 const money=n=>"৳"+Number(n).toLocaleString("bn-BD");
@@ -773,10 +774,16 @@ function openDetail(id){cur=P.find(p=>p.id===id);curSize=cur.size.split(" / ")[0
   <button class="btn gold" onclick="addCart(true)">এখনই অর্ডার করুন— ক্যাশ অন ডেলিভারি</button>
   <button class="btn rose" onclick="addCart(false)">ব্যাগে যোগ করুন</button>
   <button class="btn wa" onclick="waOrder()">হোয়াটসঅ্যাপে অর্ডার</button>`}
+  <h2 class="sec">ক্রেতার রিভিউ</h2><div id="reviewBox"><p class="empty">রিভিউ লোড হচ্ছে......</p></div>
+  <form onsubmit="return submitReview(event)">
+   <label>আপনার নাম</label><input id="rvName" placeholder="আপনার নাম">
+   <label>রেটিং</label><select id="rvStars"><option value="5">★★★★★ (৫)</option><option value="4">★★★★☆ (৪)</option><option value="3">★★★☆☆ (৩)</option><option value="2">★★☆☆☆ (২)</option><option value="1">★☆☆☆☆ (১)</option></select>
+   <label>আপনার মতামত</label><textarea id="rvText" rows="2" placeholder="পণ্যটা কেমন লাগলো লিখুন"></textarea>
+   <button class="btn rose" type="submit">রিভিউ দিন</button></form>
   <h2 class="sec">আরো পণ্য দেখুন</h2>
   <div class="grid">${more.map(card).join("")}</div>
  </div>`;
- openSheet("detailSheet")}
+ openSheet("detailSheet");loadReviews(cur.code)}
 function quickAdd(id){const p=P.find(x=>x.id===id);if(!p)return;if(p.stock!==undefined&&p.stock!==null&&+p.stock<=0){toast("স্টকে নাই");return}const size=(p.size||"ফ্রি সাইজ").split(" / ")[0];const ex=cart.find(i=>i.id===p.id&&i.size===size);if(ex)ex.qty++;else cart.push({id:p.id,size:size,qty:1});$("cartCount").textContent=bnNum(cart.reduce((a,i)=>a+i.qty,0));toast("ব্যাগে যোগ হয়েছে ✓")}
 function addCart(checkout){if(cur.stock!==undefined&&cur.stock!==null&&+cur.stock<=0){toast("স্টকে নাই");return}const ex=cart.find(i=>i.id===cur.id&&i.size===curSize);
  if(ex)ex.qty++;else cart.push({id:cur.id,size:curSize,qty:1});
@@ -821,7 +828,7 @@ async function loadProducts(){
    price:row.price,old:row.old_price,stock:row.stock,
    size:row.sizes||"ফ্রি সাইজ",fabric:row.fabric||"—",quality:row.quality||"—",
    work:row.work||"—",measure:row.length||"—",blouse:"—",care:row.care||"—",
-   description:row.description||"",sample:row.is_sample!==false,
+   description:row.description||"",sample:row.is_sample!==false,cost:(row.cost_price!==undefined&&row.cost_price!==null?+row.cost_price:((JSON.parse(localStorage.getItem("tb_costs")||"{}"))[row.code]!==undefined?+(JSON.parse(localStorage.getItem("tb_costs")||"{}"))[row.code]:null)),
    img:row.image_url||row.img||"",c1:GRADS[i%GRADS.length][0],c2:GRADS[i%GRADS.length][1]}));productsFromDb=true;
   render();setHeroTiles();
  }catch(err){/* keep built-in samples */}
@@ -961,7 +968,9 @@ async function loadMyOrders(){
    const dt=o.created_at?new Date(o.created_at).toLocaleDateString("bn-BD"):"";
    return `<div class="orderbox"><b>অর্ডার #${bnNum(o.id)}</b> · ${dt}<br>${items}<br>
    মোট: <b>${money(o.total)}</b> · অবস্থা: <b>${esc(statusBn(o.status||"pending"))}</b>
-   ${o.payment_method?`<br>পেমেন্ট: ${esc(payBn(o.payment_method))}${o.payment_status?" ("+esc(statusBn(o.payment_status))+")":""}`:""}</div>`}).join("");
+   ${o.payment_method?`<br>পেমেন্ট: ${esc(payBn(o.payment_method))}${o.payment_status?" ("+esc(statusBn(o.payment_status))+")":""}`:""}
+   ${orderDiscount(o)?`<br>কুপন ছাড়: −${money(orderDiscount(o))}${orderCoupon(o)?" ("+esc(orderCoupon(o))+")":""}`:""}
+   ${trackingHtml(o)}</div>`}).join("");
  }catch(e){box.innerHTML='<p class="empty">অর্ডার লোড করা যায়নি</p>'}
 }
 
@@ -983,9 +992,13 @@ function openCart(){
   <select id="cartArea" onchange="coArea=+this.value;openCart()" style="width:100%;padding:11px;border:1px solid #e5cfc9;border-radius:10px;font-size:15px">
    <option value="60" ${coArea===60?"selected":""}>ঢাকার ভিতরে— ৳৬০</option>
    <option value="120" ${coArea===120?"selected":""}>ঢাকার বাইরে— ৳১২০</option></select>
+  <label style="display:block;font-size:13px;font-weight:600;margin:14px 0 4px">কুপন কোড (থাকলে)</label>
+  <div class="couponrow"><input id="couponInput" placeholder="যেমন: EID10" value="${esc(appliedCoupon?appliedCoupon.code:"")}"><button class="btn plain" style="margin:0;width:auto;padding:10px 18px" onclick="applyCoupon()">প্রয়োগ করুন</button></div>
+  <div id="couponMsg" style="font-size:13px;margin-top:4px">${appliedCoupon?'<span style="color:#1d7a3a;font-weight:700">কুপন প্রয়োগ হয়েছে: '+esc(appliedCoupon.code)+'</span>':""}</div>
   <div class="line"><span>উপমোট</span><b>${money(sub)}</b></div>
+  ${couponDiscount(sub)?`<div class="line"><span>কুপন ছাড় (${esc(appliedCoupon.code)})</span><b>−${money(couponDiscount(sub))}</b></div>`:""}
   <div class="line"><span>ডেলিভারি চার্জ</span><b>${money(coArea)}</b></div>
-  <div class="line"><span>মোট</span><b>${money(sub+coArea)}</b></div>
+  <div class="line"><span>মোট</span><b>${money(sub-couponDiscount(sub)+coArea)}</b></div>
   <button class="btn gold" onclick="openCheckout()">অর্ডার করতে এগিয়ে যান</button>
   <button class="btn wa" onclick="waCart()">হোয়াটসঅ্যাপে অর্ডার</button>`:"")+"</div>";
  openSheet("cartSheet");
@@ -1007,8 +1020,9 @@ function orderSummary(){
  const sub=cartSub();
  const lines=cart.map(i=>{const p=P.find(x=>x.id===i.id);return p?`<div class="line"><span>${esc(p.name)}<br><small>${esc(p.code)} · সাইজ ${esc(i.size)} × ${bnNum(i.qty)}</small></span><b>${money(p.price*i.qty)}</b></div>`:""}).join("");
  return lines+`<div class="line"><span>উপমোট</span><b>${money(sub)}</b></div>
- <div class="line"><span>ডেলিভারি${coArea===60?"ঢাকার ভিতরে":"ঢাকার বাইরে"})</span><b>${money(coArea)}</b></div>
- <div class="line"><span>মোট</span><b>${money(sub+coArea)}</b></div>`;
+ ${couponDiscount(sub)?`<div class="line"><span>কুপন ছাড় (${esc(appliedCoupon.code)})</span><b>−${money(couponDiscount(sub))}</b></div>`:""}
+ <div class="line"><span>ডেলিভারি (${coArea===60?"ঢাকার ভিতরে":"ঢাকার বাইরে"})</span><b>${money(coArea)}</b></div>
+ <div class="line"><span>মোট</span><b>${money(sub-couponDiscount(sub)+coArea)}</b></div>`;
 }
 function renderCheckout(){
  let body="";
@@ -1060,8 +1074,9 @@ async function confirmOrder(){
  const payload={customer_name:co.name,phone:co.phone,email:co.email||null,address:co.address,
   area:coArea===60?"ঢাকার ভিতরে":"ঢাকার বাইরে",
   items:cart.map(i=>{const p=P.find(x=>x.id===i.id);
-   return {id:p.id,code:p.code,name:p.name,price:p.price,qty:i.qty,size:i.size}}),
-  subtotal:sub,delivery_charge:coArea,total:sub+coArea,
+   return {id:p.id,code:p.code,name:p.name,price:p.price,qty:i.qty,size:i.size}}).concat(appliedCoupon?[{_meta:true,coupon_code:appliedCoupon.code,discount:couponDiscount(sub)}]:[]),
+  subtotal:sub,delivery_charge:coArea,total:sub-couponDiscount(sub)+coArea,
+  coupon_code:appliedCoupon?appliedCoupon.code:null,discount:couponDiscount(sub),
   payment_method:payMethod,payment_status:payMethod==="cod"?"pending":"awaiting_verification",
   trx_id:co.trx||null};
  if(session&&session.user)payload.user_id=session.user.id;
@@ -1075,15 +1090,15 @@ async function confirmOrder(){
   if(!r.ok){
    const basic=Object.assign({},payload);
    delete basic.email;delete basic.user_id;delete basic.payment_method;
-   delete basic.payment_status;delete basic.trx_id;
+   delete basic.payment_status;delete basic.trx_id;delete basic.coupon_code;delete basic.discount;
    r=await post(basic);
   }
   if(!r.ok)throw new Error("HTTP "+r.status);
   const total=payload.total,itemsHtml=orderSummary(),payLabel=payBn(payMethod);
-  cart=[];syncCartCount();co={name:"",phone:"",email:"",address:"",trx:""};payMethod="cod";
+  cart=[];appliedCoupon=null;syncCartCount();co={name:"",phone:"",email:"",address:"",trx:""};payMethod="cod";
   $("cartPanel").innerHTML=panelTop("অর্ডার নিশ্চিত হয়েছে ✓")+`
    <p style="margin-top:8px">ধন্যবাদ! আপনার অর্ডার পৌঁছেছে।</p>
-   <p style="margin-top:6px"><b>আমরা ফোন করে নিশ্চিত করবো</b> ডেলিভারির আগে। ফোনটা খোলা রাখবেন।</p>
+   <p style="margin-top:6px"><b>আমরা ফোন করে নিশ্চিত করবো</b> ডেলিভারির আগে। ফোনটা খোলা রাখবেন। মাল পাঠানো হলে কুরিয়ারের ট্র্যাকিং নম্বর "আমার অর্ডার" অংশে দেখতে পারবেন।</p>
    ${itemsHtml}
    <div class="line"><span>পেমেন্ট</span><b>${payLabel}</b></div>
    <button class="btn gold" onclick="goHome()">আরো কেনাকাটা করুন</button></div>`;
@@ -1099,15 +1114,43 @@ function isOwner(){return session&&session.user&&(session.user.email||"").toLowe
 /* ===== হিসাব: অর্ডার অবস্থা, স্টক ও বিক্রির রিপোর্ট ===== */
 const ORDER_STATS=["pending","confirmed","shipped","delivered","returned","cancelled"];
 function orderItems(o){return Array.isArray(o.items)?o.items.filter(i=>i&&!i._meta):[]}
+function orderMeta(o){const m=Array.isArray(o.items)?o.items.find(i=>i&&i._meta):null;return m||{}}
 function orderStockApplied(o){
  if(o.stock_applied!==undefined&&o.stock_applied!==null)return !!o.stock_applied;
- const m=Array.isArray(o.items)?o.items.find(i=>i&&i._meta):null;
- return !!(m&&m.stock_applied);
+ return !!orderMeta(o).stock_applied;
 }
-function itemsWithStockMarker(o,applied){
+function itemsWithMeta(o,patch){
  const items=orderItems(o).map(i=>Object.assign({},i));
- items.push({_meta:true,stock_applied:!!applied});
+ items.push(Object.assign({_meta:true},orderMeta(o),patch||{}));
  return items;
+}
+function itemsWithStockMarker(o,applied){return itemsWithMeta(o,{stock_applied:!!applied})}
+function orderDiscount(o){return +(o.discount!==undefined&&o.discount!==null?o.discount:(orderMeta(o).discount||0))||0}
+function orderCoupon(o){return o.coupon_code||orderMeta(o).coupon_code||""}
+function orderCourier(o){return o.courier||orderMeta(o).courier||""}
+function orderTracking(o){return o.tracking_number||orderMeta(o).tracking_number||""}
+function trackingUrl(o){
+ const t=encodeURIComponent(orderTracking(o)),c=orderCourier(o);
+ if(!t)return "";
+ if(c==="Pathao")return "https://merchant.pathao.com/tracking?consignment_id="+t+"&phone="+encodeURIComponent(o.phone||"");
+ if(c==="Steadfast")return "https://steadfast.com.bd/track/consignment/"+t;
+ return "";
+}
+function trackingHtml(o){
+ const t=orderTracking(o);if(!t)return "";
+ const u=trackingUrl(o);
+ return `<br>কুরিয়ার: <b>${esc(orderCourier(o)||"অন্যান্য")}</b> · ট্র্যাকিং নম্বর: <b>${esc(t)}</b>`+(u?` · <a href="${u}" target="_blank" rel="noopener"><b>ট্র্যাক করুন</b></a>`:"");
+}
+function productCost(code,id){
+ const p=P.find(x=>x.code===code)||P.find(x=>x.id===id);
+ if(p&&p.cost!==undefined&&p.cost!==null)return +p.cost;
+ try{const o=JSON.parse(localStorage.getItem("tb_costs")||"{}");if(o[code]!==undefined)return +o[code]}catch(e){}
+ return null;
+}
+function orderProfit(o){
+ let profit=0,known=true;
+ orderItems(o).forEach(i=>{const c=productCost(i.code,i.id);if(c===null){known=false;return}profit+=((+i.price||0)-c)*(+i.qty||0)});
+ return profit-orderDiscount(o);
 }
 /* Pure logic (tested): delivered deducts once; returned/cancelled restores if deducted */
 function stockTransition(o,newStatus){
@@ -1124,10 +1167,14 @@ function computeReport(orders,now){
  const sum=list=>list.reduce((a,o)=>a+(+o.total||0),0);
  const pay={cod:0,bkash:0,nagad:0};
  del.forEach(o=>{const k=String(o.payment_method||"cod").toLowerCase();if(pay[k]!==undefined)pay[k]+=(+o.total||0);else pay.cod+=(+o.total||0)});
+ const psum=list=>list.reduce((a,o)=>a+orderProfit(o),0);
  return {
   todaySales:sum(del.filter(o=>sameDay(o.created_at?new Date(o.created_at):null))),
   monthSales:sum(del.filter(o=>sameMonth(o.created_at?new Date(o.created_at):null))),
   totalSales:sum(del),
+  todayProfit:psum(del.filter(o=>sameDay(o.created_at?new Date(o.created_at):null))),
+  monthProfit:psum(del.filter(o=>sameMonth(o.created_at?new Date(o.created_at):null))),
+  totalProfit:psum(del),
   delivered:del.length,
   returned:orders.filter(o=>o.status==="returned").length,
   cancelled:orders.filter(o=>o.status==="cancelled").length,
@@ -1168,7 +1215,9 @@ async function openAdmin(){
  $("accountPanel").innerHTML=panelTop("👑 অ্যাডমিন প্যানেল")+`
  <div class="tabs"><button class="on" id="admTabOrders" onclick="adminTab('orders')">অর্ডার</button>
  <button id="admTabReport" onclick="adminTab('report')">হিসাব রিপোর্ট</button>
- <button id="admTabProducts" onclick="adminTab('products')">পণ্য ও স্টক</button></div>
+ <button id="admTabProducts" onclick="adminTab('products')">পণ্য ও স্টক</button>
+ <button id="admTabCoupons" onclick="adminTab('coupons')">কুপন</button>
+ <button id="admTabReviews" onclick="adminTab('reviews')">রিভিউ</button></div>
  <div id="adminBody"><p class="empty">লোড হচ্ছে......</p></div>
  <button class="btn plain" onclick="openAccount()">আমার অ্যাকাউন্টে ফিরুন</button></div>`;
  openSheet("accountSheet");adminTab("orders");
@@ -1177,7 +1226,9 @@ function adminTab(t){
  $("admTabOrders").classList.toggle("on",t==="orders");
  $("admTabReport").classList.toggle("on",t==="report");
  $("admTabProducts").classList.toggle("on",t==="products");
- if(t==="orders")loadAdminOrders();else if(t==="report")loadAdminReport();else renderAdminProducts();
+ if($("admTabCoupons"))$("admTabCoupons").classList.toggle("on",t==="coupons");
+ if($("admTabReviews"))$("admTabReviews").classList.toggle("on",t==="reviews");
+ if(t==="orders")loadAdminOrders();else if(t==="report")loadAdminReport();else if(t==="coupons")renderAdminCoupons();else if(t==="reviews")loadAdminReviews();else renderAdminProducts();
 }
 async function loadAdminOrders(){
  const box=$("adminBody");box.innerHTML='<p class="empty">অর্ডার লোড হচ্ছে......</p>';
@@ -1190,11 +1241,19 @@ async function loadAdminOrders(){
    return `<div class="orderbox"><b>অর্ডার #${bnNum(o.id)}</b> · ${dt}<br>
    <b>${esc(o.customer_name)}</b> · ${esc(o.phone)}${o.email?"<br>"+esc(o.email):""}<br>
    ${esc(o.address)} (${esc(AREA_BN[o.area]||o.area)})<br>${items}<br>
-   উপমোট ${money(o.subtotal)} + ডেলিভারি ${money(o.delivery_charge)} = <b>${money(o.total)}</b><br>
+   উপমোট ${money(o.subtotal)}${orderDiscount(o)?" − কুপন ছাড় "+money(orderDiscount(o))+(orderCoupon(o)?" ("+esc(orderCoupon(o))+")":""):""} + ডেলিভারি ${money(o.delivery_charge)} = <b>${money(o.total)}</b><br>
    পেমেন্ট: ${esc(payBn(o.payment_method||"cod"))}${o.payment_status?" ("+esc(statusBn(o.payment_status))+")":""}${o.trx_id?" · লেনদেন আইডি (TrxID): "+esc(o.trx_id):""}
    <label>অবস্থা</label>
    <select onchange="setOrderStatus(${o.id},this.value)" style="width:100%;padding:10px;border:1px solid #e5cfc9;border-radius:10px">
-   ${ORDER_STATS.map(st=>`<option value="${st}" ${o.status===st?"selected":""}>${statusBn(st)}</option>`).join("")}</select></div>`}).join("");
+   ${ORDER_STATS.map(st=>`<option value="${st}" ${o.status===st?"selected":""}>${statusBn(st)}</option>`).join("")}</select>
+   <label>কুরিয়ার</label>
+   <select id="courier-${o.id}" style="width:100%;padding:10px;border:1px solid #e5cfc9;border-radius:10px">
+    ${["","Pathao","Steadfast","অন্যান্য"].map(c=>`<option value="${c}" ${orderCourier(o)===c?"selected":""}>${c||"— বেছে নিন —"}</option>`).join("")}</select>
+   <label>ট্র্যাকিং নম্বর</label><input id="track-${o.id}" value="${esc(orderTracking(o))}" placeholder="কুরিয়ারের ট্র্যাকিং নম্বর">
+   <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+    <button class="btn plain" style="margin:0" onclick="saveCourier(${o.id})">ট্র্যাকিং সেভ করুন</button>
+    <button class="btn wa" style="margin:0" onclick="waConfirm(${o.id})">💬 হোয়াটসঅ্যাপে নিশ্চিত করুন</button>
+   </div>${trackingHtml(o)}</div>`}).join("");
  }catch(e){box.innerHTML='<p class="empty">অর্ডার লোড করা যায়নি। অ্যাডমিন অনুমতি এখনো সেট করা হয়নি।</p>'}
 }
 async function loadAdminReport(){
@@ -1205,11 +1264,14 @@ async function loadAdminReport(){
   const low=P.filter(p=>p.stock!==undefined&&p.stock!==null&&+p.stock<=2);
   box.innerHTML=`
   <h3>বিক্রির হিসাব</h3>
-  <p style="color:#8a7f72;font-size:14px">শুধু ডেলিভারি হওয়া অর্ডারের টাকা বিক্রিতে ধরা হয়। রিটার্ন/বাতিল ধরা হয় না। তারিখ অর্ডারের তারিখ অনুযায়ী।${productsFromDb?"":"<br><b>নমুনা পণ্যের স্টক শুধু এই ব্রাউজারে হিসাব হচ্ছে। আসল পণ্য যোগ হলে স্টক ডেটাবেসে থাকবে।</b>"}</p>
+  <p style="color:#8a7f72;font-size:14px">শুধু ডেলিভারি হওয়া অর্ডারের টাকা বিক্রিতে ধরা হয়। লাভ = (বিক্রির দাম − কেনা দাম) × পরিমাণ − কুপন ছাড়; কেনা দাম পণ্য সম্পাদনায় বসান (নমুনা পণ্যে কেনা দাম নমুনা হিসেবে ধরা)। রিটার্ন/বাতিল ধরা হয় না। তারিখ অর্ডারের তারিখ অনুযায়ী।${productsFromDb?"":"<br><b>নমুনা পণ্যের স্টক শুধু এই ব্রাউজারে হিসাব হচ্ছে। আসল পণ্য যোগ হলে স্টক ডেটাবেসে থাকবে।</b>"}</p>
   <div class="repgrid">
    <div class="repcard"><small>আজকের বিক্রি</small><b>${money(rep.todaySales)}</b></div>
    <div class="repcard"><small>এই মাসের বিক্রি</small><b>${money(rep.monthSales)}</b></div>
    <div class="repcard"><small>মোট বিক্রি</small><b>${money(rep.totalSales)}</b></div>
+   <div class="repcard"><small>আজকের লাভ</small><b>${money(rep.todayProfit)}</b></div>
+   <div class="repcard"><small>এই মাসের লাভ</small><b>${money(rep.monthProfit)}</b></div>
+   <div class="repcard"><small>মোট লাভ</small><b>${money(rep.totalProfit)}</b></div>
    <div class="repcard"><small>ডেলিভারি হয়েছে</small><b>${bnNum(rep.delivered)}টি</b></div>
    <div class="repcard"><small>রিটার্ন</small><b>${bnNum(rep.returned)}টি</b></div>
    <div class="repcard"><small>বাতিল</small><b>${bnNum(rep.cancelled)}টি</b></div>
@@ -1251,7 +1313,7 @@ function renderAdminProducts(){
  const box=$("adminBody");
  box.innerHTML=`<button class="btn gold" onclick="productForm(null)">+ নতুন পণ্য যোগ করুন</button>`+
   P.map(p=>`<div class="orderbox"><b>${esc(p.name)}</b> (${esc(p.code)})<br>
-   ${catLabel(p.cat)} · ${money(p.price)}${p.old?" · আগের দাম "+money(p.old):""} · স্টক: <b>${p.stock===undefined||p.stock===null?"—":p.stock}</b>${p.sample?" · নমুনা":""}
+   ${catLabel(p.cat)} · বিক্রির দাম ${money(p.price)}${p.old?" · আগের দাম "+money(p.old):""} · কেনা দাম ${p.cost===undefined||p.cost===null?"বসানো হয়নি":money(p.cost)+(p.sample?" (নমুনা)":"")} · প্রতি পিসে লাভ ${p.cost===undefined||p.cost===null?"—":money(p.price-p.cost)} · স্টক: <b>${p.stock===undefined||p.stock===null?"—":p.stock}</b>${p.sample?" · নমুনা":""}
    <div style="display:flex;gap:8px;margin-top:8px">
    <button class="btn plain" style="margin:0" onclick="productForm(${p.id})">সম্পাদনা</button>
    <button class="btn plain" style="margin:0;color:#b3261e" onclick="deleteProduct(${p.id})">মুছুন</button></div></div>`).join("");
@@ -1266,6 +1328,7 @@ function productForm(id){
   <label>ক্যাটাগরি</label><select id="apCat">${cats.map(c=>`<option value="${c}" ${p.cat===c?"selected":""}>${catLabel(c)}</option>`).join("")}</select>
   <label>দাম৳)</label><input id="apPrice" type="number" min="0" value="${p.price}">
   <label>আগের দাম৳, ঐচ্ছিক)</label><input id="apOld" type="number" min="0" value="${p.old||""}">
+  <label>কেনা দাম (৳, শুধু মালিক দেখবেন — ক্রেতা দেখবে না)</label><input id="apCost" type="number" min="0" value="${p.cost===undefined||p.cost===null?"":p.cost}">
   <label>স্টক (পিস)</label><input id="apStock" type="number" min="0" value="${p.stock===undefined||p.stock===null?10:p.stock}">
   <label>সাইজসমূহ</label><input id="apSizes" value="${esc(p.size)}" placeholder="S / M / L / XL">
   <label>কাপড়</label><input id="apFabric" value="${esc(p.fabric)}">
@@ -1334,22 +1397,24 @@ function handleApPhoto(input){
 }
 async function saveProduct(e,id){e.preventDefault();
  const row={code:$("apCode").value.trim(),name:$("apName").value.trim(),category:$("apCat").value,
-  price:+$("apPrice").value,old_price:$("apOld").value?+$("apOld").value:null,
+  price:+$("apPrice").value,old_price:$("apOld").value?+$("apOld").value:null,cost_price:$("apCost").value?+$("apCost").value:null,
   stock:+$("apStock").value,sizes:$("apSizes").value.trim(),fabric:$("apFabric").value.trim(),
   quality:$("apQuality").value.trim(),work:$("apWork").value.trim(),length:$("apLength").value.trim(),
   care:$("apCare").value.trim(),description:$("apDesc").value.trim(),is_sample:$("apSample").checked,
   image_url:apPhotoData||$("apImgUrl").value.trim()||null};
  if(!row.code||!row.name||!(row.price>0)){fieldErr("eAp","কোড, নাম ও দাম লাগবে");return false}
+ try{const _o=JSON.parse(localStorage.getItem("tb_costs")||"{}");if(row.cost_price!==null)_o[row.code]=row.cost_price;localStorage.setItem("tb_costs",JSON.stringify(_o))}catch(e){}
+ const _lp=P.find(x=>x.code===row.code);if(_lp)_lp.cost=row.cost_price;
  try{
   const url=SUPABASE_URL+"/rest/v1/products"+(id?"?id=eq."+id:"");
   let r=await fetch(url,{method:id?"PATCH":"POST",headers:sbHeaders({Prefer:"return=minimal"}),body:JSON.stringify(row)});
   if(!r.ok){
    const txt=await r.text().catch(()=>"");
-   if(txt.indexOf("image_url")>=0){
-    const row2=Object.assign({},row);delete row2.image_url;
+   if(txt.indexOf("image_url")>=0||txt.indexOf("cost_price")>=0){
+    const row2=Object.assign({},row);delete row2.image_url;delete row2.cost_price;
     r=await fetch(url,{method:id?"PATCH":"POST",headers:sbHeaders({Prefer:"return=minimal"}),body:JSON.stringify(row2)});
     if(!r.ok)throw new Error("HTTP "+r.status);
-    toast("পণ্য সেভ হয়েছে, কিন্তু ছবি সেভ হয়নি");
+    toast("পণ্য সেভ হয়েছে (কেনা দাম এই ব্রাউজারে সেভ হয়েছে)");
     await loadProducts();renderAdminProducts();return false;
    }
    throw new Error("HTTP "+r.status);
@@ -1365,6 +1430,155 @@ async function deleteProduct(id){
   if(!r.ok)throw new Error("HTTP "+r.status);
   toast("পণ্য মুছে ফেলা হয়েছে");await loadProducts();renderAdminProducts();
  }catch(e){toast("মুছা যায়নি")}
+}
+
+
+/* ===== কুপন, রিভিউ, কুরিয়ার, হোয়াটসঅ্যাপ নিশ্চিতকরণ ===== */
+let appliedCoupon=null;
+function localCoupons(){try{return JSON.parse(localStorage.getItem("tb_coupons")||"[]")}catch(e){return[]}}
+function saveLocalCoupons(list){try{localStorage.setItem("tb_coupons",JSON.stringify(list))}catch(e){}}
+function couponDiscount(sub){
+ if(!appliedCoupon)return 0;
+ const d=appliedCoupon.type==="percent"?Math.round(sub*(+appliedCoupon.value||0)/100):(+appliedCoupon.value||0);
+ return Math.max(0,Math.min(sub,d));
+}
+async function findCoupon(code){
+ code=String(code||"").trim().toUpperCase();if(!code)return null;
+ try{
+  const r=await fetch(SUPABASE_URL+"/rest/v1/coupons?select=*&code=eq."+encodeURIComponent(code),{headers:sbHeaders()});
+  if(r.ok){const rows=await r.json();if(Array.isArray(rows)&&rows.length&&rows[0].active!==false)return {code:rows[0].code,type:rows[0].type||rows[0].discount_type||"percent",value:+(rows[0].value!==undefined?rows[0].value:rows[0].discount_value)||0}}
+ }catch(e){}
+ const c=localCoupons().find(x=>String(x.code).toUpperCase()===code&&x.active!==false);
+ return c?{code:c.code,type:c.type,value:+c.value||0}:null;
+}
+async function applyCoupon(){
+ const inp=$("couponInput"),code=inp?inp.value.trim():"";
+ if(!code){appliedCoupon=null;openCart();return}
+ const c=await findCoupon(code);
+ if(!c){appliedCoupon=null;const m=$("couponMsg");if(m)m.innerHTML='<span style="color:#b3261e;font-weight:700">এই কুপন কোডটি পাওয়া যায়নি</span>';toast("কুপন কোডটি সঠিক নয়");return}
+ appliedCoupon=c;toast("কুপন প্রয়োগ হয়েছে ✓ ছাড় "+money(couponDiscount(cartSub())));openCart();
+}
+function renderAdminCoupons(){
+ const list=localCoupons();
+ $("adminBody").innerHTML=`<h3>কুপন কোড</h3>
+ <p style="color:#8a7f72;font-size:14px">নিজে কুপন বানালে তবেই ক্রেতা ছাড় পাবে, আগে থেকে কোনো কুপন চালু নেই। ডেটাবেসে coupons টেবিল না থাকলে কুপন এই ব্রাউজারে সেভ থাকে — সব ক্রেতার জন্য চালু করতে SQL লাগবে (রিপোর্টে দেওয়া আছে)।</p>
+ <form onsubmit="return saveCoupon(event)">
+  <label>কোড</label><input id="cpCode" placeholder="যেমন: EID10" style="text-transform:uppercase">
+  <label>ছাড়ের ধরন</label><select id="cpType"><option value="percent">শতকরা (%)</option><option value="fixed">নির্দিষ্ট টাকা (৳)</option></select>
+  <label>ছাড়ের পরিমাণ</label><input id="cpValue" type="number" min="1" placeholder="যেমন: 10">
+  <button class="btn gold" type="submit">কুপন যোগ করুন</button></form>
+ ${list.length?list.map((c,i)=>`<div class="orderbox"><b>${esc(c.code)}</b> · ${c.type==="percent"?bnNum(c.value)+"% ছাড়":money(c.value)+" ছাড়"} · ${c.active===false?"বন্ধ":"চালু"}
+  <div style="display:flex;gap:8px;margin-top:8px"><button class="btn plain" style="margin:0" onclick="toggleCoupon(${i})">${c.active===false?"চালু করুন":"বন্ধ করুন"}</button>
+  <button class="btn plain" style="margin:0;color:#b3261e" onclick="deleteCoupon(${i})">মুছুন</button></div></div>`).join(""):'<p class="empty">এখনো কোনো কুপন নেই।</p>'}`;
+}
+async function saveCoupon(e){e.preventDefault();
+ const code=$("cpCode").value.trim().toUpperCase(),type=$("cpType").value,value=+$("cpValue").value;
+ if(!code||!(value>0)){toast("কোড ও ছাড়ের পরিমাণ লিখুন");return false}
+ if(type==="percent"&&value>100){toast("শতকরা ছাড় ১০০-এর বেশি হতে পারে না");return false}
+ const list=localCoupons().filter(c=>String(c.code).toUpperCase()!==code);
+ list.push({code:code,type:type,value:value,active:true});saveLocalCoupons(list);
+ try{await fetch(SUPABASE_URL+"/rest/v1/coupons",{method:"POST",headers:sbHeaders({Prefer:"resolution=merge-duplicates,return=minimal"}),body:JSON.stringify({code:code,type:type,value:value,active:true})})}catch(err){}
+ toast("কুপন সেভ হয়েছে ✓ "+code);renderAdminCoupons();return false}
+function toggleCoupon(i){const list=localCoupons();if(list[i])list[i].active=list[i].active===false;saveLocalCoupons(list);renderAdminCoupons()}
+function deleteCoupon(i){const list=localCoupons();list.splice(i,1);saveLocalCoupons(list);renderAdminCoupons()}
+
+function localReviews(){try{return JSON.parse(localStorage.getItem("tb_reviews")||"[]")}catch(e){return[]}}
+function saveLocalReviews(list){try{localStorage.setItem("tb_reviews",JSON.stringify(list))}catch(e){}}
+function starHtml(n){n=Math.max(0,Math.min(5,+n||0));return "★".repeat(n)+"☆".repeat(5-n)}
+async function fetchReviews(code){
+ try{
+  const r=await fetch(SUPABASE_URL+"/rest/v1/reviews?select=*&product_code=eq."+encodeURIComponent(code)+"&order=created_at.desc",{headers:sbHeaders()});
+  if(r.ok){const rows=await r.json();if(Array.isArray(rows))return rows.filter(x=>x.hidden!==true).map(x=>({id:x.id,name:x.name,stars:x.stars||x.rating,text:x.text||x.comment,code:x.product_code,db:true}))}
+ }catch(e){}
+ return localReviews().filter(x=>x.code===code&&!x.hidden);
+}
+async function loadReviews(code){
+ const box=$("reviewBox");if(!box)return;
+ const list=await fetchReviews(code);
+ if(!$("reviewBox"))return;
+ const avg=list.length?(list.reduce((a,x)=>a+(+x.stars||0),0)/list.length):0;
+ $("reviewBox").innerHTML=list.length?
+  `<p><span class="stars">${starHtml(Math.round(avg))}</span> <b>${bnNum(avg.toFixed(1))}</b> · ${bnNum(list.length)}টি রিভিউ</p>`+
+  list.map(x=>`<div class="reviewbox"><span class="stars">${starHtml(x.stars)}</span> <b>${esc(x.name)}</b><br>${esc(x.text)}</div>`).join("")
+  :'<p class="empty">এখনো কোনো রিভিউ নেই। প্রথম রিভিউটি আপনিই দিন।</p>';
+}
+async function submitReview(e){e.preventDefault();
+ const name=$("rvName").value.trim(),stars=+$("rvStars").value,text=$("rvText").value.trim();
+ if(!name||!text){toast("নাম ও মতামত লিখুন");return false}
+ const row={product_code:cur.code,name:name,stars:stars,text:text};
+ let savedDb=false;
+ try{
+  const r=await fetch(SUPABASE_URL+"/rest/v1/reviews",{method:"POST",headers:sbHeaders({Prefer:"return=minimal"}),body:JSON.stringify(row)});
+  savedDb=r.ok;
+ }catch(err){}
+ if(!savedDb){
+  const list=localReviews();list.unshift({id:Date.now(),code:cur.code,name:name,stars:stars,text:text,hidden:false});saveLocalReviews(list);
+  toast("রিভিউ সেভ হয়েছে ✓ (ডেটাবেস টেবিল না থাকায় এই ডিভাইসে)");
+ }else toast("ধন্যবাদ! রিভিউ সেভ হয়েছে ✓");
+ $("rvName").value="";$("rvText").value="";loadReviews(cur.code);return false}
+async function loadAdminReviews(){
+ const box=$("adminBody");box.innerHTML='<p class="empty">রিভিউ লোড হচ্ছে......</p>';
+ let dbRows=[];
+ try{
+  const r=await fetch(SUPABASE_URL+"/rest/v1/reviews?select=*&order=created_at.desc",{headers:sbHeaders()});
+  if(r.ok){const rows=await r.json();if(Array.isArray(rows))dbRows=rows.map(x=>({id:x.id,code:x.product_code,name:x.name,stars:x.stars||x.rating,text:x.text||x.comment,hidden:x.hidden,db:true}))}
+ }catch(e){}
+ const list=dbRows.concat(localReviews());
+ box.innerHTML=`<h3>ক্রেতার রিভিউ</h3><p style="color:#8a7f72;font-size:14px">খারাপ বা ভুয়া রিভিউ লুকিয়ে বা মুছে ফেলতে পারবেন।${dbRows.length?"":" ডেটাবেসে reviews টেবিল না থাকলে রিভিউ এই ডিভাইসে থাকে।"}</p>`+
+ (list.length?list.map((x,i)=>`<div class="orderbox"><span class="stars">${starHtml(x.stars)}</span> <b>${esc(x.name)}</b> · ${esc(x.code)}${x.hidden?" · লুকানো":""}<br>${esc(x.text)}
+  <div style="display:flex;gap:8px;margin-top:8px"><button class="btn plain" style="margin:0" onclick="adminReviewAction(${i},'${x.db?"db":"local"}',${JSON.stringify(x.id)},'hide')">${x.hidden?"দেখান":"লুকান"}</button>
+  <button class="btn plain" style="margin:0;color:#b3261e" onclick="adminReviewAction(${i},'${x.db?"db":"local"}',${JSON.stringify(x.id)},'delete')">মুছুন</button></div></div>`).join("")
+ :'<p class="empty">এখনো কোনো রিভিউ নেই।</p>');
+ window._adminReviews=list;
+}
+async function adminReviewAction(i,src,id,action){
+ if(src==="local"){
+  let list=localReviews();const idx=list.findIndex(x=>String(x.id)===String(id));
+  if(idx>=0){if(action==="delete")list.splice(idx,1);else list[idx].hidden=!list[idx].hidden;saveLocalReviews(list)}
+ }else{
+  try{
+   if(action==="delete")await fetch(SUPABASE_URL+"/rest/v1/reviews?id=eq."+id,{method:"DELETE",headers:sbHeaders({Prefer:"return=minimal"})});
+   else{const cur=(window._adminReviews||[])[i];await fetch(SUPABASE_URL+"/rest/v1/reviews?id=eq."+id,{method:"PATCH",headers:sbHeaders({Prefer:"return=minimal"}),body:JSON.stringify({hidden:!(cur&&cur.hidden)})})}
+  }catch(e){toast("কাজটি করা যায়নি")}
+ }
+ loadAdminReviews();
+}
+async function saveCourier(id){
+ const courier=$("courier-"+id).value,tracking=$("track-"+id).value.trim();
+ try{
+  const rows=await fetchAdminOrders();const o=rows.find(x=>x.id===id);if(!o)throw new Error("not found");
+  let r=await fetch(SUPABASE_URL+"/rest/v1/orders?id=eq."+id,{method:"PATCH",headers:sbHeaders({Prefer:"return=minimal"}),
+   body:JSON.stringify({courier:courier||null,tracking_number:tracking||null})});
+  if(!r.ok){
+   r=await fetch(SUPABASE_URL+"/rest/v1/orders?id=eq."+id,{method:"PATCH",headers:sbHeaders({Prefer:"return=minimal"}),
+    body:JSON.stringify({items:itemsWithMeta(o,{courier:courier,tracking_number:tracking})})});
+  }
+  if(!r.ok)throw new Error("HTTP "+r.status);
+  toast("ট্র্যাকিং সেভ হয়েছে ✓ ক্রেতা 'আমার অর্ডার'-এ দেখতে পারবে");loadAdminOrders();
+ }catch(e){toast("ট্র্যাকিং সেভ করা যায়নি")}
+}
+function bdWaNumber(phone){
+ let d=String(phone||"").replace(/\D/g,"");
+ if(d.startsWith("880"))return d;
+ if(d.startsWith("0"))return "88"+d;
+ if(d.length===10&&d.startsWith("1"))return "880"+d;
+ return d;
+}
+function waConfirmLink(o){
+ const items=orderItems(o).map(i=>i.name+" ("+i.code+") সাইজ "+i.size+" × "+i.qty).join("\n");
+ const msg="আসসালামু আলাইকুম "+(o.customer_name||"")+", তাইয়েবা বুটিক থেকে আপনার অর্ডারটি নিশ্চিত করা হলো।\n"+items+
+  "\nমোট: "+money(o.total)+" ("+payBn(o.payment_method||"cod")+")"+
+  "\nঅবস্থা: "+statusBn(o.status||"pending")+
+  (orderTracking(o)?"\nকুরিয়ার: "+(orderCourier(o)||"")+" · ট্র্যাকিং নম্বর: "+orderTracking(o)+(trackingUrl(o)?"\nট্র্যাক করুন: "+trackingUrl(o):""):"")+
+  "\nধন্যবাদ, তাইয়েবা বুটিক।";
+ return "https://wa.me/"+bdWaNumber(o.phone)+"?text="+encodeURIComponent(msg);
+}
+async function waConfirm(id){
+ try{
+  const rows=await fetchAdminOrders();const o=rows.find(x=>x.id===id);
+  if(!o||!o.phone){toast("ক্রেতার ফোন নম্বর পাওয়া যায়নি");return}
+  window.open(waConfirmLink(o),"_blank");
+ }catch(e){toast("অর্ডার লোড করা যায়নি")}
 }
 
 // premium-zoom: magnifier lens (desktop) + pinch / double-tap / press-hold (touch) on detail photo
