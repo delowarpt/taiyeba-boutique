@@ -530,17 +530,39 @@ img.logo-img-sm{height:46px;width:auto;display:block;flex:none}
  .offer{padding:0 14px}.offer-in{padding:26px 16px}
  .wa-in{padding:44px 20px}
 }
+
+/* ===== Hamburger menu + left drawer ===== */
+.hleft{display:flex;align-items:center;gap:16px;justify-self:start;min-width:0}
+.hamburger{width:44px;height:44px;flex:none;border-radius:50%;border:1px solid rgba(212,175,55,.75);background:linear-gradient(145deg,#fff,#fde8ee);color:#5c1226;font-size:21px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(92,18,38,.12);transition:.25s}
+.hamburger:hover{background:#5c1226;color:#ffe9b8;transform:translateY(-1px)}
+.menu-overlay{position:fixed;inset:0;background:rgba(43,6,18,.52);backdrop-filter:blur(3px);z-index:80;opacity:0;pointer-events:none;transition:opacity .35s}
+.menu-overlay.open{opacity:1;pointer-events:auto}
+.menu-drawer{position:fixed;top:0;left:0;height:100dvh;width:min(320px,86vw);background:linear-gradient(180deg,#fffaf4,#fdf1e7);z-index:90;transform:translateX(-105%);transition:transform .42s cubic-bezier(.2,.8,.25,1);box-shadow:24px 0 60px rgba(43,6,18,.28);display:flex;flex-direction:column;overflow-y:auto}
+.menu-drawer.open{transform:none}
+.menu-head{background:linear-gradient(120deg,#3d0a1a,#7a1a38);color:#ffe9b8;padding:22px 20px 18px;display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.menu-head b{font-family:'Playfair Display',Georgia,serif;font-size:21px;letter-spacing:2px;display:block}
+.menu-head span{font-size:12.5px;color:#f3d9c8}
+.menu-close{width:36px;height:36px;flex:none;border-radius:50%;border:1px solid rgba(255,233,184,.6);background:transparent;color:#ffe9b8;font-size:16px;cursor:pointer}
+.menu-list{padding:12px 12px 20px;display:flex;flex-direction:column;gap:2px}
+.menu-list button{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:none;border:none;font:inherit;font-size:15.5px;font-weight:600;color:#5c1226;padding:13px 14px;border-radius:12px;cursor:pointer;transition:.2s}
+.menu-list button:hover,.menu-list button:active{background:#fde8ee;transform:translateX(4px)}
+.menu-list .mi{width:30px;height:30px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#fff;border:1px solid rgba(212,175,55,.65);color:#a4133c;font-size:14px}
+.menu-sep{height:1px;background:rgba(212,175,55,.45);margin:8px 14px}
+@media(max-width:640px){.hleft{gap:8px}.hamburger{width:40px;height:40px;font-size:19px}}
 </style>
 </head>
 <body>
 <div class="announce"><div class="marquee"><span>✦ সারা বাংলাদেশে ক্যাশ অন ডেলিভারি</span><span>✦ হোম ডেলিভারি</span><span>✦ নতুন কালেকশন এসেছে</span><span>✦ প্রিমিয়াম কোয়ালিটি, সৎ দাম</span><span>✦ সারা বাংলাদেশে ক্যাশ অন ডেলিভারি</span><span>✦ হোম ডেলিভারি</span><span>✦ নতুন কালেকশন এসেছে</span><span>✦ প্রিমিয়াম কোয়ালিটি, সৎ দাম</span></div></div>
 <header id="siteHeader">
+  <div class="hleft">
+  <button class="hamburger" onclick="openMenu()" aria-label="মেনু খুলুন" title="মেনু">☰</button>
   <nav class="hnav">
     <button onclick="pickCat('Saree')">শাড়ি</button>
     <button onclick="pickCat('Three-Piece')">থ্রি-পিস</button>
     <button onclick="pickCat('Two-Piece')">দুই-পিস</button>
     <button onclick="pickCat('Burqa')">বোরকা</button>
   </nav>
+  </div>
   <button class="brand" onclick="goHome()" aria-label="তাইয়েবা বুটিক হোম">
     <span class="logo-anim"><img class="logo-img js-logo" alt="তাইয়েবা বুটিক"><span class="logo-name">TAIYEBA</span><span class="logo-sub">BOUTIQUE</span></span>
   </button>
@@ -549,6 +571,27 @@ img.logo-img-sm{height:46px;width:auto;display:block;flex:none}
     <button class="iconbtn" onclick="openCart()">ব্যাগ (<span id="cartCount">০</span>)</button>
   </div>
 </header>
+<div class="menu-overlay" id="menuOverlay" onclick="closeMenu()"></div>
+<aside class="menu-drawer" id="menuDrawer" aria-label="মেনু">
+  <div class="menu-head"><div><b>TAIYEBA</b><span>তাইয়েবা বুটিক — মেনু</span></div><button class="menu-close" onclick="closeMenu()" aria-label="মেনু বন্ধ করুন">✕</button></div>
+  <nav class="menu-list">
+    <button onclick="menuGo('home')"><span class="mi">⌂</span>হোম</button>
+    <div class="menu-sep"></div>
+    <button onclick="menuGo('Saree')"><span class="mi">✦</span>শাড়ি</button>
+    <button onclick="menuGo('Three-Piece')"><span class="mi">✦</span>থ্রি-পিস</button>
+    <button onclick="menuGo('Two-Piece')"><span class="mi">✦</span>দুই-পিস</button>
+    <button onclick="menuGo('Burqa')"><span class="mi">✦</span>বোরকা</button>
+    <button onclick="menuGo('all')"><span class="mi">❀</span>সব পণ্য</button>
+    <div class="menu-sep"></div>
+    <button onclick="menuGo('offer')"><span class="mi">%</span>অফার</button>
+    <button onclick="menuGo('delivery')"><span class="mi">⌂</span>ডেলিভারি তথ্য</button>
+    <button onclick="menuGo('size')"><span class="mi">↔</span>সাইজ গাইড</button>
+    <button onclick="menuGo('faq')"><span class="mi">?</span>সাধারণ প্রশ্ন</button>
+    <div class="menu-sep"></div>
+    <button onclick="menuGo('account')"><span class="mi">☺</span>অ্যাকাউন্ট</button>
+    <button onclick="menuGo('bag')"><span class="mi">👜</span>ব্যাগ</button>
+  </nav>
+</aside>
 
 <section class="hero">
   <div class="hero-copy">
@@ -562,7 +605,7 @@ img.logo-img-sm{height:46px;width:auto;display:block;flex:none}
 </section>
 
 
-<section class="offer reveal">
+<section class="offer reveal" id="offerSec">
   <div class="offer-in">
     <span class="offer-badge">বিশেষ অফার</span>
     <h2>বিশেষ অফার শীঘ্রই আসছে</h2>
@@ -634,7 +677,7 @@ img.logo-img-sm{height:46px;width:auto;display:block;flex:none}
 </section>
 
 
-<section class="info-sec reveal">
+<section class="info-sec reveal" id="deliverySec">
   <div class="sec-head"><div class="eyebrow">ডেলিভারি ও রিটার্ন</div><h2>ডেলিভারি ও রিটার্নের তথ্য</h2><div class="rule"></div></div>
   <div class="info-grid">
     <div class="info-card"><h3>ডেলিভারি চার্জ</h3><ul><li>ঢাকার ভিতরে: ৳৬০</li><li>ঢাকার বাইরে: ৳১২০</li><li>সারা বাংলাদেশে হোম ডেলিভারি</li></ul></div>
@@ -644,7 +687,7 @@ img.logo-img-sm{height:46px;width:auto;display:block;flex:none}
   </div>
 </section>
 
-<section class="info-sec reveal">
+<section class="info-sec reveal" id="sizeSec">
   <div class="sec-head"><div class="eyebrow">সাইজ গাইড</div><h2>সাইজ বুঝে নিন</h2><div class="rule"></div></div>
   <div class="size-wrap"><table class="size">
     <tr><th>সাইজ</th><th>বুক (ইঞ্চি)</th><th>কামিজের লম্বা (ইঞ্চি)</th><th>কার জন্য</th></tr>
@@ -658,7 +701,7 @@ img.logo-img-sm{height:46px;width:auto;display:block;flex:none}
   <p style="text-align:center;margin-top:14px;color:#8a6a72;font-size:13.5px">সাইজ নিয়ে সন্দেহ হলে অর্ডারের আগে আমাদের জিজ্ঞেস করুন।</p>
 </section>
 
-<section class="info-sec reveal">
+<section class="info-sec reveal" id="faqSec">
   <div class="sec-head"><div class="eyebrow">সাধারণ প্রশ্ন</div><h2>যা জানতে চান</h2><div class="rule"></div></div>
   <div class="faq">
     <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">কিভাবে অর্ডার করবো?<span class="plus">+</span></button><div class="faq-a">পছন্দের পণ্যে চাপ দিন, সাইজ বেছে “এখনই অর্ডার করুন” বোতামে চাপ দিন। তারপর নাম, মোবাইল নম্বর ও ঠিকানা লিখে অর্ডার নিশ্চিত করুন। আমরা ফোন করে নিশ্চিত করবো।</div></div>
@@ -775,7 +818,11 @@ function render(){cats();const q=$("q").value.trim().toLowerCase();
  if(sv==="high")list=[...list].sort((a,b)=>b.price-a.price);
  $("secTitle").textContent=(cat==="All"?"সব পণ্য":catLabel(cat))+" ("+bnNum(list.length)+")";
  $("grid").innerHTML=list.map(card).join("");$("empty").style.display=list.length?"none":"block";if(window.observeReveal)observeReveal()}
-function goHome(){cat="All";$("q").value="";if($("sortSel"))$("sortSel").value="";if($("priceSel"))$("priceSel").value="";if(window.closeViewer)closeViewer();closeSheet("detailSheet");closeSheet("cartSheet");closeSheet("accountSheet");render();window.scrollTo({top:0,behavior:"smooth"})}
+function openMenu(){$("menuDrawer").classList.add("open");$("menuOverlay").classList.add("open");document.body.style.overflow="hidden"}
+function closeMenu(){var d=$("menuDrawer"),o=$("menuOverlay");if(d)d.classList.remove("open");if(o)o.classList.remove("open");document.body.style.overflow=""}
+document.addEventListener("keydown",function(e){if(e.key==="Escape")closeMenu()});
+function menuGo(a){closeMenu();setTimeout(function(){if(a==="home")goHome();else if(a==="all"){cat="All";render();document.getElementById("shop").scrollIntoView({behavior:"smooth"})}else if(a==="account")openAccount();else if(a==="bag")openCart();else if(a==="offer"||a==="delivery"||a==="size"||a==="faq"){var el=document.getElementById(a+"Sec");if(el)el.scrollIntoView({behavior:"smooth"})}else pickCat(a)},60)}
+function goHome(){closeMenu();cat="All";$("q").value="";if($("sortSel"))$("sortSel").value="";if($("priceSel"))$("priceSel").value="";if(window.closeViewer)closeViewer();closeSheet("detailSheet");closeSheet("cartSheet");closeSheet("accountSheet");render();window.scrollTo({top:0,behavior:"smooth"})}
 function closeSheet(id){$(id).classList.remove("open");document.body.style.overflow=""}
 function openSheet(id){$(id).classList.add("open");document.body.style.overflow="hidden";$(id).scrollTop=0}
 function openDetail(id){cur=P.find(p=>p.id===id);curSize=cur.size.split(" / ")[0];
