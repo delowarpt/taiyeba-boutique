@@ -916,6 +916,14 @@ footer button,footer .fline{white-space:normal;overflow-wrap:break-word;max-widt
  #faqBtn,#waChat,#installBtn,#backTop{width:40px!important;height:40px!important;min-width:40px!important;font-size:17px!important}
 }
 @media(max-width:380px){header .acctbtn{width:31px;height:31px;min-width:31px}}
+
+/* TOP-BAR-UP: category pills + sort/price bar near top, compact */
+.topsearch{margin:8px auto 2px!important;padding:8px 12px!important;border-radius:16px}
+.topsearch .shopbar{margin:0 0 6px!important;padding:2px!important}
+.topsearch .toolbar{margin:0!important;gap:6px 10px}
+.topsearch select{padding:6px 10px!important;font-size:13px}
+.topsearch .cats button{padding:5px 10px!important;font-size:13px}
+@media(max-width:640px){.topsearch{margin:6px 10px 2px!important;padding:8px 10px!important}.topsearch .toolgroup{flex:1 1 100%}}
 </style>
 </head>
 <body>
@@ -968,23 +976,7 @@ footer button,footer .fline{white-space:normal;overflow-wrap:break-word;max-widt
 </aside>
 
 <h1 class="visually-hidden">তাইয়েবা বুটিক — শাড়ি, থ্রি-পিস, দুই-পিস ও বোরকার অনলাইন দোকান</h1>
-<section class="offer reveal" id="offerSec">
-  <div class="offer-in" id="offerIn">
-    <span class="offer-badge">বিশেষ অফার</span>
-    <h2>বিশেষ অফার শীঘ্রই আসছে</h2>
-    <p>ঈদ ও বিশেষ দিনে আকর্ষণীয় অফার আসবে ইনশাআল্লাহ। ততদিন আমাদের নতুন কালেকশন দেখে নিন।</p>
-    <button class="btn-gold" onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'})">পণ্য দেখুন</button>
-  </div>
-</section>
-<section class="section reveal">
-  <div class="sec-head">
-    <div class="eyebrow">ক্যাটাগরি</div>
-    <h2>আপনার স্টাইল বেছে নিন</h2>
-    <div class="rule"></div>
-  </div>
-  <div class="tiles" id="tiles"></div>
-</section>
-  <div class="topsearch" id="topSearch">
+<div class="topsearch" id="topSearch">
   <div class="shopbar">
     <nav class="cats" id="cats"></nav>
   </div>
@@ -1004,7 +996,22 @@ footer button,footer .fline{white-space:normal;overflow-wrap:break-word;max-widt
       </select></div>
     </div>
   </div>
-
+<section class="offer reveal" id="offerSec">
+  <div class="offer-in" id="offerIn">
+    <span class="offer-badge">বিশেষ অফার</span>
+    <h2>বিশেষ অফার শীঘ্রই আসছে</h2>
+    <p>ঈদ ও বিশেষ দিনে আকর্ষণীয় অফার আসবে ইনশাআল্লাহ। ততদিন আমাদের নতুন কালেকশন দেখে নিন।</p>
+    <button class="btn-gold" onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'})">পণ্য দেখুন</button>
+  </div>
+</section>
+<section class="section reveal">
+  <div class="sec-head">
+    <div class="eyebrow">ক্যাটাগরি</div>
+    <h2>আপনার স্টাইল বেছে নিন</h2>
+    <div class="rule"></div>
+  </div>
+  <div class="tiles" id="tiles"></div>
+</section>
 <section class="section" id="shop" style="padding-top:10px;padding-bottom:0">
   <div class="sec-head" style="margin-bottom:6px">
     <div class="eyebrow">কালেকশন</div>
