@@ -519,6 +519,23 @@ html[data-theme="dark"] .payopt.on{background:#2a1a28}
 html[data-theme="dark"] .comparebtn{color:#ffd9a8}
 html[data-theme="dark"] .brand img.logo-img,html[data-theme="dark"] img.logo-img-sm{background:#fff;border-radius:12px;padding:2px}
 @media(max-width:640px){.langbtn,.themebtn{padding:6px 8px!important;font-size:11px}}
+
+/* Small icon-only floating buttons (screenshot fix) */
+#faqBtn,#waChat,#installBtn{position:fixed;right:12px;left:auto;width:48px;height:48px;min-width:48px;padding:0;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:21px;line-height:1;z-index:85}
+#faqBtn{bottom:calc(14px + env(safe-area-inset-bottom))}
+#waChat{bottom:calc(70px + env(safe-area-inset-bottom));z-index:84}
+#installBtn{bottom:calc(126px + env(safe-area-inset-bottom));z-index:84;display:none}
+#backTop{right:12px;bottom:calc(182px + env(safe-area-inset-bottom));width:48px;height:48px;z-index:83}
+#faqChat{right:12px;bottom:calc(70px + env(safe-area-inset-bottom))}
+@media(max-width:640px){
+ header{grid-template-columns:auto minmax(0,1fr) auto;padding:8px 8px;column-gap:4px}
+ header .brand{width:124px;min-width:0}
+ header .brand .logo-anim{width:124px}
+ header .hright{gap:1px;flex:none}
+ header .iconbtn{padding:7px 3px;font-size:11px}
+ header .cartbtn{width:40px;height:40px;flex:none}
+ #faqBtn,#waChat,#installBtn,#backTop{width:46px;height:46px;min-width:46px;right:10px;font-size:20px}
+}
 </style>
 
 <style>
@@ -908,13 +925,13 @@ html[data-theme="dark"] header .cartbtn:hover{background:#ffe9b8;color:#5c1226}
   <div class="vbar"><button onclick="closeViewer()">✕ বন্ধ</button><span id="zoomPct">100%</span><div class="spacer"></div><button onclick="zoomStep(-0.5)">−</button><button onclick="zoomStep(0.5)">+</button></div>
   <div class="stage" id="stage"><div class="img" id="viewerImg">T</div></div>
 </div>
-<button id="waChat" onclick="openLiveChat()">💬 লাইভ চ্যাট</button>
-<button id="installBtn" onclick="installApp()">📱 অ্যাপ ইনস্টল করুন</button>
+<button id="waChat" onclick="openLiveChat()" aria-label="লাইভ চ্যাট" title="লাইভ চ্যাট">💬</button>
+<button id="installBtn" onclick="installApp()" aria-label="অ্যাপ ইনস্টল করুন" title="অ্যাপ ইনস্টল করুন">📱</button>
 <div id="invoicePrint"></div>
 <div id="labelPrint"></div>
 <div id="catalogPrint"></div>
 <div id="qrPrint"></div>
-<button id="faqBtn" onclick="toggleFaqChat()" aria-label="প্রশ্ন করুন">💬 প্রশ্ন করুন</button>
+<button id="faqBtn" onclick="toggleFaqChat()" aria-label="প্রশ্ন করুন" title="প্রশ্ন করুন">❓</button>
 <div id="faqChat" role="dialog" aria-label="সাধারণ প্রশ্নের চ্যাট">
  <div class="faq-head"><b>তাইয়েবা বুটিক — সাহায্য</b><button onclick="toggleFaqChat(false)" aria-label="বন্ধ করুন">✕</button></div>
  <div id="faqMsgs"></div>
@@ -2387,7 +2404,7 @@ async function saveSettings(ev){ev.preventDefault();let u=$("fbUrl").value.trim(
 
 /* ===== ইনভয়েস, সাপ্লায়ার, লাইভ চ্যাট, PWA ===== */
 function whatsappNumber(){try{return localStorage.getItem("tb_wa_number")||""}catch(e){return ""}}
-function applyWaChat(){const b=$("waChat");if(!b)return;b.textContent=whatsappNumber()?"💬 লাইভ চ্যাট":"💬 লাইভ চ্যাট শীঘ্রই";}
+function applyWaChat(){const b=$("waChat");if(!b)return;b.textContent="💬";b.title=whatsappNumber()?"লাইভ চ্যাট":"লাইভ চ্যাট শীঘ্রই";b.setAttribute("aria-label",b.title);}
 function openLiveChat(){const n=whatsappNumber();if(!n){toast("হোয়াটসঅ্যাপ নম্বর শীঘ্রই আসছে");return}
  window.open("https://wa.me/"+bdWaNumber(n)+"?text="+encodeURIComponent("আসসালামু আলাইকুম, তাইয়েবা বুটিক থেকে একটি পণ্য সম্পর্কে জানতে চাই।"),"_blank","noopener");}
 function invoiceHtml(o){const items=orderItems(o);
@@ -2446,7 +2463,7 @@ async function deletePurchase(i){const x=(window._purchases||[])[i];if(!x)return
  else{saveLocalPurchases(localPurchases().filter(z=>String(z.id)!==String(x.id)))}
  toast("মুছে ফেলা হয়েছে");await renderAdminSuppliers();}
 let deferredInstall=null;
-window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();deferredInstall=e;const b=$("installBtn");if(b)b.style.display="block";});
+window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();deferredInstall=e;const b=$("installBtn");if(b)b.style.display="flex";});
 async function installApp(){if(!deferredInstall){toast("ব্রাউজারের মেনু থেকে 'হোম স্ক্রিনে যোগ করুন' চাপুন");return}
  deferredInstall.prompt();try{await deferredInstall.userChoice}catch(e){}deferredInstall=null;const b=$("installBtn");if(b)b.style.display="none";}
 if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});}
