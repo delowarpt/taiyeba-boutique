@@ -694,6 +694,11 @@ html[data-theme="dark"] header .cartbtn:hover{background:#ffe9b8;color:#5c1226}
  header .cartbtn{width:36px;height:36px;min-width:36px}
  header .cartbtn #cartCount{right:-1px}
 }
+/* Product card add-to-bag icon only */
+.card .quickadd{left:auto;right:12px;bottom:12px;width:48px;height:48px;padding:0;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:#ffe9b8}
+.card .quickadd svg{width:25px;height:25px;display:block;pointer-events:none}
+.card .quickadd:active{transform:scale(.94)}
+@media(max-width:640px){.card .quickadd{right:10px;bottom:10px;width:46px;height:46px}.card .quickadd svg{width:24px;height:24px}}
 </style>
 </head>
 <body>
@@ -1039,7 +1044,7 @@ function cats(){const names=["All","Saree","Three-Piece","Two-Piece","Burqa"];
  $("cats").innerHTML=names.map(n=>{const c=n==="All"?P.length:P.filter(p=>p.cat===n).length;
  return `<button class="${cat===n?'on':''}" onclick="cat='${n}';render()">${catLabel(n)} (${bnNum(c)})</button>`}).join("")}
 function card(p){const out=p.stock!==undefined&&p.stock!==null&&+p.stock<=0;return `<article class="card reveal" onclick="openDetail(${p.id})">
- <div class="ph" style="background:linear-gradient(150deg,${p.c1},${p.c2});${out?'filter:grayscale(1);opacity:.75':''}">${p.sample===false?'':'<span class="badge">নমুনা</span>'}<span class="cod">${out?'স্টকে নাই':'ক্যাশ অন ডেলিভারি'}</span>${p.img?`<img src="${p.img}" alt="${esc(p.name)}" loading="lazy" onerror="this.remove()">`:p.name[0]}${out?'':`<button class="quickadd" onclick="event.stopPropagation();quickAdd(${p.id})">ব্যাগে যোগ করুন</button>`}</div>
+ <div class="ph" style="background:linear-gradient(150deg,${p.c1},${p.c2});${out?'filter:grayscale(1);opacity:.75':''}">${p.sample===false?'':'<span class="badge">নমুনা</span>'}<span class="cod">${out?'স্টকে নাই':'ক্যাশ অন ডেলিভারি'}</span>${p.img?`<img src="${p.img}" alt="${esc(p.name)}" loading="lazy" onerror="this.remove()">`:p.name[0]}${out?'':`<button class="quickadd" onclick="event.stopPropagation();quickAdd(${p.id})" aria-label="ব্যাগে যোগ করুন" title="ব্যাগে যোগ করুন"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5.5 8h13l-1.1 11.2a2 2 0 0 1-2 1.8H8.6a2 2 0 0 1-2-1.8L5.5 8Z"/><path d="M9 10V6.5a3 3 0 0 1 6 0V10"/><path d="M12 12.5v5M9.5 15h5"/></svg></button>`}</div>
  <div class="info"><h3>${p.name}</h3><div class="fabric">${catLabel(p.cat)} · কাপড়: ${p.fabric} · ${p.quality}</div>
  <span class="price">${money(p.price)}</span>${p.old?`<span class="old">${money(p.old)}</span>`:""}${p.stock!==undefined&&p.stock!==null&&+p.stock<=0?'<div style="color:#b3261e;font-weight:700;font-size:13px">স্টকে নাই</div>':""}
  <div class="code">${p.code}</div><button class="comparebtn" data-compare-id="${p.id}" onclick="event.stopPropagation();toggleCompare(${p.id})">⚖️ তুলনা করুন</button></div></article>`}
