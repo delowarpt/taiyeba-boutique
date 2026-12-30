@@ -669,6 +669,31 @@ header .cartbtn #cartCount{position:absolute;top:-6px;right:-6px;min-width:20px;
 html[data-theme="dark"] header .cartbtn{background:linear-gradient(145deg,#3d0a1a,#5c1226);color:#ffe9b8}
 html[data-theme="dark"] header .cartbtn:hover{background:#ffe9b8;color:#5c1226}
 @media(max-width:640px){header .cartbtn{width:40px;height:40px}header .cartbtn svg{width:21px;height:21px}}
+/* Header right crowding fix (mobile): round small EN/moon, compact account, badge inside edge */
+@media(max-width:640px){
+ header{grid-template-columns:44px minmax(0,1fr) auto;column-gap:4px;padding:8px 12px 8px 8px;box-sizing:border-box}
+ header .brand,header .brand .logo-anim{width:min(118px,32vw)}
+ header .brand .logo-anim img{height:40px}
+ header .brand .logo-name{font-size:14px}
+ header .hright{gap:3px;align-items:center;padding-right:2px;box-sizing:border-box}
+ header .langbtn,header .themebtn{width:34px;height:34px;min-width:34px;padding:0!important;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;flex:none;box-sizing:border-box;line-height:1}
+ header .langbtn{font-size:10.5px;font-weight:700;letter-spacing:.2px}
+ header .themebtn{font-size:14px}
+ header #acctBtn{font-size:11px;padding:6px 2px;letter-spacing:0;line-height:1.15}
+ header .cartbtn{width:38px;height:38px;min-width:38px;margin-right:2px;flex:none;box-sizing:border-box}
+ header .cartbtn svg{width:20px;height:20px}
+ header .cartbtn #cartCount{top:-4px;right:-2px;min-width:17px;height:17px;padding:0 4px;border-width:1.5px;font-size:10px}
+}
+@media(max-width:380px){
+ header{padding-right:10px;column-gap:3px}
+ header .brand,header .brand .logo-anim{width:min(104px,29vw)}
+ header .langbtn,header .themebtn{width:31px;height:31px;min-width:31px}
+ header .langbtn{font-size:10px}
+ header .themebtn{font-size:13px}
+ header #acctBtn{font-size:10.5px;padding:5px 1px}
+ header .cartbtn{width:36px;height:36px;min-width:36px}
+ header .cartbtn #cartCount{right:-1px}
+}
 </style>
 </head>
 <body>
