@@ -1445,6 +1445,8 @@ async function loadAdminOrders(){
     <button class="btn plain" style="margin:0" onclick="saveCourier(${o.id})">ট্র্যাকিং সেভ করুন</button>
     <button class="btn wa" style="margin:0" onclick="waConfirm(${o.id})">💬 হোয়াটসঅ্যাপে নিশ্চিত করুন</button>
     <button class="btn plain" style="margin:0" onclick="printInvoice(${o.id})">🖨️ ইনভয়েস প্রিন্ট</button>
+    <button class="btn plain" style="margin:0" onclick="smsOrder(${o.id})">📩 SMS পাঠান</button>
+    <span style="font-size:13px;color:#8a7f72">${esc(smsStatusText(o.id))}</span>
    </div>${trackingHtml(o)}</div>`}).join("");
  }catch(e){box.innerHTML='<p class="empty">অর্ডার লোড করা যায়নি। অ্যাডমিন অনুমতি এখনো সেট করা হয়নি।</p>'}
 }
@@ -2063,6 +2065,10 @@ async function loadFacebookSetting(){
   if(r.ok){const rows=await r.json();if(rows&&rows[0]&&rows[0].value){try{localStorage.setItem("tb_fb_url",rows[0].value)}catch(e){}}}}catch(e){}
  try{const r2=await fetch(SUPABASE_URL+"/rest/v1/settings?select=*&key=eq.whatsapp_number",{headers:sbHeaders()});if(r2.ok){const rows2=await r2.json();if(rows2&&rows2[0]&&rows2[0].value)try{localStorage.setItem("tb_wa_number",rows2[0].value)}catch(e){}}}catch(e){}
  try{const r3=await fetch(SUPABASE_URL+"/rest/v1/settings?select=*&key=eq.staff_emails",{headers:sbHeaders()});if(r3.ok){const rows3=await r3.json();if(rows3&&rows3[0]&&rows3[0].value)try{localStorage.setItem("tb_staff_emails",rows3[0].value)}catch(e){}}}catch(e){}
+ try{const r4=await fetch(SUPABASE_URL+"/rest/v1/settings?select=*&key=eq.sms_config",{headers:sbHeaders()});
+  if(r4.ok){const rows4=await r4.json();if(rows4&&rows4[0]&&rows4[0].value){
+   const cur=smsConfig();const inc=JSON.parse(rows4[0].value);
+   try{localStorage.setItem("tb_sms_config",JSON.stringify(Object.assign({},cur,inc)))}catch(e){}}}}catch(e){}
  applyFacebook();applyWaChat();}
 function renderAdminSettings(){
  $("adminBody").innerHTML=`<h3>সেটিংস</h3>
@@ -2073,11 +2079,26 @@ function renderAdminSettings(){
   <label>কর্মচারীর ইমেইল (এক লাইনে একটি করে — তারা শুধু অর্ডার দেখবে)</label>
   <textarea id="staffEmails" rows="3" placeholder="staff@example.com">${esc(staffEmails().join("\n"))}</textarea>
   <p style="color:#8a7f72;font-size:13px">কর্মচারীকে আগে এই ইমেইল দিয়ে সাইটে অ্যাকাউন্ট খুলতে হবে। নোট: এই বাধা ওয়েবসাইটের পর্দায়; ডেটাবেসের অনুমতি এখনো মালিকের — কর্মচারীর অর্ডার দেখা/বদল ডেটাবেসে চালু করতে আলাদা অনুমতি লাগবে।</p>
+  <h3 style="margin-top:20px">📩 SMS সার্ভিস <span style="color:#b3261e">(এখন বন্ধ)</span></h3>
+  <p style="color:#8a7f72;font-size:13px">SMS সার্ভিসের অ্যাকাউন্ট খুলে API key ও Sender ID বসালে অর্ডার নিশ্চিতকরণের SMS চালু হবে। এখন কোনো SMS পাঠানো হয় না। API key নিরাপত্তার জন্য শুধু এই ডিভাইসে থাকে, সার্ভারে যায় না।</p>
+  <label>SMS প্রোভাইডার (কোম্পানির নাম)</label>
+  <input id="smsProvider" placeholder="যেমন: আপনার SMS কোম্পানির নাম" value="${esc(smsConfig().provider)}">
+  <label>API key</label>
+  <input id="smsApiKey" type="password" placeholder="সার্ভিস থেকে পাওয়া API key" value="${esc(smsConfig().apiKey)}" autocomplete="off">
+  <label>Sender ID</label>
+  <input id="smsSender" placeholder="যেমন: TaiyebaBD" value="${esc(smsConfig().sender)}">
+  <label>SMS লেখা (টেমপ্লেট) — {name} {order} {total} নিজে বসবে</label>
+  <textarea id="smsTemplate" rows="3">${esc(smsConfig().template)}</textarea>
   <label>ফেসবুক পেজের লিংক</label>
   <input id="fbUrl" type="url" placeholder="https://www.facebook.com/..." value="${esc(facebookUrl())}">
   <button class="btn gold" type="submit">সেভ করুন</button></form>
  <p style="color:#8a7f72;font-size:14px;margin-top:14px">নিজের ডোমেইন (taiyebaboutique.com) এখনো কেনা হয়নি — কিনলে সাইটে জুড়ে দেওয়া যাবে।</p>`;}
 async function saveSettings(ev){ev.preventDefault();let u=$("fbUrl").value.trim();
+ const smsCfg={provider:($("smsProvider")?$("smsProvider").value.trim():""),apiKey:($("smsApiKey")?$("smsApiKey").value.trim():""),
+  sender:($("smsSender")?$("smsSender").value.trim():""),template:($("smsTemplate")?$("smsTemplate").value.trim():"")||SMS_DEFAULT_TEMPLATE};
+ try{localStorage.setItem("tb_sms_config",JSON.stringify(smsCfg))}catch(e){}
+ try{await fetch(SUPABASE_URL+"/rest/v1/settings",{method:"POST",headers:sbHeaders({Prefer:"resolution=merge-duplicates,return=minimal"}),
+  body:JSON.stringify({key:"sms_config",value:JSON.stringify({provider:smsCfg.provider,sender:smsCfg.sender,template:smsCfg.template})})})}catch(e){}
  const staffList=($("staffEmails")?$("staffEmails").value:"").split(/[\n,;]+/).map(x=>x.trim().toLowerCase()).filter(x=>validEmail(x));
  try{localStorage.setItem("tb_staff_emails",JSON.stringify(staffList))}catch(e){}
  try{await fetch(SUPABASE_URL+"/rest/v1/settings",{method:"POST",headers:sbHeaders({Prefer:"resolution=merge-duplicates,return=minimal"}),body:JSON.stringify({key:"staff_emails",value:JSON.stringify(staffList)})})}catch(e){}
@@ -2452,6 +2473,30 @@ async function decideReturn(i,decision){
 function waReturn(i){const x=(window._returns||[])[i];if(!x)return;
  const msg="আসসালামু আলাইকুম! তাইয়েবা বুটিক থেকে আপনার রিটার্ন আবেদন ("+x.product+") সম্পর্কে জানাচ্ছি: "+returnStatusBn(x.status)+"।";
  window.open("https://wa.me/"+bdWaNumber(x.phone)+"?text="+encodeURIComponent(msg),"_blank","noopener")}
+
+
+/* ===== SMS কাঠামো (সার্ভিস বসালে চালু হবে, এখন বন্ধ) ===== */
+const SMS_DEFAULT_TEMPLATE="আসসালামু আলাইকুম {name}, তাইয়েবা বুটিকে আপনার অর্ডার #{order} নিশ্চিত হয়েছে। মোট {total}। ধন্যবাদ!";
+function smsConfig(){try{const c=JSON.parse(localStorage.getItem("tb_sms_config")||"{}");
+ return {provider:c.provider||"",apiKey:c.apiKey||"",sender:c.sender||"",template:c.template||SMS_DEFAULT_TEMPLATE}}catch(e){
+ return {provider:"",apiKey:"",sender:"",template:SMS_DEFAULT_TEMPLATE}}}
+function smsReady(){const c=smsConfig();return !!(c.provider&&c.apiKey&&c.sender)}
+function smsStatusMap(){try{return JSON.parse(localStorage.getItem("tb_sms_status")||"{}")}catch(e){return{}}}
+function smsStatusText(orderId){
+ if(!smsReady())return "SMS বন্ধ — সার্ভিস বসালে চালু হবে";
+ const st=smsStatusMap()[orderId];return st?("SMS: "+st):"SMS পাঠানো হয়নি"}
+function smsText(o){return smsConfig().template
+ .replace(/\{name\}/g,o.customer_name||"").replace(/\{order\}/g,String(o.id))
+ .replace(/\{total\}/g,money(o.total)).replace(/\{shop\}/g,"তাইয়েবা বুটিক")}
+function smsOrder(id){
+ const o=(window._adminOrders||[]).find(x=>String(x.id)===String(id));
+ if(!o){toast("অর্ডার পাওয়া যায়নি");return}
+ if(!smsReady()){toast("SMS এখন বন্ধ। অ্যাডমিন সেটিংসে SMS সার্ভিসের API key ও Sender ID বসালে চালু হবে।");return}
+ /* সার্ভিসের আসল সংযোগ এখনো করা হয়নি — ভুল করে পাঠানো হয়েছে বলা হবে না */
+ const map=smsStatusMap();map[id]="প্রস্তুত, পাঠানো হয়নি (সার্ভিস সংযোগ বাকি)";
+ try{localStorage.setItem("tb_sms_status",JSON.stringify(map))}catch(e){}
+ toast("SMS প্রস্তুত: “"+smsText(o)+"” — সার্ভিস সংযোগ হলে পাঠানো যাবে, এখন পাঠানো হয়নি।");
+ loadAdminOrders()}
 
 /* ===== Editorial redesign helpers ===== */
 function pickCat(n){cat=n;render();document.getElementById('shop').scrollIntoView({behavior:'smooth'})}
