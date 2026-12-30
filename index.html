@@ -158,7 +158,7 @@ form input:focus,form textarea:focus,form select:focus{border-color:var(--gold)}
 .tabs button{flex:1;padding:13px;border:none;background:none;font:inherit;font-size:12px;letter-spacing:2px;text-transform:uppercase;font-weight:600;cursor:pointer;color:var(--mut);border-bottom:2px solid transparent}
 .tabs button.on{color:var(--ink);border-color:var(--gold)}
 .orderbox{border:1px solid var(--line);padding:14px;margin-top:10px;font-size:14px}
-.stars{color:#d4a017;font-size:18px;letter-spacing:2px}.reviewbox{border:1px solid #ecd9c8;border-radius:12px;padding:12px;margin-top:10px;background:#fffdf9}.couponrow{display:flex;gap:8px}.couponrow input{flex:1}.repgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}.repcard{border:1px solid #ecd9c8;background:#fff8f1;border-radius:14px;padding:14px}.repcard small{color:#8a7f72;font-weight:700}.repcard b{display:block;font-size:22px;color:#5c1226;margin-top:4px}.lowstock{color:#b3261e;font-weight:800}.stockrow{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid #f0e2d6}
+.flashcount{display:flex;gap:10px;justify-content:center;margin:16px 0;flex-wrap:wrap}.flashcount div{background:#3d0a1a;color:#ffe9b8;border:1px solid #d4af37;border-radius:14px;padding:10px 14px;min-width:74px}.flashcount b{display:block;font-size:26px}.flashcount small{font-size:12px}.areacheck{max-width:620px;margin:22px auto 0;background:#fff8f1;border:1px solid #ecd9c8;border-radius:16px;padding:18px;text-align:left}.refbox{border:1px dashed #d4af37;background:#fff8f1;border-radius:14px;padding:14px;margin:14px 0}.refbox code{font-size:18px;font-weight:800;color:#5c1226}.stars{color:#d4a017;font-size:18px;letter-spacing:2px}.reviewbox{border:1px solid #ecd9c8;border-radius:12px;padding:12px;margin-top:10px;background:#fffdf9}.couponrow{display:flex;gap:8px}.couponrow input{flex:1}.repgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}.repcard{border:1px solid #ecd9c8;background:#fff8f1;border-radius:14px;padding:14px}.repcard small{color:#8a7f72;font-weight:700}.repcard b{display:block;font-size:22px;color:#5c1226;margin-top:4px}.lowstock{color:#b3261e;font-weight:800}.stockrow{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid #f0e2d6}
 /* premium-zoom: magnifier lens on detail photo, simple hover on cards */
 .ph,.bigph{overflow:hidden}
 .ph img{transition:transform .5s cubic-bezier(.2,.6,.2,1);will-change:transform}
@@ -630,7 +630,7 @@ img.logo-img-sm{height:46px;width:auto;display:block;flex:none}
 
 
 <section class="offer reveal" id="offerSec">
-  <div class="offer-in">
+  <div class="offer-in" id="offerIn">
     <span class="offer-badge">বিশেষ অফার</span>
     <h2>বিশেষ অফার শীঘ্রই আসছে</h2>
     <p>ঈদ ও বিশেষ দিনে আকর্ষণীয় অফার আসবে ইনশাআল্লাহ। ততদিন আমাদের নতুন কালেকশন দেখে নিন।</p>
@@ -746,8 +746,15 @@ img.logo-img-sm{height:46px;width:auto;display:block;flex:none}
     <div class="info-card"><h3>রিটার্ন</h3><p>ডেলিভারির সময় পণ্যে কোনো ত্রুটি বা ভুল পণ্য পেলে ডেলিভারি ম্যানের সামনেই জানান। বিস্তারিত রিটার্ন নিয়ম আসল দোকান চালুর আগে ঠিক করে এখানে লেখা হবে।</p></div>
     <div class="info-card"><h3>অর্ডার নিশ্চিতকরণ</h3><p>অর্ডারের পর আমরা ফোন করে নিশ্চিত করবো। ফোন নম্বরটি ঠিকমতো লিখুন এবং ফোন খোলা রাখুন।</p></div>
   </div>
+<div class="areacheck">
+    <h3>🚚 আমার এলাকায় ডেলিভারি চার্জ কত?</h3>
+    <p style="color:#8a7f72;font-size:14px">আপনার এলাকা বা জেলার নাম লিখুন, চার্জ ও সময় জেনে নিন।</p>
+    <div class="couponrow"><input id="areaInput" list="areaList" placeholder="যেমন: মিরপুর / নারায়ণগঞ্জ / চট্টগ্রাম">
+    <button class="btn plain" style="margin:0;width:auto;padding:10px 18px" onclick="checkDeliveryArea()">যাচাই করুন</button></div>
+    <datalist id="areaList"></datalist>
+    <div id="areaResult" style="margin-top:10px;font-weight:700"></div>
+  </div>
 </section>
-
 <section class="info-sec reveal" id="sizeSec">
   <div class="sec-head"><div class="eyebrow">সাইজ গাইড</div><h2>সাইজ বুঝে নিন</h2><div class="rule"></div></div>
   <div class="size-wrap"><table class="size">
@@ -1083,6 +1090,11 @@ function renderProfile(){
   <button class="btn gold" type="submit">সেভ করুন</button>
  </form>
  <div class="pointsbox" id="pointsBox">⭐ আমার পয়েন্ট<br><b>লোড হচ্ছে......</b><br><small>প্রতি ১০০ টাকার ডেলিভারি হওয়া কেনাকাটায় ১ পয়েন্ট · ১ পয়েন্ট = ৳১ ছাড়</small></div>
+ <div class="refbox">🎁 <b>বন্ধুকে আনুন, দুজনেই লাভবান হোন</b><br>
+ আপনার রেফারেল কোড: <code id="myRefCode">${myReferralCode()}</code><br>
+ <small>বন্ধু এই কোডে অর্ডার করলে তিনি ছাড় পাবেন, ডেলিভারি হলে আপনি বোনাস পয়েন্ট পাবেন।</small><br>
+ <button class="btn plain" style="margin:8px 0 0" onclick="copyReferralLink()">🔗 রেফারেল লিংক কপি করুন</button>
+ <div id="refMsg" style="font-size:13px;margin-top:6px"></div></div>
  <h2 class="sec">আমার অর্ডার</h2><div id="myOrders"><p class="empty">অর্ডার লোড হচ্ছে......</p></div>
  ${isOwner()?'<button class="btn rose" onclick="openAdmin()">👑 অ্যাডমিন প্যানেল</button>':(isStaff()?'<button class="btn rose" onclick="openAdmin()">🧑‍💼 কর্মচারী প্যানেল (শুধু অর্ডার)</button>':"")}
  <button class="btn plain" onclick="doLogout()">লগআউট</button>
@@ -1107,7 +1119,7 @@ async function loadMyOrders(){
   const r=await fetch(SUPABASE_URL+"/rest/v1/orders?select=*&order=created_at.desc",{headers:sbHeaders()});
   if(r.status===401){box.innerHTML='<p class="empty">সেশন শেষ, আবার লগইন করুন</p>';return}
   const rows=await r.json().catch(()=>[]);
-  if(Array.isArray(rows)){myPointsBalance=pointsFromOrders(rows);const pb=$("pointsBox");
+  if(Array.isArray(rows)){myPointsBalance=pointsFromOrders(rows)+(await referralBonusPoints());const pb=$("pointsBox");
    if(pb)pb.innerHTML="⭐ আমার পয়েন্ট<br><b>"+bnNum(myPointsBalance)+" পয়েন্ট</b> = "+money(myPointsBalance)+" ছাড়<br><small>প্রতি ১০০ টাকার ডেলিভারি হওয়া কেনাকাটায় ১ পয়েন্ট · ১ পয়েন্ট = ৳১ ছাড় · ব্যাগে পয়েন্ট বসিয়ে ছাড় নিন</small>"}
   if(!Array.isArray(rows)||!rows.length){box.innerHTML='<p class="empty">এখনো কোনো অর্ডার নেই · No orders yet.</p>';return}
   box.innerHTML=rows.map(o=>{
@@ -1150,10 +1162,15 @@ function openCart(){
   ${session&&session.user?`<div class="couponrow"><input id="pointsInput" type="number" min="0" max="${myPointsBalance}" placeholder="আপনার পয়েন্ট: ${bnNum(myPointsBalance)}টি" value="${redeemPoints||""}"><button class="btn plain" style="margin:0;width:auto;padding:10px 18px" onclick="applyPoints()">প্রয়োগ করুন</button></div>
   <div style="font-size:13px;margin-top:4px;color:#8a7f72">আপনার পয়েন্ট: <b>${bnNum(myPointsBalance)}টি</b> · প্রতি ১০০ টাকার ডেলিভারি হওয়া কেনাকাটায় ১ পয়েন্ট জমে</div>`
   :`<div style="font-size:13px;color:#8a7f72">পয়েন্ট জমাতে ও ব্যবহার করতে <a href="#" onclick="closeSheet('cartSheet');openAccount();return false"><b>লগইন করুন</b></a></div>`}
+  <label style="display:block;font-size:13px;font-weight:600;margin:14px 0 4px">🎁 রেফারেল কোড (বন্ধুর কোড থাকলে)</label>
+  <div class="couponrow"><input id="refInput" placeholder="যেমন: TB-REF-ABC123" value="${esc(appliedReferral?appliedReferral.code:"")}"><button class="btn plain" style="margin:0;width:auto;padding:10px 18px" onclick="applyReferral()">প্রয়োগ করুন</button></div>
+  <div id="refCartMsg" style="font-size:13px;margin-top:4px">${appliedReferral?'<span style="color:#1d7a3a;font-weight:700">রেফারেল ছাড় প্রয়োগ হয়েছে: '+esc(appliedReferral.code)+'</span>':""}</div>
   <div class="line"><span>উপমোট</span><b>${money(sub)}</b></div>
+  ${discountBreakdown(sub).flash?`<div class="line"><span>⚡ ফ্ল্যাশ সেল ছাড় (${bnNum(flashSale().percent)}%)</span><b>−${money(discountBreakdown(sub).flash)}</b></div>`:""}
   ${discountBreakdown(sub).coupon?`<div class="line"><span>কুপন ছাড় (${esc(appliedCoupon.code)})</span><b>−${money(discountBreakdown(sub).coupon)}</b></div>`:""}
   ${discountBreakdown(sub).gift?`<div class="line"><span>গিফট কার্ড ছাড় (${esc(appliedGift.code)})</span><b>−${money(discountBreakdown(sub).gift)}</b></div>`:""}
   ${discountBreakdown(sub).points?`<div class="line"><span>পয়েন্ট ছাড় (${bnNum(discountBreakdown(sub).points)} পয়েন্ট)</span><b>−${money(discountBreakdown(sub).points)}</b></div>`:""}
+  ${discountBreakdown(sub).referral?`<div class="line"><span>রেফারেল ছাড় (${esc(appliedReferral.code)})</span><b>−${money(discountBreakdown(sub).referral)}</b></div>`:""}
   <div class="line"><span>ডেলিভারি চার্জ</span><b>${money(coArea)}</b></div>
   <div class="line"><span>মোট</span><b>${money(cartTotal())}</b></div>
   <button class="btn gold" onclick="openCheckout()">অর্ডার করতে এগিয়ে যান</button>
@@ -1162,7 +1179,7 @@ function openCart(){
 }
 
 /* 3-step checkout */
-let co={name:"",phone:"",email:"",address:"",trx:""};
+let co={name:"",phone:"",email:"",address:"",trx:"",areaName:""};
 function openCheckout(){if(!cart.length){toast("আপনার ব্যাগ খালি");return}
  coStep=1;
  const meta=session&&session.user?(session.user.user_metadata||{}):{};
@@ -1178,9 +1195,11 @@ function orderSummary(){
  const lines=cart.map(i=>{const p=P.find(x=>x.id===i.id);return p?`<div class="line"><span>${esc(p.name)}<br><small>${esc(p.code)} · সাইজ ${esc(i.size)} × ${bnNum(i.qty)}</small></span><b>${money(p.price*i.qty)}</b></div>`:""}).join("");
  const bd=discountBreakdown(sub);
  return lines+`<div class="line"><span>উপমোট</span><b>${money(sub)}</b></div>
+ ${bd.flash?`<div class="line"><span>⚡ ফ্ল্যাশ সেল ছাড়</span><b>−${money(bd.flash)}</b></div>`:""}
  ${bd.coupon?`<div class="line"><span>কুপন ছাড় (${esc(appliedCoupon.code)})</span><b>−${money(bd.coupon)}</b></div>`:""}
  ${bd.gift?`<div class="line"><span>গিফট কার্ড ছাড় (${esc(appliedGift.code)})</span><b>−${money(bd.gift)}</b></div>`:""}
  ${bd.points?`<div class="line"><span>পয়েন্ট ছাড় (${bnNum(bd.points)} পয়েন্ট)</span><b>−${money(bd.points)}</b></div>`:""}
+ ${bd.referral?`<div class="line"><span>রেফারেল ছাড় (${esc(appliedReferral.code)})</span><b>−${money(bd.referral)}</b></div>`:""}
  <div class="line"><span>ডেলিভারি (${coArea===60?"ঢাকার ভিতরে":"ঢাকার বাইরে"})</span><b>${money(coArea)}</b></div>
  <div class="line"><span>মোট</span><b>${money(cartTotal())}</b></div>`;
 }
@@ -1193,8 +1212,11 @@ function renderCheckout(){
    <label>মোবাইল নম্বর</label><input id="coPhone" value="${esc(co.phone)}" placeholder="01XXXXXXXXX" inputmode="tel" onblur="captureAbandonedPhone()"><div class="err" id="eCoPhone"></div>
    <label>ইমেইল</label><input id="coEmail" value="${esc(co.email)}" placeholder="আপনার ইমেইল ঠিকানা" inputmode="email"><div class="err" id="eCoEmail"></div>
    <label>ডেলিভারির পুরো ঠিকানা</label><textarea id="coAddr" rows="2" placeholder="বাসা, রোড, এলাকা, জেলা · House, road, area, district">${esc(co.address)}</textarea><div class="err" id="eCoAddr"></div>
+   <label>আপনার এলাকা / জেলা (লিখলেই চার্জ বসে যাবে)</label>
+   <div class="couponrow"><input id="coAreaName" list="areaList" placeholder="যেমন: উত্তরা / সিলেট" value="${esc(co.areaName||"")}" oninput="autoDeliveryArea(this.value)"></div>
+   <div id="coAreaMsg" style="font-size:13px;margin:4px 0;font-weight:700">${co.areaName?esc(deliveryForArea(co.areaName).label):""}</div>
    <label>ডেলিভারি এলাকা</label>
-   <select id="coAreaSel"><option value="60" ${coArea===60?"selected":""}>ঢাকার ভিতরে— ৳৬০</option>
+   <select id="coAreaSel" onchange="coArea=+this.value"><option value="60" ${coArea===60?"selected":""}>ঢাকার ভিতরে— ৳৬০</option>
    <option value="120" ${coArea===120?"selected":""}>ঢাকার বাইরে— ৳১২০</option></select>
    <button class="btn gold" type="submit">পেমেন্টে যান</button>
   </form>`;
@@ -1237,11 +1259,13 @@ async function confirmOrder(){
    return {id:p.id,code:p.code,name:p.name,price:p.price,qty:i.qty,size:i.size}}).concat([{_meta:true,
    coupon_code:appliedCoupon?appliedCoupon.code:"",discount:bd.total,coupon_discount:bd.coupon,
    gift_card_code:appliedGift?appliedGift.code:"",gift_discount:bd.gift,
-   points_redeemed:bd.points,points_earned:Math.floor(finalTotal/100)}]),
+   points_redeemed:bd.points,points_earned:Math.floor(finalTotal/100),
+   flash_discount:bd.flash,referral_code:appliedReferral?appliedReferral.code:"",referral_discount:bd.referral,referral_bonus:appliedReferral?referralConfig().bonus:0}]),
   subtotal:sub,delivery_charge:coArea,total:finalTotal,
   coupon_code:appliedCoupon?appliedCoupon.code:null,discount:bd.total,
   gift_card_code:appliedGift?appliedGift.code:null,gift_discount:bd.gift,
   points_redeemed:bd.points,points_earned:Math.floor(finalTotal/100),
+  flash_discount:bd.flash,referral_code:appliedReferral?appliedReferral.code:null,referral_discount:bd.referral,
   payment_method:payMethod,payment_status:payMethod==="cod"?"pending":"awaiting_verification",
   trx_id:co.trx||null};
  if(session&&session.user)payload.user_id=session.user.id;
@@ -1256,14 +1280,14 @@ async function confirmOrder(){
    const basic=Object.assign({},payload);
    delete basic.email;delete basic.user_id;delete basic.payment_method;
    delete basic.payment_status;delete basic.trx_id;delete basic.coupon_code;delete basic.discount;
-   delete basic.gift_card_code;delete basic.gift_discount;delete basic.points_redeemed;delete basic.points_earned;
+   delete basic.gift_card_code;delete basic.gift_discount;delete basic.points_redeemed;delete basic.points_earned;delete basic.flash_discount;delete basic.referral_code;delete basic.referral_discount;
    r=await post(basic);
   }
   if(!r.ok)throw new Error("HTTP "+r.status);
   const total=payload.total,itemsHtml=orderSummary(),payLabel=payBn(payMethod);
   if(appliedGift&&bd.gift)await deductGiftCard(appliedGift.code,bd.gift);
   if(bd.points)myPointsBalance=Math.max(0,myPointsBalance-bd.points);
-  clearAbandonedBag(co.phone);cart=[];appliedCoupon=null;appliedGift=null;redeemPoints=0;syncCartCount();co={name:"",phone:"",email:"",address:"",trx:""};payMethod="cod";
+  if(appliedReferral&&bd.referral)recordReferralLocal(appliedReferral.code,bd.referral,referralConfig().bonus);clearAbandonedBag(co.phone);cart=[];appliedCoupon=null;appliedGift=null;redeemPoints=0;syncCartCount();co={name:"",phone:"",email:"",address:"",trx:"",areaName:""};payMethod="cod";appliedReferral=null;
   $("cartPanel").innerHTML=panelTop("অর্ডার নিশ্চিত হয়েছে ✓")+`
    <p style="margin-top:8px">ধন্যবাদ! আপনার অর্ডার পৌঁছেছে।</p>
    <p style="margin-top:6px">⭐ ডেলিভারি হলে এই অর্ডারে <b>${bnNum(Math.floor(total/100))} পয়েন্ট</b> জমবে।</p>
@@ -1400,7 +1424,8 @@ async function openAdmin(){
  <button id="admTabGiftCards" onclick="adminTab('giftcards')">গিফট কার্ড</button>
  <button id="admTabAbandoned" onclick="adminTab('abandoned')">ছেড়ে যাওয়া ব্যাগ</button>
  <button id="admTabReturns" onclick="adminTab('returns')">রিটার্ন আবেদন</button>
- <button id="admTabSettings" onclick="adminTab('settings')">সেটিংস</button></div>
+ <button id="admTabReferrals" onclick="adminTab('referrals')">রেফারেল</button>
+<button id="admTabSettings" onclick="adminTab('settings')">সেটিংস</button></div>
  <div id="adminBody"><p class="empty">লোড হচ্ছে......</p></div>
  <button class="btn plain" onclick="openAccount()">আমার অ্যাকাউন্টে ফিরুন</button></div>`;
  openSheet("accountSheet");
@@ -1418,8 +1443,8 @@ function adminTab(t){
  ["Expenses","Customers","Suppliers","Settings"].forEach(function(n){var el=$("admTab"+n);if(el)el.classList.toggle("on",t===n.toLowerCase())});
  if($("admTabGiftCards"))$("admTabGiftCards").classList.toggle("on",t==="giftcards");
  if($("admTabAbandoned"))$("admTabAbandoned").classList.toggle("on",t==="abandoned");
- if($("admTabReturns"))$("admTabReturns").classList.toggle("on",t==="returns");
- if(t==="orders")loadAdminOrders();else if(t==="report")loadAdminReport();else if(t==="coupons")renderAdminCoupons();else if(t==="reviews")loadAdminReviews();else if(t==="expenses")renderAdminExpenses();else if(t==="customers")loadAdminCustomers();else if(t==="suppliers")renderAdminSuppliers();else if(t==="settings")renderAdminSettings();else if(t==="giftcards")renderAdminGiftCards();else if(t==="abandoned")renderAdminAbandoned();else if(t==="returns")renderAdminReturns();else renderAdminProducts();
+ if($("admTabReturns"))$("admTabReturns").classList.toggle("on",t==="returns");if($("admTabReferrals"))$("admTabReferrals").classList.toggle("on",t==="referrals");
+ if(t==="orders")loadAdminOrders();else if(t==="report")loadAdminReport();else if(t==="coupons")renderAdminCoupons();else if(t==="reviews")loadAdminReviews();else if(t==="expenses")renderAdminExpenses();else if(t==="customers")loadAdminCustomers();else if(t==="suppliers")renderAdminSuppliers();else if(t==="settings")renderAdminSettings();else if(t==="giftcards")renderAdminGiftCards();else if(t==="abandoned")renderAdminAbandoned();else if(t==="returns")renderAdminReturns();else if(t==="referrals")renderAdminReferrals();else renderAdminProducts();
 }
 async function loadAdminOrders(){
  const box=$("adminBody");box.innerHTML='<p class="empty">অর্ডার লোড হচ্ছে......</p>';
@@ -1507,6 +1532,7 @@ async function setOrderStatus(id,status,skipReload){
    if(tr.action)await applyStockChange(o,tr.action==="deduct"?"restore":"deduct").catch(()=>{});
    throw new Error("HTTP "+r.status);
   }
+  if(status==="delivered")await awardReferralBonus(o);
   toast("অর্ডার #"+bnNum(id)+" → "+statusBn(status)+" ✓"+(tr.action==="deduct"?" স্টক থেকে মাল কমেছে":tr.action==="restore"?" মাল স্টকে ফিরেছে":""));
   if(!skipReload)loadAdminOrders();
  }catch(e){toast("অবস্থা বদলানো যায়নি");if(!skipReload)loadAdminOrders()}
@@ -1711,10 +1737,12 @@ function salesChartHtml(orders){
  </div>`;
 }
 function discountBreakdown(sub){
- const coupon=couponDiscount(sub);
- const gift=appliedGift?Math.max(0,Math.min(+appliedGift.balance||0,sub-coupon)):0;
- const points=Math.max(0,Math.min(+redeemPoints||0,+myPointsBalance||0,sub-coupon-gift));
- return {coupon:coupon,gift:gift,points:points,total:coupon+gift+points};
+ const flash=flashDiscount(sub);
+ const coupon=Math.min(couponDiscount(sub-flash),Math.max(0,sub-flash));
+ const referral=referralDiscount(sub-flash-coupon);
+ const gift=appliedGift?Math.max(0,Math.min(+appliedGift.balance||0,sub-flash-coupon-referral)):0;
+ const points=Math.max(0,Math.min(+redeemPoints||0,+myPointsBalance||0,sub-flash-coupon-referral-gift));
+ return {flash:flash,coupon:coupon,referral:referral,gift:gift,points:points,total:flash+coupon+referral+gift+points};
 }
 function cartTotal(){const sub=cartSub();return Math.max(0,sub-discountBreakdown(sub).total+coArea)}
 function localGiftCards(){try{return JSON.parse(localStorage.getItem("tb_gift_cards")||"[]")}catch(e){return[]}}
@@ -2069,7 +2097,9 @@ async function loadFacebookSetting(){
   if(r4.ok){const rows4=await r4.json();if(rows4&&rows4[0]&&rows4[0].value){
    const cur=smsConfig();const inc=JSON.parse(rows4[0].value);
    try{localStorage.setItem("tb_sms_config",JSON.stringify(Object.assign({},cur,inc)))}catch(e){}}}}catch(e){}
- applyFacebook();applyWaChat();}
+ try{const r5=await fetch(SUPABASE_URL+"/rest/v1/settings?select=*&key=in.(flash_sale,referral_config)",{headers:sbHeaders()});
+  if(r5.ok){const rows5=await r5.json();(rows5||[]).forEach(function(row){try{if(row.key==="flash_sale")localStorage.setItem("tb_flash_sale",row.value);if(row.key==="referral_config")localStorage.setItem("tb_referral_config",row.value)}catch(e){}})}}catch(e){}
+ applyFacebook();applyWaChat();if(typeof renderFlash==='function')renderFlash();}
 function renderAdminSettings(){
  $("adminBody").innerHTML=`<h3>সেটিংস</h3>
  <p style="color:#8a7f72;font-size:14px">ফেসবুক পেজের লিংক বসালে মেনু ও ফুটার থেকে ক্রেতা সরাসরি পেজে যেতে পারবে।</p>
@@ -2089,11 +2119,28 @@ function renderAdminSettings(){
   <input id="smsSender" placeholder="যেমন: TaiyebaBD" value="${esc(smsConfig().sender)}">
   <label>SMS লেখা (টেমপ্লেট) — {name} {order} {total} নিজে বসবে</label>
   <textarea id="smsTemplate" rows="3">${esc(smsConfig().template)}</textarea>
+  <h3 style="margin-top:20px">⚡ ফ্ল্যাশ সেল</h3>
+  <p style="color:#8a7f72;font-size:13px">চালু করলেই হোমপেজে কাউন্টডাউন ঘড়ি আসবে আর ব্যাগে অটোমেটিক ছাড় বসবে। বন্ধ থাকলে কোনো ভুয়া অফার দেখাবে না।</p>
+  <label><input type="checkbox" id="flashOn" style="width:auto" ${flashSale().on?"checked":""}> ফ্ল্যাশ সেল চালু করুন</label>
+  <label>অফারের নাম</label><input id="flashTitle" placeholder="যেমন: ঈদ ফ্ল্যাশ সেল" value="${esc(flashSale().title)}">
+  <label>ছাড় (%)</label><input id="flashPercent" type="number" min="0" max="90" value="${flashSale().percent||""}" placeholder="যেমন: 10">
+  <label>শেষ হওয়ার তারিখ ও সময়</label><input id="flashEnd" type="datetime-local" value="${flashSale().end?flashSale().end.slice(0,16):""}">
+  <h3 style="margin-top:20px">🎁 রেফারেল ছাড়</h3>
+  <label>বন্ধুর ছাড়ের ধরন</label><select id="refType"><option value="percent" ${referralConfig().type==="percent"?"selected":""}>শতাংশ (%)</option><option value="fixed" ${referralConfig().type==="fixed"?"selected":""}>নির্দিষ্ট টাকা</option></select>
+  <label>ছাড়ের পরিমাণ (% বা টাকা, ০ দিলে বন্ধ)</label><input id="refValue" type="number" min="0" value="${referralConfig().value}">
+  <label>রেফারেলকারীর বোনাস পয়েন্ট (ডেলিভারি হলে)</label><input id="refBonus" type="number" min="0" value="${referralConfig().bonus}">
   <label>ফেসবুক পেজের লিংক</label>
   <input id="fbUrl" type="url" placeholder="https://www.facebook.com/..." value="${esc(facebookUrl())}">
   <button class="btn gold" type="submit">সেভ করুন</button></form>
  <p style="color:#8a7f72;font-size:14px;margin-top:14px">নিজের ডোমেইন (taiyebaboutique.com) এখনো কেনা হয়নি — কিনলে সাইটে জুড়ে দেওয়া যাবে।</p>`;}
 async function saveSettings(ev){ev.preventDefault();let u=$("fbUrl").value.trim();
+ const flashCfg={on:!!($("flashOn")&&$("flashOn").checked),title:($("flashTitle")?$("flashTitle").value.trim():"")||"ফ্ল্যাশ সেল",percent:Math.max(0,Math.min(90,+$("flashPercent").value||0)),end:$("flashEnd")&&$("flashEnd").value?new Date($("flashEnd").value).toISOString():""};
+ try{localStorage.setItem("tb_flash_sale",JSON.stringify(flashCfg))}catch(e){}
+ try{await fetch(SUPABASE_URL+"/rest/v1/settings",{method:"POST",headers:sbHeaders({Prefer:"resolution=merge-duplicates,return=minimal"}),body:JSON.stringify({key:"flash_sale",value:JSON.stringify(flashCfg)})})}catch(e){}
+ const refCfg={type:$("refType")?$("refType").value:"percent",value:Math.max(0,+$("refValue").value||0),bonus:Math.max(0,+$("refBonus").value||0)};
+ try{localStorage.setItem("tb_referral_config",JSON.stringify(refCfg))}catch(e){}
+ try{await fetch(SUPABASE_URL+"/rest/v1/settings",{method:"POST",headers:sbHeaders({Prefer:"resolution=merge-duplicates,return=minimal"}),body:JSON.stringify({key:"referral_config",value:JSON.stringify(refCfg)})})}catch(e){}
+ renderFlash();
  const smsCfg={provider:($("smsProvider")?$("smsProvider").value.trim():""),apiKey:($("smsApiKey")?$("smsApiKey").value.trim():""),
   sender:($("smsSender")?$("smsSender").value.trim():""),template:($("smsTemplate")?$("smsTemplate").value.trim():"")||SMS_DEFAULT_TEMPLATE};
  try{localStorage.setItem("tb_sms_config",JSON.stringify(smsCfg))}catch(e){}
@@ -2544,6 +2591,92 @@ setHeroTiles();
 
 <script>
 function toggleFaq(btn){btn.parentElement.classList.toggle("open")}
+
+/* ===== ফ্ল্যাশ সেল, ডেলিভারি এলাকা, রেফারেল ===== */
+let appliedReferral=null;
+function flashSale(){try{const f=JSON.parse(localStorage.getItem("tb_flash_sale")||"null");if(f)return{on:!!f.on,title:f.title||"ফ্ল্যাশ সেল",percent:+f.percent||0,end:f.end||""}}catch(e){}return{on:false,title:"ফ্ল্যাশ সেল",percent:0,end:""}}
+function flashActive(){const f=flashSale();return f.on&&f.percent>0&&f.end&&new Date(f.end).getTime()>Date.now()}
+function flashDiscount(sub){return flashActive()?Math.min(sub,Math.round(sub*flashSale().percent/100)):0}
+let flashTimer=null;
+function renderFlash(){const box=$("offerIn");if(!box)return;const f=flashSale();
+ if(flashTimer){clearInterval(flashTimer);flashTimer=null}
+ if(!flashActive()){box.innerHTML='<span class="offer-badge">বিশেষ অফার</span><h2>বিশেষ অফার শীঘ্রই আসছে</h2><p>ঈদ ও বিশেষ দিনে আকর্ষণীয় অফার আসবে ইনশাআল্লাহ। ততদিন আমাদের নতুন কালেকশন দেখে নিন।</p><button class="btn-gold" onclick="document.getElementById(\'shop\').scrollIntoView({behavior:\'smooth\'})">পণ্য দেখুন</button>';return}
+ const tick=function(){const ms=new Date(f.end).getTime()-Date.now();const el=$("flashCount");if(!el)return;
+  if(ms<=0){renderFlash();return}
+  const d=Math.floor(ms/86400000),h=Math.floor(ms%86400000/3600000),m=Math.floor(ms%3600000/60000),sec=Math.floor(ms%60000/1000);
+  el.innerHTML='<div><b>'+bnNum(d)+'</b><small>দিন</small></div><div><b>'+bnNum(h)+'</b><small>ঘণ্টা</small></div><div><b>'+bnNum(m)+'</b><small>মিনিট</small></div><div><b>'+bnNum(sec)+'</b><small>সেকেন্ড</small></div>'};
+ box.innerHTML='<span class="offer-badge">⚡ ফ্ল্যাশ সেল চলছে</span><h2>'+esc(f.title)+' — '+bnNum(f.percent)+'% ছাড়!</h2><p>সময় শেষ হওয়ার আগেই অর্ডার করুন, ছাড় ব্যাগে অটোমেটিক বসবে।</p><div class="flashcount" id="flashCount"></div><button class="btn-gold" onclick="document.getElementById(\'shop\').scrollIntoView({behavior:\'smooth\'})">এখনই কিনুন</button>';
+ tick();flashTimer=setInterval(tick,1000);}
+const DHAKA_AREAS=["ঢাকা","মিরপুর","উত্তরা","ধানমন্ডি","মোহাম্মদপুর","বাড্ডা","গুলশান","বনানী","মতিঝিল","যাত্রাবাড়ী","ডেমরা","রামপুরা","খিলগাঁও","শ্যামলী","আগারগাঁও","কাফরুল","পল্লবী","তেজগাঁও","লালবাগ","কামরাঙ্গীরচর","সূত্রাপুর","ওয়ারী","কোতোয়ালি","বংশাল","চকবাজার","হাজারীবাগ","নিউমার্কেট","শাহবাগ","রমনা","মগবাজার","মালিবাগ","বাসাবো","সবুজবাগ","মুগদা","কদমতলী","শ্যামপুর","ভাটারা","খিলক্ষেত","বিমানবন্দর","দক্ষিণখান","উত্তরখান","তুরাগ","আদাবর","শেরেবাংলা নগর","dhaka","mirpur","uttara","dhanmondi","mohammadpur","badda","gulshan","banani","motijheel","jatrabari","demra","rampura","khilgaon","shyamoli","agargaon","pallabi","tejgaon","lalbagh","wari","new market","shahbagh","ramna","moghbazar","malibagh","bashabo","mugda","vatara","khilkhet","airport","dakshinkhan","uttarkhan"];
+const OUTSIDE_AREAS=["নারায়ণগঞ্জ","গাজীপুর","কেরানীগঞ্জ","সাভার","আশুলিয়া","টঙ্গী","চট্টগ্রাম","খুলনা","রাজশাহী","সিলেট","বরিশাল","রংপুর","ময়মনসিংহ","কুমিল্লা","যশোর","বগুড়া","দিনাজপুর","কুষ্টিয়া","ফরিদপুর","টাঙ্গাইল","নোয়াখালী","কক্সবাজার","পাবনা","সিরাজগঞ্জ","ঝিনাইদহ","নাটোর","চাঁদপুর","ব্রাহ্মণবাড়িয়া","কিশোরগঞ্জ","মাদারীপুর","শরীয়তপুর","মুন্সীগঞ্জ","মানিকগঞ্জ","নরসিংদী","হবিগঞ্জ","মৌলভীবাজার","সুনামগঞ্জ","পটুয়াখালী","ভোলা","পিরোজপুর","ঝালকাঠি","বাগেরহাট","সাতক্ষীরা","নড়াইল","মাগুরা","চুয়াডাঙ্গা","মেহেরপুর","লালমনিরহাট","কুড়িগ্রাম","গাইবান্ধা","নীলফামারী","পঞ্চগড়","ঠাকুরগাঁও","জয়পুরহাট","নওগাঁ","চাঁপাইনবাবগঞ্জ","জামালপুর","শেরপুর","নেত্রকোনা","গোপালগঞ্জ","রাজবাড়ী","ফেনী","লক্ষ্মীপুর","রাঙামাটি","খাগড়াছড়ি","বান্দরবান","narayanganj","gazipur","keraniganj","savar","tongi","chattogram","chittagong","khulna","rajshahi","sylhet","barishal","rangpur","mymensingh","cumilla","comilla","jashore","bogura","dinajpur","kushtia","faridpur","tangail","noakhali","cox","pabna","sirajganj","chandpur","munshiganj","manikganj","narsingdi"];
+function deliveryForArea(name){const q=String(name||"").trim().toLowerCase();if(!q)return null;
+ const inside=DHAKA_AREAS.some(a=>q.includes(a));
+ if(inside)return{charge:60,inside:true,label:"ঢাকার ভিতরে — ডেলিভারি চার্জ ৳৬০, পৌঁছাতে ১–২ দিন ইনশাআল্লাহ।"};
+ return{charge:120,inside:false,label:"ঢাকার বাইরে — ডেলিভারি চার্জ ৳১২০, পৌঁছাতে ২–৪ দিন ইনশাআল্লাহ।"}}
+function fillAreaList(){const dl=$("areaList");if(!dl||dl.children.length)return;
+ dl.innerHTML=DHAKA_AREAS.slice(0,30).concat(OUTSIDE_AREAS.slice(0,40)).map(a=>'<option value="'+esc(a)+'">').join("")}
+function checkDeliveryArea(){fillAreaList();const v=$("areaInput")?$("areaInput").value:"";const r=deliveryForArea(v);const out=$("areaResult");
+ if(!r){if(out)out.textContent="আপনার এলাকা বা জেলার নাম লিখুন।";return null}
+ coArea=r.charge;co.areaName=v.trim();
+ if(out)out.innerHTML="✓ "+esc(v.trim())+": "+esc(r.label);
+ toast("ডেলিভারি চার্জ "+money(r.charge)+" বসানো হয়েছে ✓");return r}
+function autoDeliveryArea(v){const r=deliveryForArea(v);const msg=$("coAreaMsg");co.areaName=String(v||"").trim();
+ if(!r){if(msg)msg.textContent="";return}
+ coArea=r.charge;const sel=$("coAreaSel");if(sel)sel.value=String(r.charge);
+ if(msg)msg.textContent="✓ "+r.label}
+function referralConfig(){try{const c=JSON.parse(localStorage.getItem("tb_referral_config")||"null");if(c)return{type:c.type==="fixed"?"fixed":"percent",value:+c.value||0,bonus:+c.bonus||0}}catch(e){}return{type:"percent",value:5,bonus:50}}
+function myReferralCode(){if(!session||!session.user)return"";
+ const seed=String(session.user.id||session.user.email||"");let h=0;
+ for(let i=0;i<seed.length;i++)h=((h<<5)-h+seed.charCodeAt(i))>>>0;
+ return "TB-REF-"+h.toString(36).toUpperCase().padStart(6,"0").slice(-6)}
+function copyReferralLink(){const code=myReferralCode();const link=location.origin+location.pathname+"?ref="+encodeURIComponent(code);
+ const done=function(){const m=$("refMsg");if(m)m.innerHTML='<span style="color:#1d7a3a;font-weight:700">লিংক কপি হয়েছে ✓ বন্ধুকে পাঠিয়ে দিন: '+esc(link)+'</span>';toast("রেফারেল লিংক কপি হয়েছে ✓")};
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(link).then(done).catch(done);else done()}
+function referralDiscount(base){if(!appliedReferral||base<=0)return 0;const c=referralConfig();if(!c.value)return 0;
+ const d=c.type==="percent"?Math.round(base*c.value/100):c.value;return Math.max(0,Math.min(base,d))}
+function applyReferral(){const inp=$("refInput"),code=inp?inp.value.trim().toUpperCase():"";
+ if(!code){appliedReferral=null;openCart();return}
+ if(!/^TB-REF-[A-Z0-9]{6}$/.test(code)){toast("রেফারেল কোডটি সঠিক নয়");return}
+ if(session&&session.user&&code===myReferralCode()){toast("নিজের কোড নিজে ব্যবহার করা যাবে না");return}
+ if(!referralConfig().value){toast("রেফারেল ছাড় এখন বন্ধ আছে");return}
+ appliedReferral={code:code};try{localStorage.setItem("tb_ref_code",code)}catch(e){}
+ toast("রেফারেল ছাড় প্রয়োগ হয়েছে ✓ ছাড় "+money(discountBreakdown(cartSub()).referral));openCart()}
+function localReferrals(){try{return JSON.parse(localStorage.getItem("tb_referrals")||"[]")}catch(e){return[]}}
+function saveLocalReferrals(l){try{localStorage.setItem("tb_referrals",JSON.stringify(l))}catch(e){}}
+function recordReferralLocal(code,discount,bonus){const l=localReferrals();
+ l.unshift({code:code,discount:discount,bonus:bonus,status:"pending",date:new Date().toISOString()});saveLocalReferrals(l)}
+async function loadReferrals(){try{const r=await fetch(SUPABASE_URL+"/rest/v1/referrals?select=*&order=created_at.desc",{headers:sbHeaders()});
+ if(r.ok){const rows=await r.json();if(Array.isArray(rows))return rows.map(x=>({code:x.referrer_code||x.code,order_id:x.order_id,discount:+x.discount||0,bonus:+x.bonus_points||+x.bonus||0,status:x.status||"pending",date:x.created_at,db:true}))}}catch(e){}
+ return localReferrals()}
+async function referralBonusPoints(){const code=myReferralCode();if(!code)return 0;
+ const list=await loadReferrals();
+ return list.filter(x=>x.code===code&&x.status==="delivered").reduce((a,x)=>a+(+x.bonus||0),0)}
+async function awardReferralBonus(o){const m=orderMeta(o);const code=o.referral_code||m.referral_code||"";if(!code)return;
+ const bonus=+(m.referral_bonus!==undefined?m.referral_bonus:referralConfig().bonus)||0;if(!bonus)return;
+ const l=localReferrals();
+ if(!l.some(x=>x.code===code&&String(x.order_id)===String(o.id))){
+  l.unshift({code:code,order_id:o.id,discount:+m.referral_discount||0,bonus:bonus,status:"delivered",date:new Date().toISOString()});saveLocalReferrals(l)}
+ try{await fetch(SUPABASE_URL+"/rest/v1/referrals",{method:"POST",headers:sbHeaders({Prefer:"resolution=ignore-duplicates,return=minimal"}),
+  body:JSON.stringify({referrer_code:code,order_id:o.id,discount:+m.referral_discount||0,bonus_points:bonus,status:"delivered"})})}catch(e){}}
+async function renderAdminReferrals(){const box=$("adminBody");box.innerHTML='<p class="empty">রেফারেল লোড হচ্ছে......</p>';
+ const orders=await fetchAdminOrders().catch(()=>[]);
+ const fromOrders=(orders||[]).filter(o=>o.referral_code||orderMeta(o).referral_code).map(o=>({code:o.referral_code||orderMeta(o).referral_code,order_id:o.id,discount:+orderMeta(o).referral_discount||0,bonus:+orderMeta(o).referral_bonus||0,status:o.status==="delivered"?"delivered":"pending",date:o.created_at}));
+ const saved=await loadReferrals();
+ const seen=new Set();const list=[];
+ fromOrders.concat(saved).forEach(x=>{const k=x.code+"|"+(x.order_id||x.date||"");if(seen.has(k))return;seen.add(k);list.push(x)});
+ const delivered=list.filter(x=>x.status==="delivered");
+ box.innerHTML='<h3>🎁 রেফারেল তালিকা</h3><p style="color:#8a7f72;font-size:14px">বন্ধুর কোডে অর্ডার হলে এখানে আসবে। ডেলিভারি হলে রেফারেলকারী বোনাস পয়েন্ট পাবেন। ছাড়ের পরিমাণ সেটিংস থেকে বদলানো যাবে।</p>'
+ +'<div class="repgrid"><div class="repcard"><small>মোট রেফারেল অর্ডার</small><b>'+bnNum(list.length)+'টি</b></div>'
+ +'<div class="repcard"><small>ডেলিভারি হওয়া</small><b>'+bnNum(delivered.length)+'টি</b></div>'
+ +'<div class="repcard"><small>দেওয়া ছাড়</small><b>'+money(list.reduce((a,x)=>a+(+x.discount||0),0))+'</b></div>'
+ +'<div class="repcard"><small>বোনাস পয়েন্ট (ডেলিভারি)</small><b>'+bnNum(delivered.reduce((a,x)=>a+(+x.bonus||0),0))+' পয়েন্ট</b></div></div>'
+ +(list.length?list.map(x=>'<div class="orderbox"><b>'+esc(x.code)+'</b>'+(x.order_id?' · অর্ডার #'+bnNum(x.order_id):"")+'<br>ছাড়: '+money(x.discount||0)+' · বোনাস: '+bnNum(x.bonus||0)+' পয়েন্ট · অবস্থা: <b>'+(x.status==="delivered"?"ডেলিভারি হয়েছে ✓":"অপেক্ষমাণ")+'</b>'+(x.date?'<br><small>'+new Date(x.date).toLocaleString("bn-BD")+'</small>':"")+'</div>').join(""):'<p class="empty">এখনো কোনো রেফারেল অর্ডার নেই।</p>')}
+/* রেফারেল লিংক থেকে এলে কোড মনে রাখা */
+try{const refParam=new URLSearchParams(location.search).get("ref");
+ if(refParam&&/^TB-REF-[A-Za-z0-9]{6}$/.test(refParam)){appliedReferral={code:refParam.toUpperCase()};localStorage.setItem("tb_ref_code",appliedReferral.code)}
+ else{const savedRef=localStorage.getItem("tb_ref_code");if(savedRef)appliedReferral={code:savedRef}}}catch(e){}
+fillAreaList();renderFlash();
+
 </script>
 </body>
 </html>
