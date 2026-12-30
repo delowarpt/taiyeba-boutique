@@ -659,6 +659,11 @@ img.logo-img-sm{height:46px;width:auto;display:block;flex:none}
 .menu-overlay.open{opacity:1;pointer-events:auto}
 .menu-drawer{position:fixed;top:0;left:0;height:100dvh;width:min(320px,86vw);background:linear-gradient(180deg,#fffaf4,#fdf1e7);z-index:90;transform:translateX(-105%);transition:transform .42s cubic-bezier(.2,.8,.25,1);box-shadow:24px 0 60px rgba(43,6,18,.28);display:flex;flex-direction:column;overflow-y:auto}
 .menu-drawer.open{transform:none}
+.menu-search{display:flex;gap:8px;padding:12px 16px 4px}
+.menu-search input{flex:1;min-width:0;border:1px solid #e3c9b8;border-radius:999px;padding:10px 16px;background:#fff;font:inherit;font-size:14px;outline:none;box-sizing:border-box}
+.menu-search input:focus{border-color:var(--gold2,#c9a227);box-shadow:0 0 0 4px rgba(212,175,55,.18)}
+.menu-search button{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid rgba(212,175,55,.75);background:linear-gradient(145deg,#fff,#fde8ee);color:#5c1226;font-size:17px;cursor:pointer}
+
 .menu-head{background:linear-gradient(120deg,#3d0a1a,#7a1a38);color:#ffe9b8;padding:22px 20px 18px;display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
 .menu-head b{font-family:'Playfair Display',Georgia,serif;font-size:21px;letter-spacing:2px;display:block}
 .menu-head span{font-size:12.5px;color:#f3d9c8}
@@ -938,6 +943,7 @@ footer button,footer .fline{white-space:normal;overflow-wrap:break-word;max-widt
 <div class="menu-overlay" id="menuOverlay" onclick="closeMenu()"></div>
 <aside class="menu-drawer" id="menuDrawer" aria-label="মেনু">
   <div class="menu-head"><div><b>TAIYEBA</b><span>তাইয়েবা বুটিক — মেনু</span></div><button class="menu-close" onclick="closeMenu()" aria-label="মেনু বন্ধ করুন">✕</button></div>
+  <div class="menu-search search"><input id="q" type="search" placeholder="নাম বা কোড খুঁজুন" oninput="debRender()" onkeydown="if(event.key==='Enter'){event.preventDefault();drawerSearch()}"><button onclick="drawerSearch()" aria-label="খুঁজুন" title="খুঁজুন">🔍</button></div>
   <nav class="menu-list">
     <button onclick="menuGo('home')"><span class="mi">⌂</span>হোম</button>
     <div class="menu-sep"></div>
@@ -981,7 +987,6 @@ footer button,footer .fline{white-space:normal;overflow-wrap:break-word;max-widt
   <div class="topsearch" id="topSearch">
   <div class="shopbar">
     <nav class="cats" id="cats"></nav>
-    <div class="search"><input id="q" type="search" placeholder="নাম বা কোড খুঁজুন" oninput="debRender()"></div>
   </div>
     <div class="toolbar">
       <div class="toolgroup"><label for="sortSel">দাম অনুযায়ী সাজান:</label>
@@ -1254,6 +1259,7 @@ function render(){cats();const q=$("q").value.trim().toLowerCase();
 function openMenu(){$("menuDrawer").classList.add("open");$("menuOverlay").classList.add("open");document.body.classList.add("menu-open");document.body.style.overflow="hidden"}
 function closeMenu(){var d=$("menuDrawer"),o=$("menuOverlay");if(d)d.classList.remove("open");if(o)o.classList.remove("open");document.body.classList.remove("menu-open");if(!document.querySelector(".sheet.open"))document.body.style.overflow=""}
 document.addEventListener("keydown",function(e){if(e.key==="Escape")closeMenu()});
+function drawerSearch(){render();closeMenu();setTimeout(function(){var el=document.getElementById("shop");if(el)el.scrollIntoView({behavior:"smooth"})},60)}
 function menuGo(a){closeMenu();setTimeout(function(){if(a==="home")goHome();else if(a==="all"){cat="All";render();document.getElementById("shop").scrollIntoView({behavior:"smooth"})}else if(a==="account")openAccount();else if(a==="bag")openCart();else if(a==="offer"||a==="gift"||a==="eid"||a==="delivery"||a==="faq"){var el=document.getElementById(a+"Sec");if(el)el.scrollIntoView({behavior:"smooth"})}else pickCat(a)},60)}
 function goHome(){closeMenu();cat="All";$("q").value="";if($("sortSel"))$("sortSel").value="";if($("priceSel"))$("priceSel").value="";if(window.closeViewer)closeViewer();closeSheet("detailSheet");closeSheet("cartSheet");closeSheet("accountSheet");closeSheet("compareSheet");render();window.scrollTo({top:0,behavior:"smooth"})}
 function closeSheet(id){$(id).classList.remove("open");if(!document.querySelector(".sheet.open")){document.body.classList.remove("sheet-open");document.body.style.overflow=""}}
