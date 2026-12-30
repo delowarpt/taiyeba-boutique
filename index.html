@@ -783,6 +783,19 @@ footer h4{margin-bottom:8px!important}
 footer button{padding:3px 0!important}
 footer .fline{padding:3px 0!important;font-size:12.5px!important}
 .foot-base{padding:12px!important}
+/* GIFT COMPACT: one-row pills, collapsible form */
+#giftSec{padding-top:20px!important;padding-bottom:6px!important}
+#giftSec .sec-head{margin-bottom:8px!important}
+.gift-amounts{display:flex!important;flex-wrap:nowrap!important;gap:8px!important;justify-content:center;margin:6px auto!important;max-width:560px;padding:0 4px}
+.gift-amounts button{flex:1 1 0;min-width:0;padding:8px 6px!important;font-size:13.5px!important;border-radius:999px!important;border-width:1.5px!important;white-space:nowrap}
+.gift-toggle{display:block;margin:4px auto 0;background:none;border:none;font:inherit;font-size:12.5px;font-weight:700;color:#8a1c3f;cursor:pointer;padding:6px 12px}
+.gift-form{display:none;max-width:480px!important;margin-top:8px!important}
+.gift-form.open{display:block}
+.gift-form label{font-size:12.5px}
+.gift-form input,.gift-form textarea{padding:9px 11px!important;margin:4px 0 8px!important}
+#giftCustomRow{display:none}
+#giftCustomRow.show{display:block}
+@media(max-width:700px){.gift-amounts{gap:6px!important}.gift-amounts button{font-size:12.5px!important;padding:8px 2px!important}}
 @media(max-width:700px){
  header{padding:5px 10px!important}
  header .brand,header .brand .logo-anim{width:124px!important}
@@ -888,10 +901,14 @@ footer .fline{padding:3px 0!important;font-size:12.5px!important}
     <button onclick="pickGiftAmount(500,this)">৳৫০০</button>
     <button class="on" onclick="pickGiftAmount(1000,this)">৳১,০০০</button>
     <button onclick="pickGiftAmount(2000,this)">৳২,০০০</button>
+    <button onclick="pickGiftCustom(this)">অন্য পরিমাণ</button>
   </div>
-  <form class="gift-form" onsubmit="return buyGiftCard(event)">
-    <label>অন্য পরিমাণ (চাইলে, টাকা)</label>
+  <button class="gift-toggle" id="giftToggle" onclick="toggleGiftForm()">🎁 গিফট কার্ড কিনুন ▾</button>
+  <form class="gift-form" id="giftForm" onsubmit="return buyGiftCard(event)">
+    <div id="giftCustomRow">
+    <label>অন্য পরিমাণ (টাকা)</label>
     <input id="giftCustom" type="number" min="100" placeholder="যেমন: 1500" oninput="giftCustomChanged(this)">
+    </div>
     <label>যাকে উপহার দেবেন তাঁর নাম</label>
     <input id="giftRecipient" placeholder="প্রাপকের নাম" required>
     <label>প্রাপকের মোবাইল নম্বর</label>
@@ -2046,10 +2063,25 @@ function genGiftCode(){
  for(let i=0;i<6;i++)c+=chars[Math.floor(Math.random()*chars.length)];
  return "TB-GIFT-"+c;
 }
+function toggleGiftForm(open){
+ const f=$("giftForm");if(!f)return;
+ const show=(open===undefined)?!f.classList.contains("open"):!!open;
+ f.classList.toggle("open",show);
+ const t=$("giftToggle");if(t)t.textContent=show?"🎁 গিফট কার্ড কিনুন ▴":"🎁 গিফট কার্ড কিনুন ▾";
+}
 function pickGiftAmount(v,btn){
  giftAmount=v;const inp=$("giftCustom");if(inp)inp.value="";
+ const row=$("giftCustomRow");if(row)row.classList.remove("show");
  document.querySelectorAll("#giftAmounts button").forEach(b=>b.classList.remove("on"));
  if(btn)btn.classList.add("on");
+ toggleGiftForm(true);
+}
+function pickGiftCustom(btn){
+ document.querySelectorAll("#giftAmounts button").forEach(b=>b.classList.remove("on"));
+ if(btn)btn.classList.add("on");
+ const row=$("giftCustomRow");if(row)row.classList.add("show");
+ toggleGiftForm(true);
+ const inp=$("giftCustom");if(inp)setTimeout(function(){inp.focus()},60);
 }
 function giftCustomChanged(inp){
  const v=+inp.value||0;
