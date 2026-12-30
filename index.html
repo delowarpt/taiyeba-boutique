@@ -952,7 +952,6 @@ footer button,footer .fline{white-space:normal;overflow-wrap:break-word;max-widt
     <button onclick="menuGo('gift')"><span class="mi">🎁</span>গিফট কার্ড</button>
     <button onclick="closeMenu();openFacebook()"><span class="mi">f</span><span id="fbMenuLabel">ফেসবুক পেজ শীঘ্রই আসছে</span></button>
     <button onclick="menuGo('delivery')"><span class="mi">⌂</span>ডেলিভারি তথ্য</button>
-    <button onclick="menuGo('size')"><span class="mi">↔</span>সাইজ গাইড</button>
     <button onclick="menuGo('faq')"><span class="mi">?</span>সাধারণ প্রশ্ন</button>
     <button onclick="closeMenu();openReturnForm()"><span class="mi">↩</span>রিটার্ন আবেদন</button>
     <button onclick="closeMenu();openExchangeForm()"><span class="mi">⇄</span>সাইজ বদলি</button>
@@ -1105,19 +1104,6 @@ footer button,footer .fline{white-space:normal;overflow-wrap:break-word;max-widt
     <div id="areaResult" style="margin-top:10px;font-weight:700"></div>
   </div>
 </section>
-<section class="info-sec reveal" id="sizeSec">
-  <div class="sec-head"><div class="eyebrow">সাইজ গাইড</div><h2>সাইজ বুঝে নিন</h2><div class="rule"></div></div>
-  <div class="size-wrap"><table class="size">
-    <tr><th>সাইজ</th><th>বুক (ইঞ্চি)</th><th>কামিজের লম্বা (ইঞ্চি)</th><th>কার জন্য</th></tr>
-    <tr><td>এস (S)</td><td>৩৬</td><td>৪৪</td><td>ছোট গড়ন</td></tr>
-    <tr><td>এম (M)</td><td>৩৮</td><td>৪৫</td><td>মাঝারি গড়ন</td></tr>
-    <tr><td>এল (L)</td><td>৪০</td><td>৪৬</td><td>বড় গড়ন</td></tr>
-    <tr><td>এক্সএল (XL)</td><td>৪২</td><td>৪৮</td><td>আরো বড় গড়ন</td></tr>
-    <tr><td>বোরকা ৫২ / ৫৪ / ৫৬</td><td>—</td><td>৫২ / ৫৪ / ৫৬</td><td>উচ্চতা অনুযায়ী বেছে নিন</td></tr>
-    <tr><td>শাড়ি</td><td>—</td><td>১২ হাত</td><td>ফ্রি সাইজ</td></tr>
-  </table></div>
-  <p style="text-align:center;margin-top:14px;color:#8a6a72;font-size:13.5px">সাইজ নিয়ে সন্দেহ হলে অর্ডারের আগে আমাদের জিজ্ঞেস করুন।</p>
-</section>
 
 <section class="info-sec reveal" id="faqSec">
   <div class="sec-head"><div class="eyebrow">সাধারণ প্রশ্ন</div><h2>যা জানতে চান</h2><div class="rule"></div></div>
@@ -1126,7 +1112,7 @@ footer button,footer .fline{white-space:normal;overflow-wrap:break-word;max-widt
     <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">ডেলিভারি চার্জ কত?<span class="plus">+</span></button><div class="faq-a">ঢাকার ভিতরে ৳৬০, ঢাকার বাইরে ৳১২০।</div></div>
     <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">টাকা কিভাবে দেবো?<span class="plus">+</span></button><div class="faq-a">ক্যাশ অন ডেলিভারিতে পণ্য হাতে পেয়ে টাকা দিতে পারবেন। চাইলে বিকাশ বা নগদে সেন্ড মানি করেও পেমেন্ট করা যাবে।</div></div>
     <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">পণ্যে সমস্যা থাকলে কি করবো?<span class="plus">+</span></button><div class="faq-a">ডেলিভারির সময় পণ্য দেখে নিন। ত্রুটি বা ভুল পণ্য হলে ডেলিভারি ম্যানের সামনেই জানান, আমরা ব্যবস্থা নেবো।</div></div>
-    <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">সাইজ কিভাবে বুঝবো?<span class="plus">+</span></button><div class="faq-a">উপরের সাইজ গাইড দেখুন। তবু সন্দেহ হলে অর্ডারের আগে আমাদের জিজ্ঞেস করুন, আমরা সাহায্য করবো।</div></div>
+    <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">সাইজ কিভাবে বুঝবো?<span class="plus">+</span></button><div class="faq-a">প্রতিটি পণ্যের বিস্তারিতে সাইজ ও মাপ লেখা আছে। সন্দেহ হলে অর্ডারের আগে আমাদের জিজ্ঞেস করুন, আমরা সাহায্য করবো।</div></div>
   </div>
 </section>
 <section class="wa-cta reveal">
@@ -1268,7 +1254,7 @@ function render(){cats();const q=$("q").value.trim().toLowerCase();
 function openMenu(){$("menuDrawer").classList.add("open");$("menuOverlay").classList.add("open");document.body.classList.add("menu-open");document.body.style.overflow="hidden"}
 function closeMenu(){var d=$("menuDrawer"),o=$("menuOverlay");if(d)d.classList.remove("open");if(o)o.classList.remove("open");document.body.classList.remove("menu-open");if(!document.querySelector(".sheet.open"))document.body.style.overflow=""}
 document.addEventListener("keydown",function(e){if(e.key==="Escape")closeMenu()});
-function menuGo(a){closeMenu();setTimeout(function(){if(a==="home")goHome();else if(a==="all"){cat="All";render();document.getElementById("shop").scrollIntoView({behavior:"smooth"})}else if(a==="account")openAccount();else if(a==="bag")openCart();else if(a==="offer"||a==="gift"||a==="eid"||a==="delivery"||a==="size"||a==="faq"){var el=document.getElementById(a+"Sec");if(el)el.scrollIntoView({behavior:"smooth"})}else pickCat(a)},60)}
+function menuGo(a){closeMenu();setTimeout(function(){if(a==="home")goHome();else if(a==="all"){cat="All";render();document.getElementById("shop").scrollIntoView({behavior:"smooth"})}else if(a==="account")openAccount();else if(a==="bag")openCart();else if(a==="offer"||a==="gift"||a==="eid"||a==="delivery"||a==="faq"){var el=document.getElementById(a+"Sec");if(el)el.scrollIntoView({behavior:"smooth"})}else pickCat(a)},60)}
 function goHome(){closeMenu();cat="All";$("q").value="";if($("sortSel"))$("sortSel").value="";if($("priceSel"))$("priceSel").value="";if(window.closeViewer)closeViewer();closeSheet("detailSheet");closeSheet("cartSheet");closeSheet("accountSheet");closeSheet("compareSheet");render();window.scrollTo({top:0,behavior:"smooth"})}
 function closeSheet(id){$(id).classList.remove("open");if(!document.querySelector(".sheet.open")){document.body.classList.remove("sheet-open");document.body.style.overflow=""}}
 function openSheet(id){$(id).classList.add("open");document.body.classList.add("sheet-open");document.body.style.overflow="hidden";$(id).scrollTop=0}
@@ -3332,7 +3318,7 @@ const I18N=[
 ["শপিং ব্যাগ","Shopping Bag"],["ব্যাগে যোগ করুন","Add to Bag"],["ব্যাগ","Bag"],
 ["হোম","Home"],["সব পণ্য দেখুন","Shop All Products"],["সব পণ্য","All Products"],["ফলাফল","Results"],["সব (","All ("],["আমাদের সেবা","Our Services"],
 ["ঈদ কালেকশন","Eid Collection"],["অফার","Offers"],["গিফট কার্ড","Gift Card"],
-["ডেলিভারি তথ্য","Delivery Info"],["সাইজ গাইড","Size Guide"],["সাধারণ প্রশ্ন","FAQ"],
+["ডেলিভারি তথ্য","Delivery Info"],["সাধারণ প্রশ্ন","FAQ"],
 ["রিটার্ন আবেদন","Return Request"],["সাইজ বদলি","Size Exchange"],["সাইজ বদলির আবেদন","Size Exchange Request"],["জরুরি ডেলিভারি","Express Delivery"],["⚡ জরুরি ডেলিভারি (ঢাকায় একই দিনে)","⚡ Express Delivery (same day in Dhaka)"],["ফেসবুক পেজ শীঘ্রই আসছে","Facebook page coming soon"],
 ["ফেসবুক পেজ","Facebook Page"],["মেনু","Menu"],
 ["থ্রি-পিস","Three-Piece"],["দুই-পিস","Two-Piece"],["শাড়ি","Saree"],["বোরকা","Burqa"],
@@ -3371,7 +3357,7 @@ const I18N=[
 ["অর্ডার নিশ্চিতকরণ","Order Confirmation"],
 ["আমার এলাকায় ডেলিভারি চার্জ কত?","What is the delivery charge in my area?"],
 ["আপনার এলাকা বা জেলার নাম লিখুন, চার্জ ও সময় জেনে নিন।","Type your area or district to see the charge and time."],
-["যাচাই করুন","Check"],["সাইজ বুঝে নিন","Find Your Size"],["যা জানতে চান","What you want to know"],
+["যাচাই করুন","Check"],["যা জানতে চান","What you want to know"],
 ["কিভাবে অর্ডার করবো?","How do I order?"],["ডেলিভারি চার্জ কত?","What is the delivery charge?"],
 ["টাকা কিভাবে দেবো?","How do I pay?"],["পণ্যে সমস্যা থাকলে কি করবো?","What if there is a problem with the product?"],
 ["সাইজ কিভাবে বুঝবো?","How do I choose my size?"],
@@ -3547,7 +3533,7 @@ function faqAnswer(qRaw){const q=String(qRaw||"").toLowerCase();
  if(has("রিটার্ন","ফেরত","বদলি","return","exchange"))
   return {text:"পণ্যে সমস্যা থাকলে রিটার্নের আবেদন করতে পারবেন। মেনু বা আমার অর্ডার থেকে রিটার্ন আবেদন ফর্ম পূরণ করুন — অর্ডার নম্বর, ফোন, পণ্য ও কারণ লিখলেই হবে। যাচাই করে আমরা জানিয়ে দেবো।",html:faqWaHtml()};
  if(has("সাইজ","মাপ","size","লম্বা"))
-  return {text:"প্রতিটি পণ্যের বিস্তারিতে সাইজ ও মাপ লেখা আছে। থ্রি-পিস/দুই-পিসে এস, এম, এল, এক্সএল; বোরকায় ৫২, ৫৪, ৫৬; শাড়ি ফ্রি সাইজ। সাইটের সাইজ গাইড অংশেও মাপের তালিকা আছে। কোন পণ্যের সাইজ জানতে চান, নামটা লিখুন।"};
+  return {text:"প্রতিটি পণ্যের বিস্তারিতে সাইজ ও মাপ লেখা আছে। থ্রি-পিস/দুই-পিসে এস, এম, এল, এক্সএল; বোরকায় ৫২, ৫৪, ৫৬; শাড়ি ফ্রি সাইজ। কোন পণ্যের সাইজ জানতে চান, নামটা লিখুন।"};
  if(has("অর্ডার কোথায়","ট্র্যাক","tracking","আমার অর্ডার","অর্ডারের অবস্থা"))
   return {text:"অর্ডারের অবস্থা দেখতে অ্যাকাউন্টে লগইন করে আমার অর্ডার অংশে যান। কুরিয়ারে পাঠানো হলে সেখানে ট্র্যাকিং নম্বর ও ট্র্যাক করার লিংক পাবেন।",html:faqWaHtml()};
  if(has("অফার","ছাড়","কুপন","discount","offer"))
