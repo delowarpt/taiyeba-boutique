@@ -809,6 +809,17 @@ footer .fline{padding:3px 0!important;font-size:12.5px!important}
  .story-in{padding:20px 14px!important;gap:14px!important}
  .foot-in{grid-template-columns:1fr 1fr!important;gap:18px!important;padding:22px 14px 12px!important}
 }
+
+/* স্বপ্ন দেখুন — উপরে, কমপ্যাক্ট */
+.story-top{margin-top:18px!important;border-radius:22px;overflow:hidden;max-width:1240px;margin-left:auto;margin-right:auto}
+.story-top .story-in{padding:22px 20px!important;gap:24px!important;grid-template-columns:.85fr 1.15fr}
+.story-top img#storyImg{aspect-ratio:4/3!important;max-height:320px;width:100%}
+.story-top .logo-anim img{height:64px!important}
+.story-top .logo-name{font-size:20px!important}
+.story-top .logo-sub{font-size:11px!important}
+.story-top h2{font-size:30px!important;margin:4px 0 6px!important}
+.story-sub{color:#a34a63;font-weight:700;margin-bottom:12px}
+@media(max-width:640px){.story-top{margin:14px 12px 0!important}.story-top .story-in{grid-template-columns:1fr;padding:16px 14px!important;gap:14px!important;text-align:center}.story-top img#storyImg{aspect-ratio:16/10!important;max-height:220px}.story-top .logo-home{margin:0 auto}.story-top h2{font-size:26px!important}}
 </style>
 </head>
 <body>
@@ -887,6 +898,21 @@ footer .fline{padding:3px 0!important;font-size:12.5px!important}
     <div class="rule"></div>
   </div>
   <div class="tiles" id="tiles"></div>
+</section>
+
+<section class="story story-top reveal" id="storySec">
+  <div class="story-in">
+    <img decoding="async" id="storyImg" alt="তাইয়েবা বুটিকের শাড়ির কালেকশন" loading="lazy">
+    <div>
+      <button class="logo-home" onclick="goHome()" aria-label="তাইয়েবা বুটিক হোম" title="হোম"><span class="logo-anim"><img decoding="async" loading="lazy" class="story-logo js-logo" alt="তাইয়েবা বুটিক"><span class="logo-name">TAIYEBA</span><span class="logo-sub">BOUTIQUE</span></span></button>
+      <div class="eyebrow">আমাদের গল্প</div>
+      <h2>স্বপ্ন দেখুন</h2>
+      <div class="story-sub">প্রতিদিনের সৌন্দর্য, যত্নে বোনা</div>
+      <p>তাইয়েবা বুটিকের শুরু একটা সহজ বিশ্বাস থেকে — প্রতিটি নারীর প্রাপ্য এমন পোশাক, যা দেখতে যেমন সুন্দর, পরতেও তেমন আরামদায়ক। হাতে বোনা জামদানি থেকে মার্জিত আবায়া — সবকিছুতেই সেই যত্ন।</p>
+      <p>আমরা দাম রাখি সৎ, কোয়ালিটিতে আপস করি না — যাতে আজকের বেছে নেওয়া পোশাকটা বছরের পর বছর প্রিয় থাকে।</p>
+      <button class="btn-dark" onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'})">কালেকশন দেখুন</button>
+    </div>
+  </div>
 </section>
 
 <section class="section reveal" id="giftSec">
@@ -971,19 +997,6 @@ footer .fline{padding:3px 0!important;font-size:12.5px!important}
   <div class="grid" id="recentGrid"></div>
 </section>
 
-<section class="story reveal">
-  <div class="story-in">
-    <img decoding="async" id="storyImg" alt="তাইয়েবা বুটিকের শাড়ির কালেকশন" loading="lazy">
-    <div>
-      <button class="logo-home" onclick="goHome()" aria-label="তাইয়েবা বুটিক হোম" title="হোম"><span class="logo-anim"><img decoding="async" loading="lazy" class="story-logo js-logo" alt="তাইয়েবা বুটিক"><span class="logo-name">TAIYEBA</span><span class="logo-sub">BOUTIQUE</span></span></button>
-      <div class="eyebrow">আমাদের গল্প</div>
-      <h2>প্রতিদিনের সৌন্দর্য,<br>যত্নে বোনা</h2>
-      <p>তাইয়েবা বুটিকের শুরু একটা সহজ বিশ্বাস থেকে — প্রতিটি নারীর প্রাপ্য এমন পোশাক, যা দেখতে যেমন সুন্দর, পরতেও তেমন আরামদায়ক। হাতে বোনা জামদানি থেকে মার্জিত আবায়া — সবকিছুতেই সেই যত্ন।</p>
-      <p>আমরা দাম রাখি সৎ, কোয়ালিটিতে আপস করি না — যাতে আজকের বেছে নেওয়া পোশাকটা বছরের পর বছর প্রিয় থাকে।</p>
-      <button class="btn-dark" onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'})">কালেকশন দেখুন</button>
-    </div>
-  </div>
-</section>
 
 <section class="services reveal">
   <div class="sv"><div class="ic">৳</div><h3>ক্যাশ অন ডেলিভারি</h3><p>পণ্য হাতে পেয়ে টাকা দিন, অগ্রিম লাগবে না।</p></div>
@@ -3260,7 +3273,7 @@ const I18N=[
 ["আপনার নাম","Your name"],["রেটিং","Rating"],["আপনার মতামত","Your review"],
 ["পণ্যটা কেমন লাগলো লিখুন","Tell us how you liked it"],["রিভিউ দিন","Submit Review"],
 ["আরো পণ্য দেখুন","More Products"],["কাজ","Work"],["মাপ","Measurement"],["যত্ন","Care"],
-["ব্লাউজ পিস","Blouse Piece"],["আমাদের গল্প","Our Story"],
+["ব্লাউজ পিস","Blouse Piece"],["আমাদের গল্প","Our Story"],["স্বপ্ন দেখুন","Dream With Us"],["প্রতিদিনের সৌন্দর্য, যত্নে বোনা","Everyday beauty, woven with care"],
 ["প্রতিদিনের সৌন্দর্য,","Everyday beauty,"],["যত্নে বোনা","woven with care"],
 ["কালেকশন দেখুন","View Collection"],
 ["পণ্য হাতে পেয়ে টাকা দিন, অগ্রিম লাগবে না।","Pay when you receive your product — no advance needed."],
