@@ -1827,7 +1827,7 @@ let tbWish=[];try{tbWish=JSON.parse(localStorage.getItem("tb_wishlist")||"[]")}c
 function tbWishSave(){try{localStorage.setItem("tb_wishlist",JSON.stringify(tbWish))}catch(e){}}
 function toggleWish(id,btn){const i=tbWish.indexOf(id);if(i>=0){tbWish.splice(i,1);if(btn)btn.classList.remove("wished");toast("পছন্দ থেকে সরানো হয়েছে")}else{tbWish.push(id);if(btn){btn.classList.add("wished");btn.classList.remove("pop");void btn.offsetWidth;btn.classList.add("pop")}toast("পছন্দের তালিকায় যোগ হয়েছে ♥")}tbWishSave()}
 async function shareProduct(id){const p=P.find(x=>x.id===id);if(!p)return;const url=location.href.split("#")[0];const text=p.name+" — "+money(p.price)+" ("+p.code+")\nতাইয়েবা বুটিক";try{if(navigator.share){await navigator.share({title:"তাইয়েবা বুটিক",text:text,url:url});return}}catch(e){if(e&&e.name==="AbortError")return}try{await navigator.clipboard.writeText(text+"\n"+url);toast("লিংক কপি হয়েছে ✓")}catch(e){toast(text)}}
-function hoverBar(p){const w=tbWish.includes(p.id)?" wished":"";return `<div class="hoverbar" aria-label="পণ্যের অপশন"><button type="button" class="hb-wish${w}" data-tip="পছন্দ" aria-label="পছন্দের তালিকায় রাখুন" onclick="event.stopPropagation();toggleWish(${p.id},this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.7C6.4 17 3 13.6 3 9.9 3 7.2 5 5 7.6 5c1.7 0 3.3.9 4.4 2.4C13.1 5.9 14.7 5 16.4 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7.1-9 10.8Z"/></svg></button><button type="button" data-tip="শেয়ার" aria-label="শেয়ার করুন" onclick="event.stopPropagation();shareProduct(${p.id})"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="12" r="2.6"/><circle cx="17.5" cy="5.5" r="2.6"/><circle cx="17.5" cy="18.5" r="2.6"/><path d="m8.3 10.8 6.9-4M8.3 13.2l6.9 4"/></svg></button><button type="button" data-tip="দ্রুত দেখুন" aria-label="দ্রুত দেখুন" onclick="event.stopPropagation();openDetail(${p.id})"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></svg></button></div>`}
+function hoverBar(p){const w=tbWish.includes(p.id)?" wished":"";return `<div class="hoverbar" aria-label="পণ্যের অপশন"><button type="button" data-tip="দ্রুত দেখুন" aria-label="দ্রুত দেখুন" onclick="event.stopPropagation();openDetail(${p.id})"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></svg></button><button type="button" data-tip="শেয়ার" aria-label="শেয়ার করুন" onclick="event.stopPropagation();shareProduct(${p.id})"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="12" r="2.6"/><circle cx="17.5" cy="5.5" r="2.6"/><circle cx="17.5" cy="18.5" r="2.6"/><path d="m8.3 10.8 6.9-4M8.3 13.2l6.9 4"/></svg></button><button type="button" class="hb-wish${w}" data-tip="পছন্দ" aria-label="পছন্দের তালিকায় রাখুন" onclick="event.stopPropagation();toggleWish(${p.id},this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.7C6.4 17 3 13.6 3 9.9 3 7.2 5 5 7.6 5c1.7 0 3.3.9 4.4 2.4C13.1 5.9 14.7 5 16.4 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7.1-9 10.8Z"/></svg></button></div>`}
 function card(p,idx){const out=p.stock!==undefined&&p.stock!==null&&+p.stock<=0;return `<article class="card reveal" data-pid="${p.id}" onclick="openDetail(${p.id})">
  <div class="ph" style="background:linear-gradient(150deg,${p.c1},${p.c2});${out?'filter:grayscale(1);opacity:.75':''}">${p.sample===false?'':'<span class="badge">নমুনা</span>'}<span class="cod">${out?'স্টকে নাই':'ক্যাশ অন ডেলিভারি'}</span><span class="ph-letter" aria-hidden="true">${p.name[0]}</span>${p.img?`<img decoding="async" src="${imgW(p.img,600)}" srcset="${imgW(p.img,300)} 300w, ${imgW(p.img,600)} 600w" alt="${esc(p.name)}" loading="${idx<8?'eager':'lazy'}"${idx<4?' fetchpriority="high"':''} width="600" height="800" sizes="(max-width:640px) 50vw, 300px" referrerpolicy="no-referrer" onerror="this.remove()">`:p.name[0]}${hoverBar(p)}</div>
  <div class="info"><h3>${p.name}</h3><div class="fabric">${catLabel(p.cat)} · কাপড়: ${p.fabric} · ${p.quality}</div>
@@ -4804,5 +4804,347 @@ html body .backdrop:not(#tbBWx),html body .overlay:not(#tbBWx){background:rgba(0
 html body input::placeholder,html body textarea::placeholder{color:#777777!important}
 </style>
 
+<style id="tbHoverSample">
+/* SAMPLE v2: only 3 bare icons — silky staggered slide, no circle/border/background/box/shadow/tooltip/veil */
+.card .ph::after{content:none!important;display:none!important;background:none!important}
+html body .card .hoverbar:not(#tbHSx):not(#tbHSy){top:42%!important;right:10px!important;gap:10px!important;transform:translateY(-50%)!important}
+html body .card .hoverbar button:not(#tbHSx):not(#tbHSy){
+ background:transparent!important;background-color:transparent!important;background-image:none!important;
+ border:none!important;border-radius:0!important;box-shadow:none!important;outline:none!important;
+ color:#ffffff!important;width:34px!important;height:34px!important;padding:0!important;
+ opacity:0!important;transform:translate3d(22px,0,0) scale(.78)!important;
+ transition:opacity .48s cubic-bezier(.22,1,.36,1) var(--hb-out,0s),transform .62s cubic-bezier(.16,1,.3,1) var(--hb-out,0s),color .28s ease!important;
+ will-change:transform,opacity}
+html body .card .hoverbar button:nth-child(1):not(#tbHSx):not(#tbHSy){--hb-out:.12s;transform:translate3d(22px,-5px,0) scale(.78)!important}
+html body .card .hoverbar button:nth-child(2):not(#tbHSx):not(#tbHSy){--hb-out:.06s}
+html body .card .hoverbar button:nth-child(3):not(#tbHSx):not(#tbHSy){--hb-out:0s;transform:translate3d(22px,5px,0) scale(.78)!important}
+html body .card .hoverbar button:not(#tbHSx):not(#tbHSy)::before,
+html body .card .hoverbar button:not(#tbHSx):not(#tbHSy)::after{content:none!important;display:none!important}
+html body .card .hoverbar button:not(#tbHSx):not(#tbHSy) svg{
+ color:#ffffff!important;width:21px!important;height:21px!important;stroke-width:1.9!important;
+ filter:drop-shadow(0 1px 2px rgba(0,0,0,.65)) drop-shadow(0 3px 9px rgba(0,0,0,.38));
+ transition:transform .42s cubic-bezier(.16,1,.3,1),filter .34s ease,color .28s ease!important}
+html body .card:hover .hoverbar button:not(#tbHSx):not(#tbHSy),
+html body .card:focus-within .hoverbar button:not(#tbHSx):not(#tbHSy),
+html body .card.hb-open .hoverbar button:not(#tbHSx):not(#tbHSy){
+ opacity:1!important;transform:translate3d(0,0,0) scale(1)!important;pointer-events:auto!important}
+html body .card:hover .hoverbar button:nth-child(1):not(#tbHSx):not(#tbHSy),
+html body .card:focus-within .hoverbar button:nth-child(1):not(#tbHSx):not(#tbHSy),
+html body .card.hb-open .hoverbar button:nth-child(1):not(#tbHSx):not(#tbHSy){transition-delay:.02s,.02s,0s!important}
+html body .card:hover .hoverbar button:nth-child(2):not(#tbHSx):not(#tbHSy),
+html body .card:focus-within .hoverbar button:nth-child(2):not(#tbHSx):not(#tbHSy),
+html body .card.hb-open .hoverbar button:nth-child(2):not(#tbHSx):not(#tbHSy){transition-delay:.10s,.10s,0s!important}
+html body .card:hover .hoverbar button:nth-child(3):not(#tbHSx):not(#tbHSy),
+html body .card:focus-within .hoverbar button:nth-child(3):not(#tbHSx):not(#tbHSy),
+html body .card.hb-open .hoverbar button:nth-child(3):not(#tbHSx):not(#tbHSy){transition-delay:.18s,.18s,0s!important}
+html body .card .hoverbar button:not(#tbHSx):not(#tbHSy):hover,
+html body .card .hoverbar button:not(#tbHSx):not(#tbHSy):focus-visible{color:#ffd873!important;background:transparent!important}
+html body .card .hoverbar button:not(#tbHSx):not(#tbHSy):hover svg,
+html body .card .hoverbar button:not(#tbHSx):not(#tbHSy):focus-visible svg{
+ color:#ffd873!important;transform:scale(1.28) translateX(-2px)!important;
+ filter:drop-shadow(0 1px 2px rgba(0,0,0,.55)) drop-shadow(0 0 10px rgba(255,216,115,.9))}
+html body .card .hoverbar button:not(#tbHSx):not(#tbHSy):active svg{transform:scale(.92)!important;transition-duration:.14s!important}
+html body .card .hoverbar button.wished:not(#tbHSx):not(#tbHSy){color:#ff5c7a!important;background:transparent!important}
+html body .card .hoverbar button.wished:not(#tbHSx):not(#tbHSy) svg{color:#ff5c7a!important;fill:#ff5c7a!important;filter:drop-shadow(0 1px 2px rgba(0,0,0,.55)) drop-shadow(0 0 9px rgba(255,92,122,.85))}
+@media(hover:hover) and (pointer:fine){
+ html body .card .ph img{transition:transform 1.1s cubic-bezier(.16,1,.3,1)!important}
+ html body .card:hover .ph img{transform:scale(1.055)!important}}
+@media(hover:none),(pointer:coarse){
+ html body .card .hoverbar:not(#tbHSx):not(#tbHSy){right:8px!important;gap:8px!important}
+ html body .card .hoverbar button:not(#tbHSx):not(#tbHSy){width:38px!important;height:38px!important;background:transparent!important}
+ html body .card .hoverbar button:not(#tbHSx):not(#tbHSy) svg{width:22px!important;height:22px!important}}
+@media(prefers-reduced-motion:reduce){
+ html body .card .hoverbar button:not(#tbHSx):not(#tbHSy),
+ html body .card .hoverbar button:not(#tbHSx):not(#tbHSy) svg,
+ html body .card .ph img{transition:none!important;animation:none!important}}
+</style>
+
+<style id="tbHoverMotionBoxes">
+/* DEMO: white rounded-square boxes (eye / share / heart), smooth staggered slide motion */
+.card .ph::after{content:none!important;display:none!important;background:none!important}
+html body .card .hoverbar:not(#tbHMx):not(#tbHMy){
+ top:42%!important;right:12px!important;gap:10px!important;transform:translateY(-50%)!important;z-index:6!important}
+html body .card .hoverbar button:not(#tbHMx):not(#tbHMy){
+ width:48px!important;height:48px!important;padding:0!important;
+ background:#ffffff!important;background-color:#ffffff!important;background-image:none!important;
+ border:1px solid rgba(17,17,17,.07)!important;border-radius:15px!important;
+ box-shadow:0 12px 26px rgba(0,0,0,.20),0 2px 6px rgba(0,0,0,.10)!important;
+ color:#111111!important;cursor:pointer!important;-webkit-tap-highlight-color:transparent;
+ opacity:0!important;visibility:hidden!important;pointer-events:none!important;
+ transform:translate3d(52px,0,0) scale(.72) rotate(5deg)!important;
+ transition:opacity .5s cubic-bezier(.16,1,.3,1) var(--hm-out,0s),
+   transform .62s cubic-bezier(.16,1,.3,1) var(--hm-out,0s),
+   visibility 0s linear .7s,
+   background-color .28s ease,color .28s ease,box-shadow .32s ease!important;
+ will-change:transform,opacity;backface-visibility:hidden}
+/* leaving: cascade out bottom-first */
+html body .card .hoverbar button:nth-child(1):not(#tbHMx):not(#tbHMy){--hm-out:.14s}
+html body .card .hoverbar button:nth-child(2):not(#tbHMx):not(#tbHMy){--hm-out:.07s}
+html body .card .hoverbar button:nth-child(3):not(#tbHMx):not(#tbHMy){--hm-out:0s}
+html body .card .hoverbar button:not(#tbHMx):not(#tbHMy)::before,
+html body .card .hoverbar button:not(#tbHMx):not(#tbHMy)::after{content:none!important;display:none!important}
+html body .card .hoverbar button:not(#tbHMx):not(#tbHMy) svg{
+ color:#111111!important;width:23px!important;height:23px!important;stroke-width:2.1!important;
+ filter:none!important;pointer-events:none;
+ transition:transform .4s cubic-bezier(.16,1,.3,1),color .28s ease!important}
+/* entering: silky slide-in, staggered top-first (eye, share, heart) */
+html body .card:hover .hoverbar button:not(#tbHMx):not(#tbHMy),
+html body .card:focus-within .hoverbar button:not(#tbHMx):not(#tbHMy),
+html body .card.hb-open .hoverbar button:not(#tbHMx):not(#tbHMy){
+ opacity:1!important;visibility:visible!important;pointer-events:auto!important;
+ transform:translate3d(0,0,0) scale(1) rotate(0deg)!important}
+html body .card:hover .hoverbar button:nth-child(1):not(#tbHMx):not(#tbHMy),
+html body .card:focus-within .hoverbar button:nth-child(1):not(#tbHMx):not(#tbHMy),
+html body .card.hb-open .hoverbar button:nth-child(1):not(#tbHMx):not(#tbHMy){transition-delay:.02s,.02s,0s,0s,0s,0s!important}
+html body .card:hover .hoverbar button:nth-child(2):not(#tbHMx):not(#tbHMy),
+html body .card:focus-within .hoverbar button:nth-child(2):not(#tbHMx):not(#tbHMy),
+html body .card.hb-open .hoverbar button:nth-child(2):not(#tbHMx):not(#tbHMy){transition-delay:.11s,.11s,0s,0s,0s,0s!important}
+html body .card:hover .hoverbar button:nth-child(3):not(#tbHMx):not(#tbHMy),
+html body .card:focus-within .hoverbar button:nth-child(3):not(#tbHMx):not(#tbHMy),
+html body .card.hb-open .hoverbar button:nth-child(3):not(#tbHMx):not(#tbHMy){transition-delay:.20s,.20s,0s,0s,0s,0s!important}
+/* icon hover: box inverts to black, icon white and lifts */
+html body .card .hoverbar button:not(#tbHMx):not(#tbHMy):hover,
+html body .card .hoverbar button:not(#tbHMx):not(#tbHMy):focus-visible{
+ background:#111111!important;background-color:#111111!important;color:#ffffff!important;outline:none!important;
+ box-shadow:0 16px 32px rgba(0,0,0,.30),0 3px 8px rgba(0,0,0,.16)!important}
+html body .card .hoverbar button:not(#tbHMx):not(#tbHMy):hover svg,
+html body .card .hoverbar button:not(#tbHMx):not(#tbHMy):focus-visible svg{
+ color:#ffffff!important;transform:scale(1.14) translateY(-1px)!important;filter:none!important}
+html body .card .hoverbar button:not(#tbHMx):not(#tbHMy):active svg{transform:scale(.9)!important;transition-duration:.14s!important}
+/* wished heart: white box stays, heart fills pink */
+html body .card .hoverbar button.wished:not(#tbHMx):not(#tbHMy){
+ background:#ffffff!important;background-color:#ffffff!important;color:#ff4d6d!important}
+html body .card .hoverbar button.wished:not(#tbHMx):not(#tbHMy) svg{
+ color:#ff4d6d!important;fill:#ff4d6d!important;filter:none!important}
+html body .card .hoverbar button.wished:not(#tbHMx):not(#tbHMy):hover{background:#111111!important;background-color:#111111!important}
+@media(hover:hover) and (pointer:fine){
+ html body .card .ph img{transition:transform 1.1s cubic-bezier(.16,1,.3,1)!important}
+ html body .card:hover .ph img{transform:scale(1.055)!important}}
+@media(hover:none),(pointer:coarse){
+ html body .card .hoverbar:not(#tbHMx):not(#tbHMy){right:10px!important;gap:9px!important}
+ html body .card .hoverbar button:not(#tbHMx):not(#tbHMy){width:46px!important;height:46px!important;border-radius:14px!important}
+ html body .card .hoverbar button:not(#tbHMx):not(#tbHMy) svg{width:22px!important;height:22px!important}}
+@media(prefers-reduced-motion:reduce){
+ html body .card .hoverbar button:not(#tbHMx):not(#tbHMy),
+ html body .card .hoverbar button:not(#tbHMx):not(#tbHMy) svg,
+ html body .card .ph img{transition:none!important;animation:none!important}}
+
+html body .card .hoverbar button:nth-child(1):not(#tbHMx):not(#tbHMy),
+html body .card .hoverbar button:nth-child(2):not(#tbHMx):not(#tbHMy),
+html body .card .hoverbar button:nth-child(3):not(#tbHMx):not(#tbHMy){
+ transform:translate3d(52px,0,0) scale(.72) rotate(5deg)!important}
+html body .card:hover .hoverbar button:nth-child(1):not(#tbHMx):not(#tbHMy),
+html body .card:hover .hoverbar button:nth-child(2):not(#tbHMx):not(#tbHMy),
+html body .card:hover .hoverbar button:nth-child(3):not(#tbHMx):not(#tbHMy),
+html body .card:focus-within .hoverbar button:nth-child(1):not(#tbHMx):not(#tbHMy),
+html body .card:focus-within .hoverbar button:nth-child(2):not(#tbHMx):not(#tbHMy),
+html body .card:focus-within .hoverbar button:nth-child(3):not(#tbHMx):not(#tbHMy),
+html body .card.hb-open .hoverbar button:nth-child(1):not(#tbHMx):not(#tbHMy),
+html body .card.hb-open .hoverbar button:nth-child(2):not(#tbHMx):not(#tbHMy),
+html body .card.hb-open .hoverbar button:nth-child(3):not(#tbHMx):not(#tbHMy){
+ transform:translate3d(0,0,0) scale(1) rotate(0deg)!important}
+</style>
+
+<style id="tbHoverMotionSpring">
+/* DEMO v2: more beautiful spring motion — soft overshoot, glassy white boxes, gold sheen */
+html body .card .hoverbar:not(#tbHMx):not(#tbHMy){gap:11px!important;perspective:700px}
+html body .card .hoverbar button:not(#tbHMx):not(#tbHMy){
+ background:linear-gradient(145deg,#ffffff 0%,#ffffff 58%,#f4f1ea 100%)!important;
+ border:1px solid rgba(197,160,74,.28)!important;border-radius:16px!important;
+ box-shadow:0 14px 30px rgba(0,0,0,.18),0 3px 8px rgba(0,0,0,.10),inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(197,160,74,.14)!important;
+ overflow:hidden!important;
+ transform:translate3d(58px,10px,0) scale(.66) rotate(7deg)!important;
+ transition:opacity .42s ease var(--hm-out,0s),
+   transform .72s cubic-bezier(.34,1.45,.5,1) var(--hm-out,0s),
+   visibility 0s linear .78s,
+   background-color .3s ease,color .3s ease,box-shadow .38s ease,border-color .3s ease!important}
+html body .card .hoverbar button:not(#tbHMx):not(#tbHMy)::before{
+ content:""!important;display:block!important;position:absolute!important;inset:0!important;
+ background:linear-gradient(115deg,transparent 32%,rgba(243,229,187,.75) 50%,transparent 68%)!important;
+ transform:translateX(-130%) skewX(-12deg)!important;transition:transform .65s cubic-bezier(.22,1,.36,1)!important;pointer-events:none!important}
+html body .card .hoverbar button:not(#tbHMx):not(#tbHMy)::after{content:none!important;display:none!important}
+html body .card .hoverbar button:not(#tbHMx):not(#tbHMy) svg{
+ position:relative!important;z-index:1!important;
+ transition:transform .52s cubic-bezier(.34,1.7,.5,1),color .28s ease!important}
+html body .card:hover .hoverbar button:not(#tbHMx):not(#tbHMy),
+html body .card:focus-within .hoverbar button:not(#tbHMx):not(#tbHMy),
+html body .card.hb-open .hoverbar button:not(#tbHMx):not(#tbHMy){
+ transform:translate3d(0,0,0) scale(1) rotate(0deg)!important}
+html body .card:hover .hoverbar button:nth-child(1):not(#tbHMx):not(#tbHMy),
+html body .card:focus-within .hoverbar button:nth-child(1):not(#tbHMx):not(#tbHMy),
+html body .card.hb-open .hoverbar button:nth-child(1):not(#tbHMx):not(#tbHMy){transition-delay:.02s,.02s,0s,0s,0s,0s,0s!important}
+html body .card:hover .hoverbar button:nth-child(2):not(#tbHMx):not(#tbHMy),
+html body .card:focus-within .hoverbar button:nth-child(2):not(#tbHMx):not(#tbHMy),
+html body .card.hb-open .hoverbar button:nth-child(2):not(#tbHMx):not(#tbHMy){transition-delay:.12s,.12s,0s,0s,0s,0s,0s!important}
+html body .card:hover .hoverbar button:nth-child(3):not(#tbHMx):not(#tbHMy),
+html body .card:focus-within .hoverbar button:nth-child(3):not(#tbHMx):not(#tbHMy),
+html body .card.hb-open .hoverbar button:nth-child(3):not(#tbHMx):not(#tbHMy){transition-delay:.22s,.22s,0s,0s,0s,0s,0s!important}
+html body .card .hoverbar button:not(#tbHMx):not(#tbHMy):hover,
+html body .card .hoverbar button:not(#tbHMx):not(#tbHMy):focus-visible{
+ background:#111111!important;background-color:#111111!important;background-image:linear-gradient(145deg,#2b2b2b,#000000)!important;
+ border-color:rgba(212,175,55,.75)!important;
+ box-shadow:0 18px 36px rgba(0,0,0,.32),0 0 0 3px rgba(212,175,55,.28),0 10px 26px rgba(212,175,55,.35)!important}
+html body .card .hoverbar button:not(#tbHMx):not(#tbHMy):hover::before,
+html body .card .hoverbar button:not(#tbHMx):not(#tbHMy):focus-visible::before{transform:translateX(130%) skewX(-12deg)!important}
+html body .card .hoverbar button:not(#tbHMx):not(#tbHMy):hover svg,
+html body .card .hoverbar button:not(#tbHMx):not(#tbHMy):focus-visible svg{transform:scale(1.16) translateY(-1px) rotate(-2deg)!important}
+html body .card .hoverbar button:not(#tbHMx):not(#tbHMy):active svg{transform:scale(.88)!important;transition-duration:.16s!important}
+html body .card .hoverbar button.wished:not(#tbHMx):not(#tbHMy){
+ background:linear-gradient(145deg,#ffffff,#fff1f4)!important;border-color:rgba(255,77,109,.45)!important;
+ box-shadow:0 14px 30px rgba(255,77,109,.25),0 3px 8px rgba(0,0,0,.10)!important}
+@media(hover:hover) and (pointer:fine){
+ html body .card .ph img{transition:transform 1.25s cubic-bezier(.16,1,.3,1)!important}
+ html body .card:hover .ph img{transform:scale(1.06)!important}}
+@media(prefers-reduced-motion:reduce){
+ html body .card .hoverbar button:not(#tbHMx):not(#tbHMy),
+ html body .card .hoverbar button:not(#tbHMx):not(#tbHMy)::before,
+ html body .card .hoverbar button:not(#tbHMx):not(#tbHMy) svg{transition:none!important;animation:none!important}}
+</style>
+
+<style id="tbHoverMotionPremium">
+/* DEMO v3: premium glass boxes — blur-in spring, gold hairline, sheen, pulse ring, soft glow */
+html body .card .hoverbar:not(#tbHMx):not(#tbHMy){gap:12px!important;perspective:900px}
+html body .card .hoverbar button:not(#tbHMx):not(#tbHMy){
+ background:linear-gradient(150deg,rgba(255,255,255,.96),rgba(255,255,255,.88) 55%,rgba(247,241,223,.92))!important;
+ -webkit-backdrop-filter:blur(10px) saturate(1.25);backdrop-filter:blur(10px) saturate(1.25);
+ border:1px solid rgba(197,160,74,.38)!important;border-radius:17px!important;
+ box-shadow:0 18px 38px rgba(0,0,0,.20),0 4px 10px rgba(0,0,0,.10),inset 0 1px 0 rgba(255,255,255,1),inset 0 -8px 16px rgba(197,160,74,.10)!important;
+ opacity:0!important;visibility:hidden!important;pointer-events:none!important;
+ filter:blur(7px);
+ transform:translate3d(64px,14px,0) scale(.62) rotate(8deg) rotateY(-28deg)!important;
+ transition:opacity .46s cubic-bezier(.22,1,.36,1) var(--hm-out,0s),
+   transform .82s cubic-bezier(.30,1.55,.48,1) var(--hm-out,0s),
+   filter .55s ease var(--hm-out,0s),
+   visibility 0s linear .9s,
+   background-color .32s ease,color .32s ease,box-shadow .42s ease,border-color .32s ease!important}
+html body .card:hover .hoverbar button:not(#tbHMx):not(#tbHMy),
+html body .card:focus-within .hoverbar button:not(#tbHMx):not(#tbHMy),
+html body .card.hb-open .hoverbar button:not(#tbHMx):not(#tbHMy){
+ opacity:1!important;visibility:visible!important;pointer-events:auto!important;filter:blur(0);
+ transform:translate3d(0,0,0) scale(1) rotate(0deg) rotateY(0deg)!important;
+ animation:tbHmGlow 2.8s ease-in-out infinite}
+html body .card:hover .hoverbar button:nth-child(1):not(#tbHMx):not(#tbHMy),
+html body .card:focus-within .hoverbar button:nth-child(1):not(#tbHMx):not(#tbHMy),
+html body .card.hb-open .hoverbar button:nth-child(1):not(#tbHMx):not(#tbHMy){transition-delay:.02s,.02s,.02s,0s,0s,0s,0s,0s!important;animation-delay:.85s}
+html body .card:hover .hoverbar button:nth-child(2):not(#tbHMx):not(#tbHMy),
+html body .card:focus-within .hoverbar button:nth-child(2):not(#tbHMx):not(#tbHMy),
+html body .card.hb-open .hoverbar button:nth-child(2):not(#tbHMx):not(#tbHMy){transition-delay:.13s,.13s,.13s,0s,0s,0s,0s,0s!important;animation-delay:1.05s}
+html body .card:hover .hoverbar button:nth-child(3):not(#tbHMx):not(#tbHMy),
+html body .card:focus-within .hoverbar button:nth-child(3):not(#tbHMx):not(#tbHMy),
+html body .card.hb-open .hoverbar button:nth-child(3):not(#tbHMx):not(#tbHMy){transition-delay:.24s,.24s,.24s,0s,0s,0s,0s,0s!important;animation-delay:1.25s}
+@keyframes tbHmGlow{
+ 0%,100%{box-shadow:0 18px 38px rgba(0,0,0,.20),0 4px 10px rgba(0,0,0,.10),inset 0 1px 0 rgba(255,255,255,1),inset 0 -8px 16px rgba(197,160,74,.10)}
+ 50%{box-shadow:0 20px 42px rgba(0,0,0,.22),0 0 0 3px rgba(212,175,55,.16),0 12px 30px rgba(212,175,55,.28),inset 0 1px 0 rgba(255,255,255,1)}}
+html body .card .hoverbar button:not(#tbHMx):not(#tbHMy)::before{
+ background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.95) 48%,rgba(243,229,187,.85) 54%,transparent 70%)!important;
+ transition:transform .8s cubic-bezier(.22,1,.36,1)!important}
+html body .card .hoverbar button:not(#tbHMx):not(#tbHMy)::after{
+ content:""!important;display:block!important;position:absolute!important;inset:0!important;border-radius:17px!important;
+ border:1px solid rgba(212,175,55,.0);opacity:0;pointer-events:none!important}
+html body .card .hoverbar button:not(#tbHMx):not(#tbHMy) svg{
+ width:24px!important;height:24px!important;stroke-width:2!important;
+ transition:transform .55s cubic-bezier(.30,1.8,.48,1),color .3s ease!important}
+html body .card .hoverbar button:not(#tbHMx):not(#tbHMy):hover,
+html body .card .hoverbar button:not(#tbHMx):not(#tbHMy):focus-visible{
+ background:linear-gradient(150deg,#333333,#000000 65%)!important;background-color:#000!important;color:#f3e5bb!important;
+ border-color:rgba(212,175,55,.9)!important;animation:none!important;
+ box-shadow:0 22px 44px rgba(0,0,0,.36),0 0 0 4px rgba(212,175,55,.24),0 14px 34px rgba(212,175,55,.42)!important}
+html body .card .hoverbar button:not(#tbHMx):not(#tbHMy):hover::after,
+html body .card .hoverbar button:not(#tbHMx):not(#tbHMy):focus-visible::after{
+ animation:tbHmPulse .85s cubic-bezier(.22,1,.36,1) forwards}
+@keyframes tbHmPulse{
+ 0%{opacity:.9;transform:scale(1);border-color:rgba(212,175,55,.85)}
+ 100%{opacity:0;transform:scale(1.32);border-color:rgba(212,175,55,0)}}
+html body .card .hoverbar button:not(#tbHMx):not(#tbHMy):hover svg,
+html body .card .hoverbar button:not(#tbHMx):not(#tbHMy):focus-visible svg{
+ color:#f3e5bb!important;transform:scale(1.2) translateY(-1px) rotate(-3deg)!important}
+html body .card .hoverbar button:not(#tbHMx):not(#tbHMy):active{transform:scale(.94)!important;transition-duration:.18s!important}
+html body .card .hoverbar button.wished:not(#tbHMx):not(#tbHMy){
+ background:linear-gradient(150deg,#ffffff,#fff0f3)!important;border-color:rgba(255,77,109,.55)!important;color:#ff4d6d!important}
+html body .card .hoverbar button.wished:not(#tbHMx):not(#tbHMy) svg{color:#ff4d6d!important;fill:#ff4d6d!important}
+html body .card .hoverbar button.wished:not(#tbHMx):not(#tbHMy):hover{background:linear-gradient(150deg,#333,#000)!important}
+@media(hover:hover) and (pointer:fine){
+ html body .card .ph img{transition:transform 1.4s cubic-bezier(.16,1,.3,1),filter 1s ease!important}
+ html body .card:hover .ph img{transform:scale(1.065)!important;filter:brightness(1.03) saturate(1.06)}}
+@media(hover:none),(pointer:coarse){
+ html body .card .hoverbar button:not(#tbHMx):not(#tbHMy){width:47px!important;height:47px!important;border-radius:16px!important}}
+@media(prefers-reduced-motion:reduce){
+ html body .card .hoverbar button:not(#tbHMx):not(#tbHMy),
+ html body .card .hoverbar button:not(#tbHMx):not(#tbHMy)::before,
+ html body .card .hoverbar button:not(#tbHMx):not(#tbHMy)::after,
+ html body .card .hoverbar button:not(#tbHMx):not(#tbHMy) svg,
+ html body .card .ph img{transition:none!important;animation:none!important;filter:none!important}}
+</style>
+<style id="tbHoverMotionSilk">
+/* DEMO v4: silk arc entrance — each box sweeps in on its own curve, icon micro-motion */
+html body .card .hoverbar:not(#tbHMx):not(#tbHMy){gap:12px!important;perspective:1100px}
+html body .card .hoverbar button:not(#tbHMx):not(#tbHMy){
+ background:linear-gradient(155deg,rgba(255,255,255,.98),rgba(255,255,255,.90) 52%,rgba(250,243,225,.94))!important;
+ border:1px solid rgba(197,160,74,.42)!important;border-radius:18px!important;
+ box-shadow:0 20px 42px rgba(0,0,0,.20),0 5px 12px rgba(0,0,0,.10),inset 0 1px 0 #fff,inset 0 -10px 18px rgba(197,160,74,.12)!important;
+ opacity:0!important;visibility:hidden!important;pointer-events:none!important;filter:blur(8px) saturate(.7);
+ transition:opacity .5s cubic-bezier(.22,1,.36,1) var(--hm-out,0s),
+   transform .9s cubic-bezier(.26,1.42,.42,1) var(--hm-out,0s),
+   filter .62s cubic-bezier(.22,1,.36,1) var(--hm-out,0s),
+   visibility 0s linear .98s,
+   background-color .32s ease,color .32s ease,box-shadow .45s ease,border-color .32s ease!important}
+/* arc origins: eye drops from upper-right, share straight, heart rises from lower-right */
+html body .card .hoverbar button:nth-child(1):not(#tbHMx):not(#tbHMy){transform:translate3d(70px,-26px,0) scale(.58) rotate(10deg) rotateY(-34deg)!important}
+html body .card .hoverbar button:nth-child(2):not(#tbHMx):not(#tbHMy){transform:translate3d(78px,0,0) scale(.58) rotate(6deg) rotateY(-38deg)!important}
+html body .card .hoverbar button:nth-child(3):not(#tbHMx):not(#tbHMy){transform:translate3d(70px,26px,0) scale(.58) rotate(2deg) rotateY(-34deg)!important}
+html body .card:hover .hoverbar button:not(#tbHMx):not(#tbHMy),
+html body .card:focus-within .hoverbar button:not(#tbHMx):not(#tbHMy),
+html body .card.hb-open .hoverbar button:not(#tbHMx):not(#tbHMy){
+ opacity:1!important;visibility:visible!important;pointer-events:auto!important;filter:blur(0) saturate(1);
+ transform:translate3d(0,0,0) scale(1) rotate(0deg) rotateY(0deg)!important}
+html body .card:hover .hoverbar button:nth-child(1):not(#tbHMx):not(#tbHMy),
+html body .card:focus-within .hoverbar button:nth-child(1):not(#tbHMx):not(#tbHMy),
+html body .card.hb-open .hoverbar button:nth-child(1):not(#tbHMx):not(#tbHMy){transition-delay:.02s,.02s,.02s,0s,0s,0s,0s,0s!important;animation-delay:.95s}
+html body .card:hover .hoverbar button:nth-child(2):not(#tbHMx):not(#tbHMy),
+html body .card:focus-within .hoverbar button:nth-child(2):not(#tbHMx):not(#tbHMy),
+html body .card.hb-open .hoverbar button:nth-child(2):not(#tbHMx):not(#tbHMy){transition-delay:.14s,.14s,.14s,0s,0s,0s,0s,0s!important;animation-delay:1.18s}
+html body .card:hover .hoverbar button:nth-child(3):not(#tbHMx):not(#tbHMy),
+html body .card:focus-within .hoverbar button:nth-child(3):not(#tbHMx):not(#tbHMy),
+html body .card.hb-open .hoverbar button:nth-child(3):not(#tbHMx):not(#tbHMy){transition-delay:.26s,.26s,.26s,0s,0s,0s,0s,0s!important;animation-delay:1.41s}
+html body .card .hoverbar button:not(#tbHMx):not(#tbHMy)::before{
+ background:linear-gradient(112deg,transparent 28%,rgba(255,255,255,.98) 46%,rgba(243,229,187,.92) 53%,transparent 71%)!important;
+ transition:transform .9s cubic-bezier(.22,1,.36,1)!important}
+html body .card .hoverbar button:not(#tbHMx):not(#tbHMy)::after{border-radius:18px!important}
+html body .card .hoverbar button:not(#tbHMx):not(#tbHMy) svg{
+ width:24px!important;height:24px!important;stroke-width:2!important;
+ transition:transform .6s cubic-bezier(.26,1.75,.42,1),color .3s ease!important}
+/* magnetic lift toward viewer on icon hover */
+html body .card .hoverbar button:not(#tbHMx):not(#tbHMy):hover,
+html body .card .hoverbar button:not(#tbHMx):not(#tbHMy):focus-visible{
+ background:linear-gradient(155deg,#3a3a3a,#000 62%)!important;background-color:#000!important;color:#f6e8c2!important;
+ border-color:rgba(212,175,55,.95)!important;animation:none!important;
+ transform:translate3d(-4px,-2px,0) scale(1.06)!important;transition-delay:0s!important;
+ box-shadow:0 26px 50px rgba(0,0,0,.38),0 0 0 4px rgba(212,175,55,.26),0 16px 38px rgba(212,175,55,.45),inset 0 1px 0 rgba(255,255,255,.35)!important}
+html body .card .hoverbar button:not(#tbHMx):not(#tbHMy):active{
+ transform:translate3d(-2px,0,0) scale(.93)!important;transition-duration:.16s!important}
+/* per-icon micro-motion: eye looks, share spins gently, heart beats */
+html body .card .hoverbar button:nth-child(1):not(#tbHMx):not(#tbHMy):hover svg,
+html body .card .hoverbar button:nth-child(1):not(#tbHMx):not(#tbHMy):focus-visible svg{color:#f6e8c2!important;transform:scale(1.22) translateY(-1px)!important}
+html body .card .hoverbar button:nth-child(2):not(#tbHMx):not(#tbHMy):hover svg,
+html body .card .hoverbar button:nth-child(2):not(#tbHMx):not(#tbHMy):focus-visible svg{color:#f6e8c2!important;transform:scale(1.18) rotate(14deg)!important}
+html body .card .hoverbar button:nth-child(3):not(#tbHMx):not(#tbHMy):hover svg,
+html body .card .hoverbar button:nth-child(3):not(#tbHMx):not(#tbHMy):focus-visible svg{color:#ffd9e1!important;animation:tbHmBeat .72s cubic-bezier(.22,1,.36,1) infinite}
+@keyframes tbHmBeat{0%,100%{transform:scale(1.16)}28%{transform:scale(1.32)}46%{transform:scale(1.2)}64%{transform:scale(1.3)}}
+html body .card .hoverbar button.wished:not(#tbHMx):not(#tbHMy){
+ background:linear-gradient(155deg,#ffffff,#ffeef2)!important;border-color:rgba(255,77,109,.6)!important;color:#ff4d6d!important}
+html body .card .hoverbar button.wished:not(#tbHMx):not(#tbHMy) svg{color:#ff4d6d!important;fill:#ff4d6d!important}
+@media(hover:hover) and (pointer:fine){
+ html body .card .ph img{transition:transform 1.55s cubic-bezier(.16,1,.3,1),filter 1.1s ease!important}
+ html body .card:hover .ph img{transform:scale(1.07)!important;filter:brightness(1.035) saturate(1.07)}}
+@media(hover:none),(pointer:coarse){
+ html body .card .hoverbar button:not(#tbHMx):not(#tbHMy){width:47px!important;height:47px!important;border-radius:17px!important}}
+@media(prefers-reduced-motion:reduce){
+ html body .card .hoverbar button:not(#tbHMx):not(#tbHMy),
+ html body .card .hoverbar button:not(#tbHMx):not(#tbHMy)::before,
+ html body .card .hoverbar button:not(#tbHMx):not(#tbHMy)::after,
+ html body .card .hoverbar button:not(#tbHMx):not(#tbHMy) svg,
+ html body .card .ph img{transition:none!important;animation:none!important;filter:none!important}}
+</style>
+<!-- hoverMotionLive -->
 </body>
 </html>
