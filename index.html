@@ -823,7 +823,6 @@ footer .fline{padding:3px 0!important;font-size:12.5px!important}
  .foot-in{grid-template-columns:1fr 1fr!important;gap:18px!important;padding:22px 14px 12px!important}
 }
 
-/* স্বপ্ন দেখুন — উপরে, কমপ্যাক্ট */
 .story-top{margin-top:18px!important;border-radius:22px;overflow:hidden;max-width:1240px;margin-left:auto;margin-right:auto}
 .story-top .story-in{padding:22px 20px!important;gap:24px!important;grid-template-columns:.85fr 1.15fr}
 .story-top img#storyImg{aspect-ratio:4/3!important;max-height:320px;width:100%}
@@ -1024,15 +1023,6 @@ footer img.flogo-img{background:#fffdf6!important;border:1px solid rgba(212,175,
 }
 @media(max-width:380px){header .brand,header .brand .logo-anim{width:114px!important}.brand .logo-name{font-size:12px!important}}
 </style>
-<style>
-/* storyFix: full emblem in স্বপ্ন দেখুন, centered text/button */
-.story-top .story-in>div:last-child{text-align:center;display:flex;flex-direction:column;align-items:center}
-.story-top .logo-home{width:280px;max-width:90%;margin:0 auto 6px}
-.story-top .logo-anim img.story-logo{width:auto!important;height:110px!important;max-width:220px;aspect-ratio:auto!important;object-fit:contain!important;object-position:center center!important;margin:0 auto}
-.story-top .eyebrow,.story-top h2,.story-top .story-sub{text-align:center}
-.story-top .btn-dark{align-self:center}
-@media(max-width:640px){.story-top .logo-anim img.story-logo{height:90px!important}}
-</style>
 </head>
 <body>
 <div class="announce"><div class="marquee"><span>✦ সারা বাংলাদেশে ক্যাশ অন ডেলিভারি</span><span>✦ হোম ডেলিভারি</span><span>✦ নতুন কালেকশন এসেছে</span><span>✦ প্রিমিয়াম কোয়ালিটি, সৎ দাম</span><span>✦ সারা বাংলাদেশে ক্যাশ অন ডেলিভারি</span><span>✦ হোম ডেলিভারি</span><span>✦ নতুন কালেকশন এসেছে</span><span>✦ প্রিমিয়াম কোয়ালিটি, সৎ দাম</span></div></div>
@@ -1132,20 +1122,6 @@ footer img.flogo-img{background:#fffdf6!important;border:1px solid rgba(212,175,
   <p class="empty" id="empty" style="display:none">কোনো পণ্য পাওয়া যায়নি · No product found.</p>
 </main>
 
-<section class="story story-top reveal" id="storySec">
-  <div class="story-in">
-    <img decoding="async" id="storyImg" alt="তাইয়েবা বুটিকের শাড়ির কালেকশন" loading="lazy">
-    <div>
-      <button class="logo-home" onclick="goHome()" aria-label="তাইয়েবা বুটিক হোম" title="হোম"><span class="logo-anim"><img decoding="async" loading="lazy" class="story-logo js-logo" alt="তাইয়েবা বুটিক"><span class="logo-name">TAIYEBA</span><span class="logo-sub">BOUTIQUE</span></span></button>
-      <div class="eyebrow">আমাদের গল্প</div>
-      <h2>স্বপ্ন দেখুন</h2>
-      <div class="story-sub">প্রতিদিনের সৌন্দর্য, যত্নে বোনা</div>
-      <p>তাইয়েবা বুটিকের শুরু একটা সহজ বিশ্বাস থেকে — প্রতিটি নারীর প্রাপ্য এমন পোশাক, যা দেখতে যেমন সুন্দর, পরতেও তেমন আরামদায়ক। হাতে বোনা জামদানি থেকে মার্জিত আবায়া — সবকিছুতেই সেই যত্ন।</p>
-      <p>আমরা দাম রাখি সৎ, কোয়ালিটিতে আপস করি না — যাতে আজকের বেছে নেওয়া পোশাকটা বছরের পর বছর প্রিয় থাকে।</p>
-      <button class="btn-dark" onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'})">কালেকশন দেখুন</button>
-    </div>
-  </div>
-</section>
 
 <section class="section reveal" id="giftSec">
   <div class="sec-head">
@@ -3244,7 +3220,7 @@ function pickCat(n){cat=n;render();document.getElementById('shop').scrollIntoVie
 function firstImg(c){const p=P.find(x=>x.cat===c&&x.img);return p?p.img:''}
 function setHeroTiles(){
  const story=P.filter(p=>p.cat==='Saree'&&p.img)[1]||P.find(p=>p.cat==='Saree'&&p.img);
- if(story)$('storyImg').src=story.img;
+ if(story&&$('storyImg'))$('storyImg').src=story.img;
  const names=['Saree','Three-Piece','Two-Piece','Burqa'];
  $('tiles').innerHTML=names.map(n=>{const c=P.filter(p=>p.cat===n).length;
   const imgs=P.filter(p=>p.cat===n&&p.img).map(p=>p.img);
@@ -3462,7 +3438,7 @@ const I18N=[
 ["আপনার নাম","Your name"],["রেটিং","Rating"],["আপনার মতামত","Your review"],
 ["পণ্যটা কেমন লাগলো লিখুন","Tell us how you liked it"],["রিভিউ দিন","Submit Review"],
 ["আরো পণ্য দেখুন","More Products"],["কাজ","Work"],["মাপ","Measurement"],["যত্ন","Care"],
-["ব্লাউজ পিস","Blouse Piece"],["আমাদের গল্প","Our Story"],["স্বপ্ন দেখুন","Dream With Us"],["প্রতিদিনের সৌন্দর্য, যত্নে বোনা","Everyday beauty, woven with care"],
+["ব্লাউজ পিস","Blouse Piece"],
 ["প্রতিদিনের সৌন্দর্য,","Everyday beauty,"],["যত্নে বোনা","woven with care"],
 ["কালেকশন দেখুন","View Collection"],
 ["পণ্য হাতে পেয়ে টাকা দিন, অগ্রিম লাগবে না।","Pay when you receive your product — no advance needed."],
