@@ -10,8 +10,14 @@ html{background:#ffffff}
 html,html body{background:#ffffff!important;background-image:none!important;color:#111111!important}
 html body *:not(img):not(video):not(canvas){background-color:#ffffff!important;background-image:none!important}
 html header,html footer{background:#ffffff!important;background-image:none!important;color:#111111!important}
+/* tbWhiteEntry: no black/stop flash, smooth entry */
+html,body{background:#ffffff!important;color:#111111}
+.announce{background:#ffffff!important;color:#111111!important}
+.menu-overlay,.sheet{visibility:hidden}
+html:not(.tb-ready) *,html:not(.tb-ready) *::before,html:not(.tb-ready) *::after{transition:none!important}
+.reveal{opacity:1!important;transform:none!important}
 </style>
-<script>try{if(localStorage.getItem("tb_theme")==="dark")document.documentElement.setAttribute("data-theme","dark")}catch(e){}</script>
+<script>/* tbWhiteEntry: always white first paint, saved dark never paints black on entry */try{localStorage.setItem("tb_theme","light")}catch(e){}document.documentElement.removeAttribute("data-theme");document.documentElement.style.background="#ffffff"</script>
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon.svg">
 <title>তাইয়েবা বুটিক — শাড়ি, থ্রি-পিস, দুই-পিস ও বোরকার অনলাইন দোকান</title>
@@ -3285,7 +3291,7 @@ let deferredInstall=null;
 window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();deferredInstall=e;const b=$("installBtn");if(b)b.style.display="flex";});
 async function installApp(){if(!deferredInstall){toast("ব্রাউজারের মেনু থেকে 'হোম স্ক্রিনে যোগ করুন' চাপুন");return}
  deferredInstall.prompt();try{await deferredInstall.userChoice}catch(e){}deferredInstall=null;const b=$("installBtn");if(b)b.style.display="none";}
-if("serviceWorker" in navigator){window.addEventListener("load",function(){var reg=function(){navigator.serviceWorker.register("sw.js?v=29",{updateViaCache:"none"}).catch(function(){});};if(window.requestIdleCallback)requestIdleCallback(reg,{timeout:3000});else setTimeout(reg,800);});}
+if("serviceWorker" in navigator){window.addEventListener("load",function(){var reg=function(){navigator.serviceWorker.register("sw.js?v=30",{updateViaCache:"none"}).catch(function(){});};if(window.requestIdleCallback)requestIdleCallback(reg,{timeout:3000});else setTimeout(reg,800);});}
 applyWaChat();
 
 // premium-zoom: magnifier lens (desktop) + pinch / double-tap / press-hold (touch) on detail photo
@@ -4009,7 +4015,7 @@ function applyLang(lang){siteLang=lang==="en"?"en":"bn";
  }else restoreNode(document.body)}
 function toggleLang(){applyLang(siteLang==="en"?"bn":"en");
  toast(siteLang==="en"?"Language: English":"ভাষা: বাংলা")}
-try{applyTheme(localStorage.getItem("tb_theme")==="dark"?"dark":"light")}catch(e){applyTheme("light")}
+try{applyTheme("light")}catch(e){applyTheme("light")} /* tbWhiteEntry */
 renderCompareTray();applyLang(siteLang);
 
 /* ===== সম্প্রতি দেখা পণ্য ===== */
@@ -5380,5 +5386,10 @@ html[data-theme="dark"] body #deliverySec .area-search #areaInput{caret-color:#f
 })();
 </script>
 <!-- tbDeliveryCursorLeftBilingualLive -->
+<style id="tbWhiteEntryFinal">/* tbWhiteEntry */
+.menu-overlay.open,.sheet.open{visibility:visible}
+html.tb-ready .menu-overlay{visibility:visible}
+</style>
+<script>/* tbWhiteEntry */requestAnimationFrame(function(){requestAnimationFrame(function(){document.documentElement.classList.add("tb-ready")})});window.addEventListener("load",function(){document.documentElement.classList.add("tb-ready")});</script>
 </body>
 </html>
