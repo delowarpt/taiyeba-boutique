@@ -561,6 +561,7 @@ header .hright{position:relative;z-index:6}
 .topsearch .search input{border-radius:999px;border:1px solid #e3c9b8;background:#fff;padding:10px 16px;box-shadow:inset 0 1px 4px rgba(122,31,61,.06)}
 .topsearch select{border-radius:999px;border:1px solid #e3c9b8;background:#fff;padding:8px 12px}
 @media(max-width:640px){.topsearch{margin:4px 12px;padding:10px 12px;border-radius:14px}.topsearch .toolbar{justify-content:flex-start}}
+/* noColorDots */
 </style>
 
 <style>
@@ -708,8 +709,6 @@ html[data-theme="dark"] header .cartbtn:hover{background:#ffe9b8;color:#5c1226}
  header .cartbtn #cartCount{right:-1px}
 }
 /* Product card design 1: minimal white bar */
-.card .colordots{display:flex;gap:5px;margin:8px 0 2px}
-.card .colordots i{width:13px;height:13px;border-radius:50%;border:1px solid #ddd;display:block}
 .card .quickadd{position:static;left:auto;right:auto;bottom:auto;width:100%;margin-top:10px;background:#fff;color:#111;border:0;border-top:1px solid #eee;border-radius:0;box-shadow:none;padding:11px 4px 2px;display:flex;align-items:center;justify-content:flex-start;gap:8px;font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;opacity:1;transform:none}
 .card .quickadd svg{width:19px;height:19px;display:block;pointer-events:none;stroke:#111}
 .card .quickadd:hover{filter:none;color:#6d0f2b}
@@ -761,7 +760,6 @@ header .brand .logo-anim{width:176px!important}
 .card .info{padding:8px 2px 0!important}
 .card h3{font-size:13px!important;min-height:34px!important;margin:0 0 2px!important}
 .card .price{font-size:14px!important}
-.card .colordots{margin:5px 0 0!important}
 .card .quickadd{padding:8px 4px 2px!important;margin-top:6px!important;font-size:10.5px!important}
 .gift-amounts{margin:8px 0!important}
 .gift-amounts button{padding:9px 16px!important;font-size:15px!important}
@@ -985,8 +983,6 @@ header .cartbtn #cartCount{background:var(--gold2)!important;color:#04382a!impor
 .card h3{font-size:13.5px!important;min-height:35px!important;margin:0 0 3px!important;color:var(--ink)!important;line-height:1.35!important;justify-content:center}
 .card .price{font-size:15px!important;color:var(--emerald)!important;font-weight:800}
 .card .old{color:var(--mut)!important;font-size:12.5px}
-.card .colordots{margin:6px 0 0!important;justify-content:center}
-.card .colordots i{border:1px solid rgba(197,160,74,.7)}
 /* ADD TO BAG: minimal white bar, thin bag icon + small text, gold top line */
 .card .quickadd{position:static!important;display:flex!important;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:10px!important;padding:10px 4px 2px!important;background:#fff!important;color:#123528!important;border:0!important;border-top:1px solid rgba(197,160,74,.75)!important;border-radius:0!important;box-shadow:none!important;font-size:11px!important;font-weight:700;letter-spacing:.18em!important;text-transform:uppercase;opacity:1!important;transform:none!important}
 .card .quickadd svg{width:19px;height:19px;stroke:#064e3b}
@@ -1837,7 +1833,7 @@ function card(p,idx){const out=p.stock!==undefined&&p.stock!==null&&+p.stock<=0;
  <div class="ph" style="background:linear-gradient(150deg,${p.c1},${p.c2});${out?'filter:grayscale(1);opacity:.75':''}">${p.sample===false?'':'<span class="badge">নমুনা</span>'}<span class="cod">${out?'স্টকে নাই':'ক্যাশ অন ডেলিভারি'}</span><span class="ph-letter" aria-hidden="true">${p.name[0]}</span>${p.img?`<img decoding="async" src="${imgW(p.img,600)}" srcset="${imgW(p.img,300)} 300w, ${imgW(p.img,600)} 600w" alt="${esc(p.name)}" loading="${idx<8?'eager':'lazy'}"${idx<4?' fetchpriority="high"':''} width="600" height="800" sizes="(max-width:640px) 50vw, 300px" referrerpolicy="no-referrer" onerror="this.remove()">`:p.name[0]}${hoverBar(p)}</div>
  <div class="info"><h3>${p.name}</h3><div class="fabric">${catLabel(p.cat)} · কাপড়: ${p.fabric} · ${p.quality}</div>
  <span class="price">${money(p.price)}</span>${p.old?`<span class="old">${money(p.old)}</span>`:""}${p.stock!==undefined&&p.stock!==null&&+p.stock<=0?'<div style="color:#b3261e;font-weight:700;font-size:13px">স্টকে নাই</div>':""}
- <div class="code">${p.code}</div><div class="colordots" aria-hidden="true"><i style="background:${p.c1}"></i><i style="background:${p.c2}"></i><i style="background:#28418c"></i></div><button class="comparebtn" data-compare-id="${p.id}" onclick="event.stopPropagation();toggleCompare(${p.id})">⚖️ তুলনা করুন</button>${out?'':`<button class="quickadd" onclick="event.stopPropagation();quickAdd(${p.id})" aria-label="ব্যাগে যোগ করুন" title="ব্যাগে যোগ করুন"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 8h14l-1.2 12.2a1.8 1.8 0 0 1-1.8 1.6H8a1.8 1.8 0 0 1-1.8-1.6L5 8Z"/><path d="M8.5 10V6.5a3.5 3.5 0 0 1 7 0V10"/></svg><span>ADD TO BAG</span></button>`}</div></article>`}
+ <div class="code">${p.code}</div><button class="comparebtn" data-compare-id="${p.id}" onclick="event.stopPropagation();toggleCompare(${p.id})">⚖️ তুলনা করুন</button>${out?'':`<button class="quickadd" onclick="event.stopPropagation();quickAdd(${p.id})" aria-label="ব্যাগে যোগ করুন" title="ব্যাগে যোগ করুন"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 8h14l-1.2 12.2a1.8 1.8 0 0 1-1.8 1.6H8a1.8 1.8 0 0 1-1.8-1.6L5 8Z"/><path d="M8.5 10V6.5a3.5 3.5 0 0 1 7 0V10"/></svg><span>ADD TO BAG</span></button>`}</div></article>`}
 let _debT,_debC;function debRender(){clearTimeout(_debT);_debT=setTimeout(render,160)}function debCust(){clearTimeout(_debC);_debC=setTimeout(renderCustomers,160)}
 function render(){cats();const q=$("q").value.trim().toLowerCase();
  const pr=($("priceSel")?$("priceSel").value:"").split("-").map(Number);
