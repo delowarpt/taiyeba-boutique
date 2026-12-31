@@ -1023,6 +1023,35 @@ footer img.flogo-img{background:#fffdf6!important;border:1px solid rgba(212,175,
 }
 @media(max-width:380px){header .brand,header .brand .logo-anim{width:114px!important}.brand .logo-name{font-size:12px!important}}
 </style>
+<style id="scrollPerf">
+/* Scroll smoothness (desktop): no backdrop blur on sticky bars, lighter shadows,
+   transform-only hover motion, offscreen sections skipped safely (never the product grid). */
+header,.shopbar,.menu-overlay{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+header{transition:none!important;box-shadow:0 4px 14px rgba(4,56,42,.22)!important}
+header.scrolled{box-shadow:0 4px 14px rgba(4,56,42,.30)!important}
+body{background:#fffdf6!important}
+html[data-theme="dark"] body{background:#171017!important}
+:root{--shadow:0 4px 14px rgba(4,56,42,.10);--lift:0 8px 20px rgba(4,56,42,.16)}
+.topsearch{box-shadow:0 3px 10px rgba(4,56,42,.07)!important}
+.cats button,.toolgroup select,.gift-amounts button{box-shadow:none!important}
+.card,.tile,.services .sv,.info-card{transition:transform .18s ease!important}
+.card:hover,.tile:hover,.services .sv:hover{transform:translateY(-3px)!important}
+.card .ph img,.tile img{will-change:auto!important;transition:transform .3s ease!important}
+@media(hover:hover) and (pointer:fine){.card:hover .ph img,.ph:hover img{transform:scale(1.05)}}
+.tile::before{transition:none!important}
+.tile:hover::before{inset:12px}
+.reveal{transition:opacity .35s ease,transform .35s ease!important}
+.announce .marquee{animation:none!important}
+header .brand{contain:layout}
+.logo-name,.logo-sub{will-change:transform}
+.btn-dark{box-shadow:0 6px 16px rgba(4,56,42,.25)!important}
+#faqBtn,#waChat,#installBtn,#backTop{box-shadow:0 6px 16px rgba(4,56,42,.28)!important}
+#giftSec,#recentSec,.services,#deliverySec,#faqSec,.wa-cta{content-visibility:auto;contain-intrinsic-size:auto 420px}
+#eidSec{content-visibility:auto;contain-intrinsic-size:auto 640px}
+footer{content-visibility:auto;contain-intrinsic-size:auto 520px}
+/* Cleaner look: no borders around EN, dark-mode button, or category pills */
+header .langbtn,header .themebtn,.cats button{border:none!important}
+</style>
 </head>
 <body>
 <div class="announce"><div class="marquee"><span>✦ সারা বাংলাদেশে ক্যাশ অন ডেলিভারি</span><span>✦ হোম ডেলিভারি</span><span>✦ নতুন কালেকশন এসেছে</span><span>✦ প্রিমিয়াম কোয়ালিটি, সৎ দাম</span><span>✦ সারা বাংলাদেশে ক্যাশ অন ডেলিভারি</span><span>✦ হোম ডেলিভারি</span><span>✦ নতুন কালেকশন এসেছে</span><span>✦ প্রিমিয়াম কোয়ালিটি, সৎ দাম</span></div></div>
@@ -3237,7 +3266,11 @@ function observeReveal(){
   if(r.top<window.innerHeight&&r.bottom>0){el.classList.add('in')}
   else{el.classList.add('pre');revealIO.observe(el)}});
 }
-window.addEventListener('scroll',()=>{document.getElementById('siteHeader').classList.toggle('scrolled',window.scrollY>10);var b=document.getElementById('backTop');if(b)b.classList.toggle('show',window.scrollY>700)},{passive:true});
+(function(){var ticking=false,wasScrolled=null,wasTop=null;
+function update(){ticking=false;var y=window.scrollY,sc=y>10,tp=y>700;
+ if(sc!==wasScrolled){wasScrolled=sc;document.getElementById('siteHeader').classList.toggle('scrolled',sc)}
+ if(tp!==wasTop){wasTop=tp;var b=document.getElementById('backTop');if(b)b.classList.toggle('show',tp)}}
+window.addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(update)}},{passive:true});update();})();
 /* Logo letter animation driver: emblem static, TAIYEBA/BOUTIQUE letters spread & contract */
 (function(){
  if(!document.documentElement.animate) return;
@@ -3253,8 +3286,12 @@ window.addEventListener('scroll',()=>{document.getElementById('siteHeader').clas
   {letterSpacing:'.95em',textIndent:'.95em',transform:'scaleX(1.08)',opacity:1,offset:.55},
   {letterSpacing:'.95em',textIndent:'.95em',transform:'scaleX(1.08)',opacity:1,offset:.7},
   {letterSpacing:'.18em',textIndent:'.18em',transform:'scaleX(.85)',opacity:.7,offset:1}];
- document.querySelectorAll('.logo-name').forEach(function(el){el.animate(nameKF,{duration:3600,iterations:Infinity,easing:'ease-in-out'});});
- document.querySelectorAll('.logo-sub').forEach(function(el){el.animate(subKF,{duration:3600,iterations:Infinity,easing:'ease-in-out'});});
+ var anims=[];
+ document.querySelectorAll('.logo-name').forEach(function(el){anims.push([el,el.animate(nameKF,{duration:3600,iterations:Infinity,easing:'ease-in-out'})]);});
+ document.querySelectorAll('.logo-sub').forEach(function(el){anims.push([el,el.animate(subKF,{duration:3600,iterations:Infinity,easing:'ease-in-out'})]);});
+ /* Pause offscreen logo animations (e.g. footer) so they never cost scroll frames */
+ if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){anims.forEach(function(pair){if(pair[0]===e.target){if(e.isIntersecting)pair[1].play();else pair[1].pause();}});});},{rootMargin:'80px'});
+  anims.forEach(function(pair){io.observe(pair[0]);});}
 })();
 setHeroTiles();
 </script>
