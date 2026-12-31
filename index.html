@@ -1397,6 +1397,26 @@ body{touch-action:pan-x pan-y;overscroll-behavior-y:none}
 .vbar{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(0,0,0,.94)}
 #zoomPct{contain:content}
 </style>
+<style id="tbFaqShortcutLive">
+/* FAQ shortcut live: answers always visible, short, no accordion */
+#faqSec{padding-top:30px!important;padding-bottom:36px!important}
+#faqSec .faq{max-width:1060px!important;margin:0 auto!important;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px!important;align-items:stretch!important}
+#faqSec .faq-item{position:relative!important;background:#fff!important;border:1px solid #e7e7e7!important;border-radius:18px!important;margin:0!important;overflow:hidden!important;box-shadow:0 4px 16px rgba(0,0,0,.06)!important;padding:18px 18px 16px 58px!important;transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s ease,border-color .35s ease!important}
+#faqSec .faq-item::before{left:16px!important;top:18px!important;width:28px!important;height:28px!important;background:#111!important;color:#fff!important;box-shadow:none!important}
+@media(hover:hover){#faqSec .faq-item:hover{transform:translateY(-3px)!important;border-color:#111!important;box-shadow:0 14px 30px rgba(0,0,0,.12)!important}}
+#faqSec .faq-q{padding:0!important;min-height:0!important;cursor:default!important;font-size:16px!important;font-weight:800!important;color:#111!important;pointer-events:none!important}
+#faqSec .faq-q .plus{display:none!important}
+#faqSec .faq-a{display:block!important;max-height:none!important;opacity:1!important;overflow:visible!important;padding:7px 0 0!important;color:#555!important;font-size:14px!important;line-height:1.65!important}
+#faqSec .faq-steps{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+#faqSec .faq-steps span{background:#f4f4f4;color:#111;border:1px solid #e2e2e2;border-radius:999px;padding:5px 10px;font-size:12.5px;font-weight:700;line-height:1.4}
+#faqSec .faq-steps b{color:#999;font-weight:800}
+html[data-theme="dark"] #faqSec .faq-item{background:#161616!important;border-color:#333!important}
+html[data-theme="dark"] #faqSec .faq-q{color:#fff!important}
+html[data-theme="dark"] #faqSec .faq-a{color:#d8d8d8!important}
+html[data-theme="dark"] #faqSec .faq-steps span{background:#222;color:#fff;border-color:#3a3a3a}
+@media(max-width:640px){#faqSec .faq{grid-template-columns:1fr!important;gap:10px!important;max-width:560px!important}#faqSec .faq-item{padding:15px 15px 14px 50px!important;border-radius:15px!important}#faqSec .faq-item::before{left:12px!important;top:15px!important;width:25px!important;height:25px!important}#faqSec .faq-q{font-size:15px!important}#faqSec .faq-a{font-size:13.5px!important}}
+@media(prefers-reduced-motion:reduce){#faqSec .faq-item{transition:none!important}}
+</style>
 </head>
 <body style="background:#ffffff">
 
@@ -1563,21 +1583,21 @@ body{touch-action:pan-x pan-y;overscroll-behavior-y:none}
 <div class="areacheck">
     <h3>🚚 আমার এলাকায় ডেলিভারি চার্জ কত?</h3>
     <p style="color:#8a7f72;font-size:14px">আপনার এলাকা বা জেলার নাম লিখুন, চার্জ ও সময় জেনে নিন।</p>
-    <div class="couponrow"><input id="areaInput" list="areaList" placeholder="যেমন: মিরপুর / নারায়ণগঞ্জ / চট্টগ্রাম">
+    <div class="couponrow"><input id="areaInput" list="areaList" placeholder="যেমন: মিরপুর / নারায়ণগঞ্জ / চট্টগ্রাম" oninput="checkDeliveryArea(true)" autocomplete="off">
     <button class="btn plain" style="margin:0;width:auto;padding:10px 18px" onclick="checkDeliveryArea()">যাচাই করুন</button></div>
     <datalist id="areaList"></datalist>
-    <div id="areaResult" style="margin-top:10px;font-weight:700"></div>
+    <div id="areaResult" aria-live="polite"></div>
   </div>
 </section>
 
 <section class="info-sec reveal" id="faqSec">
   <div class="sec-head"><div class="eyebrow">সাধারণ প্রশ্ন</div><h2>যা জানতে চান</h2><div class="rule"></div></div>
   <div class="faq">
-    <div class="faq-item"><button class="faq-q" aria-expanded="false" onclick="toggleFaq(this)">কিভাবে অর্ডার করবো?<span class="plus">+</span></button><div class="faq-a">পছন্দের পণ্যে চাপ দিন, সাইজ বেছে “এখনই অর্ডার করুন” বোতামে চাপ দিন। তারপর নাম, মোবাইল নম্বর ও ঠিকানা লিখে অর্ডার নিশ্চিত করুন। আমরা ফোন করে নিশ্চিত করবো।</div></div>
+    <div class="faq-item"><button class="faq-q" aria-expanded="false" onclick="toggleFaq(this)">কিভাবে অর্ডার করবো?<span class="plus">+</span></button><div class="faq-a">পণ্য বেছে সাইজ দিন, তারপর নাম, মোবাইল ও ঠিকানা লিখলেই অর্ডার শেষ। আমরা ফোন করে নিশ্চিত করবো।<div class="faq-steps"><span>১ · পণ্য বাছুন</span><b>›</b><span>২ · সাইজ</span><b>›</b><span>৩ · নাম ও ঠিকানা</span><b>›</b><span>৪ · নিশ্চিত</span></div></div></div>
     <div class="faq-item"><button class="faq-q" aria-expanded="false" onclick="toggleFaq(this)">ডেলিভারি চার্জ কত?<span class="plus">+</span></button><div class="faq-a">ঢাকার ভিতরে ৳৬০, ঢাকার বাইরে ৳১২০।</div></div>
-    <div class="faq-item"><button class="faq-q" aria-expanded="false" onclick="toggleFaq(this)">টাকা কিভাবে দেবো?<span class="plus">+</span></button><div class="faq-a">ক্যাশ অন ডেলিভারিতে পণ্য হাতে পেয়ে টাকা দিতে পারবেন। চাইলে বিকাশ বা নগদে সেন্ড মানি করেও পেমেন্ট করা যাবে।</div></div>
-    <div class="faq-item"><button class="faq-q" aria-expanded="false" onclick="toggleFaq(this)">পণ্যে সমস্যা থাকলে কি করবো?<span class="plus">+</span></button><div class="faq-a">ডেলিভারির সময় পণ্য দেখে নিন। ত্রুটি বা ভুল পণ্য হলে ডেলিভারি ম্যানের সামনেই জানান, আমরা ব্যবস্থা নেবো।</div></div>
-    <div class="faq-item"><button class="faq-q" aria-expanded="false" onclick="toggleFaq(this)">সাইজ কিভাবে বুঝবো?<span class="plus">+</span></button><div class="faq-a">প্রতিটি পণ্যের বিস্তারিতে সাইজ ও মাপ লেখা আছে। সন্দেহ হলে অর্ডারের আগে আমাদের জিজ্ঞেস করুন, আমরা সাহায্য করবো।</div></div>
+    <div class="faq-item"><button class="faq-q" aria-expanded="false" onclick="toggleFaq(this)">টাকা কিভাবে দেবো?<span class="plus">+</span></button><div class="faq-a">পণ্য হাতে পেয়ে টাকা দিন। বিকাশ/নগদেও দেওয়া যাবে।</div></div>
+    <div class="faq-item"><button class="faq-q" aria-expanded="false" onclick="toggleFaq(this)">পণ্যে সমস্যা থাকলে কি করবো?<span class="plus">+</span></button><div class="faq-a">ডেলিভারির সময় দেখে নিন। ত্রুটি/ভুল হলে তখনই জানান।</div></div>
+    <div class="faq-item"><button class="faq-q" aria-expanded="false" onclick="toggleFaq(this)">সাইজ কিভাবে বুঝবো?<span class="plus">+</span></button><div class="faq-a">পণ্যের বিস্তারিতে সাইজ ও মাপ লেখা আছে।</div></div>
   </div>
 </section>
 <section class="wa-cta reveal">
@@ -3279,7 +3299,7 @@ let deferredInstall=null;
 window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();deferredInstall=e;const b=$("installBtn");if(b)b.style.display="flex";});
 async function installApp(){if(!deferredInstall){toast("ব্রাউজারের মেনু থেকে 'হোম স্ক্রিনে যোগ করুন' চাপুন");return}
  deferredInstall.prompt();try{await deferredInstall.userChoice}catch(e){}deferredInstall=null;const b=$("installBtn");if(b)b.style.display="none";}
-if("serviceWorker" in navigator){window.addEventListener("load",function(){var reg=function(){navigator.serviceWorker.register("sw.js?v=13",{updateViaCache:"none"}).catch(function(){});};if(window.requestIdleCallback)requestIdleCallback(reg,{timeout:3000});else setTimeout(reg,800);});}
+if("serviceWorker" in navigator){window.addEventListener("load",function(){var reg=function(){navigator.serviceWorker.register("sw.js?v=14",{updateViaCache:"none"}).catch(function(){});};if(window.requestIdleCallback)requestIdleCallback(reg,{timeout:3000});else setTimeout(reg,800);});}
 applyWaChat();
 
 // premium-zoom: magnifier lens (desktop) + pinch / double-tap / press-hold (touch) on detail photo
@@ -3760,11 +3780,11 @@ function deliveryForArea(name){const q=String(name||"").trim().toLowerCase();if(
  return{charge:120,inside:false,label:"ঢাকার বাইরে — ডেলিভারি চার্জ ৳১২০, পৌঁছাতে ২–৪ দিন ইনশাআল্লাহ।"}}
 function fillAreaList(){const dl=$("areaList");if(!dl||dl.children.length)return;
  dl.innerHTML=DHAKA_AREAS.slice(0,30).concat(OUTSIDE_AREAS.slice(0,40)).map(a=>'<option value="'+esc(a)+'">').join("")}
-function checkDeliveryArea(){fillAreaList();const v=$("areaInput")?$("areaInput").value:"";const r=deliveryForArea(v);const out=$("areaResult");
- if(!r){if(out)out.textContent="আপনার এলাকা বা জেলার নাম লিখুন।";return null}
+function checkDeliveryArea(silent){fillAreaList();const v=$("areaInput")?$("areaInput").value:"";const r=deliveryForArea(v);const out=$("areaResult");
+ if(!r){if(out)out.innerHTML=silent?"":'<div class="area-empty">আপনার এলাকা বা জেলার নাম লিখুন।</div>';return null}
  coArea=r.charge;co.areaName=v.trim();
- if(out)out.innerHTML="✓ "+esc(v.trim())+": "+esc(r.label);
- toast("ডেলিভারি চার্জ "+money(r.charge)+" বসানো হয়েছে ✓");return r}
+ if(out)out.innerHTML='<div class="area-big"><div class="area-big-top"><span>✓ '+esc(v.trim())+'</span><small>'+(r.inside?"ঢাকার ভিতরে":"ঢাকার বাইরে")+'</small></div><div class="area-big-grid"><div><small>ডেলিভারি চার্জ</small><b>'+money(r.charge)+'</b></div><div><small>পৌঁছাতে সময়</small><b>'+(r.inside?"১–২ দিন":"২–৪ দিন")+'</b></div></div><p>ক্যাশ অন ডেলিভারি — পণ্য হাতে পেয়ে টাকা দিন।</p></div>';
+ if(!silent)toast("ডেলিভারি চার্জ "+money(r.charge)+" বসানো হয়েছে ✓");return r}
 function autoDeliveryArea(v){const r=deliveryForArea(v);const msg=$("coAreaMsg");co.areaName=String(v||"").trim();
  if(!r){if(msg)msg.textContent="";return}
  coArea=r.charge;const sel=$("coAreaSel");if(sel)sel.value=String(r.charge);
@@ -5025,5 +5045,31 @@ html body .offer-in .flashcount div{background:#ffffff!important;color:#111111!i
  html body .offer-in h2:not(#tbOVx){font-size:21px!important}}
 </style>
 <!-- offerVisibleLive -->
+<style id="tbAreaBigLive">
+#deliverySec .areacheck{max-width:1060px!important;margin:16px auto 0!important;background:#fff!important;border:1px solid #e5e5e5!important;border-radius:22px!important;padding:28px!important;box-shadow:0 10px 34px rgba(0,0,0,.08)!important;text-align:left!important}
+#deliverySec .areacheck h3{font-size:23px!important;line-height:1.35!important;color:#111!important;margin:0 0 8px!important}
+#deliverySec .areacheck>p{font-size:15.5px!important;color:#666!important;margin:0 0 16px!important}
+#deliverySec .areacheck .couponrow{display:flex!important;gap:10px!important;align-items:stretch!important}
+#deliverySec #areaInput{flex:1!important;min-width:0!important;height:60px!important;padding:0 18px!important;font-size:18px!important;font-weight:700!important;color:#111!important;background:#fff!important;border:2px solid #111!important;border-radius:16px!important;outline:none!important}
+#deliverySec #areaInput:focus{box-shadow:0 0 0 5px rgba(0,0,0,.12)!important}
+#deliverySec .areacheck .couponrow button{height:60px!important;padding:0 28px!important;font-size:17px!important;font-weight:800!important;border-radius:16px!important;background:#111!important;color:#fff!important;border:2px solid #111!important;white-space:nowrap!important}
+#areaResult{margin-top:16px}
+.area-big{background:#111;color:#fff;border-radius:18px;padding:22px;animation:areaPop .45s cubic-bezier(.22,1,.36,1)}
+@keyframes areaPop{from{opacity:0;transform:translateY(10px) scale(.985)}to{opacity:1;transform:none}}
+.area-big-top{display:flex;justify-content:space-between;gap:12px;align-items:center;font-size:18px;font-weight:800}
+.area-big-top small{background:#fff;color:#111;border-radius:999px;padding:5px 12px;font-size:13px;white-space:nowrap}
+.area-big-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.area-big-grid>div{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:14px;padding:16px}
+.area-big-grid small{display:block;color:#d8d8d8;font-size:13.5px;font-weight:700}
+.area-big-grid b{display:block;font-size:38px;line-height:1.15;margin-top:4px}
+.area-big p{margin:14px 0 0;color:#e8e8e8;font-size:14.5px}
+.area-empty{background:#f4f4f4;border:1px solid #e5e5e5;border-radius:14px;padding:16px;font-weight:700;color:#555}
+html[data-theme="dark"] #deliverySec .areacheck{background:#161616!important;border-color:#333!important}
+html[data-theme="dark"] #deliverySec .areacheck h3{color:#fff!important}
+html[data-theme="dark"] #deliverySec #areaInput{background:#111!important;color:#fff!important;border-color:#fff!important}
+@media(max-width:640px){#deliverySec .areacheck{padding:20px 16px!important;border-radius:18px!important}#deliverySec .areacheck h3{font-size:20px!important}#deliverySec .areacheck .couponrow{flex-direction:column!important}#deliverySec #areaInput{height:56px!important;font-size:17px!important}#deliverySec .areacheck .couponrow button{height:54px!important;width:100%!important}.area-big{padding:18px}.area-big-grid b{font-size:30px}.area-big-top{font-size:16px}}
+@media(prefers-reduced-motion:reduce){.area-big{animation:none}}
+</style>
+<!-- faqShortcutAreaBigLive -->
 </body>
 </html>
