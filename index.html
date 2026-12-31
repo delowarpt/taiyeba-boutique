@@ -1429,7 +1429,7 @@ html[data-theme="dark"] #faqSec .faq-steps span{background:#222;color:#fff;borde
 #faqBtn,#waChat,#installBtn,#backTop{outline:none!important;-webkit-tap-highlight-color:transparent}
 #faqBtn:focus-visible,#waChat:focus-visible,#installBtn:focus-visible,#backTop:focus-visible{outline:none!important;box-shadow:0 0 0 2px #fff,0 0 0 4px #111!important}
 @media(max-width:640px){#faqSec{padding-right:58px!important;padding-bottom:118px!important;scroll-margin-top:78px}#faqSec .faq{max-width:100%!important}}
-</style><style id="tbGiftEverywhere">.tbGiftSvg{width:1.05em;height:1.05em;display:inline-block;vertical-align:-.18em}</style></head>
+</style><style id="tbGiftEverywhere">.tbGiftSvg{width:1.05em;height:1.05em;display:inline-block;vertical-align:-.18em}</style><style id="tbFloatDistinct">#waChat svg{width:22px;height:22px}#faqBtn svg,#installBtn svg{width:20px;height:20px}</style></head>
 <body style="background:#ffffff">
 
 <div class="announce"><div class="marquee"><span>✦ সারা বাংলাদেশে ক্যাশ অন ডেলিভারি</span><span>✦ হোম ডেলিভারি</span><span>✦ নতুন কালেকশন এসেছে</span><span>✦ প্রিমিয়াম কোয়ালিটি, সৎ দাম</span><span>✦ সারা বাংলাদেশে ক্যাশ অন ডেলিভারি</span><span>✦ হোম ডেলিভারি</span><span>✦ নতুন কালেকশন এসেছে</span><span>✦ প্রিমিয়াম কোয়ালিটি, সৎ দাম</span></div></div>
@@ -1665,13 +1665,13 @@ html[data-theme="dark"] #faqSec .faq-steps span{background:#222;color:#fff;borde
   <div class="vbar"><button onclick="closeViewer()">✕ বন্ধ</button><span id="zoomPct">100%</span><div class="spacer"></div><button onclick="zoomStep(-0.5)">−</button><button onclick="zoomStep(0.5)">+</button></div>
   <div class="stage" id="stage"><div class="img" id="viewerImg">T</div></div><div class="vhint">বাইরে চাপ দিলেই বন্ধ হবে</div>
 </div>
-<button id="waChat" onclick="openLiveChat()" aria-label="লাইভ চ্যাট" title="লাইভ চ্যাট"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5Z"/><path d="M8.5 10.5h.01M12 10.5h.01M15.5 10.5h.01" stroke-width="2.6"/></svg></button>
-<button id="installBtn" onclick="installApp()" aria-label="অ্যাপ ইনস্টল করুন" title="অ্যাপ ইনস্টল করুন"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M12 7v6M9.5 10.5 12 13l2.5-2.5M10.5 18.5h3"/></svg></button>
+<button id="waChat" onclick="openLiveChat()" aria-label="WhatsApp" title="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2Z"/></svg></button>
+<button id="installBtn" onclick="installApp()" aria-label="অ্যাপ ইনস্টল" title="অ্যাপ ইনস্টল"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M12 7v6M9.5 10.5 12 13l2.5-2.5M10.5 18.5h3"/></svg></button>
 <div id="invoicePrint"></div>
 <div id="labelPrint"></div>
 <div id="catalogPrint"></div>
 <div id="qrPrint"></div>
-<button id="faqBtn" onclick="toggleFaqChat()" aria-label="প্রশ্ন করুন" title="প্রশ্ন করুন"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.2A2.6 2.6 0 1 1 12 12.4V14"/><path d="M12 17.2h.01" stroke-width="2.6"/></svg></button>
+<button id="faqBtn" onclick="toggleFaqChat()" aria-label="মেসেজ করুন" title="মেসেজ করুন"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/><path d="M8 8h8M8 12h5"/></svg></button>
 <div id="faqChat" role="dialog" aria-label="সাধারণ প্রশ্নের চ্যাট">
  <div class="faq-head"><b>তাইয়েবা বুটিক — সাহায্য</b><button onclick="toggleFaqChat(false)" aria-label="বন্ধ করুন">✕</button></div>
  <div id="faqMsgs"></div>
@@ -3304,7 +3304,7 @@ let deferredInstall=null;
 window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();deferredInstall=e;const b=$("installBtn");if(b)b.style.display="flex";});
 async function installApp(){if(!deferredInstall){toast("ব্রাউজারের মেনু থেকে 'হোম স্ক্রিনে যোগ করুন' চাপুন");return}
  deferredInstall.prompt();try{await deferredInstall.userChoice}catch(e){}deferredInstall=null;const b=$("installBtn");if(b)b.style.display="none";}
-if("serviceWorker" in navigator){window.addEventListener("load",function(){var reg=function(){navigator.serviceWorker.register("sw.js?v=34",{updateViaCache:"none"}).catch(function(){});};if(window.requestIdleCallback)requestIdleCallback(reg,{timeout:3000});else setTimeout(reg,800);});}
+if("serviceWorker" in navigator){window.addEventListener("load",function(){var reg=function(){navigator.serviceWorker.register("sw.js?v=35",{updateViaCache:"none"}).catch(function(){});};if(window.requestIdleCallback)requestIdleCallback(reg,{timeout:3000});else setTimeout(reg,800);});}
 applyWaChat();
 
 // premium-zoom: magnifier lens (desktop) + pinch / double-tap / press-hold (touch) on detail photo
