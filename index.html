@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#064e3b">
+<meta name="theme-color" content="#ffffff">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon.svg">
 <title>তাইয়েবা বুটিক — শাড়ি, থ্রি-পিস, দুই-পিস ও বোরকার অনলাইন দোকান</title>
@@ -1507,24 +1507,6 @@ body{touch-action:pan-x pan-y;overscroll-behavior-y:none}
 .viewer .img img{box-shadow:0 0 0 1px rgba(212,175,55,.55)}
 .vbar{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(6,40,28,.94)}
 #zoomPct{contain:content}
-</style>
-
-<style id="tbHarmony" data-harmony="harmonyLive">
-/* Harmony: typography + product + color in one rhythm */
-:root{--harmony-emerald:#064e3b;--harmony-deep:#04382a;--harmony-gold:#c5a04a;--harmony-gold-soft:#e7dcc0;--harmony-ivory:#fffdf6;--harmony-ink:#17352b;--harmony-muted:#6f7a6e}
-body{font-family:"Hind Siliguri","Inter",system-ui,sans-serif;color:var(--harmony-ink);line-height:1.65;letter-spacing:.01em}
-h1,h2,h3,.sec-title,.section-title{font-family:"Hind Siliguri",sans-serif;font-weight:700;color:var(--harmony-deep);letter-spacing:.015em;line-height:1.3}
-p,li,small{line-height:1.7}
-.card,.product-card{background:#fff;border:1px solid var(--harmony-gold-soft)!important;border-radius:18px!important;overflow:hidden;box-shadow:0 10px 28px rgba(4,56,42,.07)}
-.card img,.product-card img{aspect-ratio:3/4;object-fit:cover}
-.card h3,.product-card h3,.pname,.product-name{font-size:1rem;font-weight:600;color:var(--harmony-ink);line-height:1.45;margin:.65rem .8rem .2rem}
-.price,.pprice{color:var(--harmony-emerald)!important;font-weight:700;font-size:1.08rem;letter-spacing:.01em}
-button,.btn{font-family:inherit;letter-spacing:.02em}
-.addbag,.add-to-bag{background:#fff!important;color:var(--harmony-deep)!important;border-top:1px solid var(--harmony-gold-soft)!important;font-weight:600}
-.faq-item,.delivery-card,.service-card{border:1px solid var(--harmony-gold-soft)!important;border-radius:16px!important;background:linear-gradient(160deg,#fff,var(--harmony-ivory))}
-::selection{background:#f3e5bb;color:#04382a}
-@media(max-width:640px){body{line-height:1.6}.card h3,.product-card h3{font-size:.94rem}.price{font-size:1rem}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -4575,8 +4557,8 @@ openDetail=function(id){m2Qty=1;m2Crop="front";_openDetailM2(id);
 })();
 </script>
 
-<style id="tbHarmonyColor">
-/* tbHarmonyColor: one brand palette everywhere, like big online shops.
+<style id="tbConsistentColor" data-bw="blackWhiteLive">
+/* tbConsistentColor: blackWhiteLive — one brand palette everywhere, like big online shops.
    Emerald #04382a/#064e3b/#0a6b4f · Gold #c5a04a/#d4af37/#f3e5bb · Ivory #fffdf6/#f7f1df.
    Semantic error/stock-out red kept only where it means danger. */
 :root{--bg:#fffdf6;--soft:#f7f1df;--ink:#123528;--mut:#6d7a6a;--line:#e7dcc0;
@@ -4773,6 +4755,53 @@ html[data-theme="dark"] .m2-sticky{background:rgba(16,35,28,.97)!important}
 html[data-theme="dark"] .qm1-wrap{background:#17352a!important;border-color:#2c5546!important}
 html[data-theme="dark"] .qm1-table td{color:#e8f0e6!important}
 
+</style>
+
+
+<style id="tbBlackWhite">
+/* BlackWhite live: black text, everything else white, minimal */
+:root{--bw-ink:#111111;--bw-line:#e4e4e4;--bw-line2:#111111}
+html,body{background:#ffffff!important;color:var(--bw-ink)!important}
+body *,body *::before,body *::after{
+  color:var(--bw-ink)!important;
+  border-color:var(--bw-line)!important;
+  box-shadow:none!important;
+  text-shadow:none!important;
+}
+body *:not(img):not(video):not(canvas){background-color:#ffffff!important;background-image:none!important}
+header,footer,.announce,#siteHeader,.drawer,.sheet,.modal,.panel,.card,.product-card,
+.faq-item,.info-card,.services .sv,.m2-top,.m2-sticky,.viewer,.vbar{
+  background:#ffffff!important;color:var(--bw-ink)!important}
+header,#siteHeader{border-bottom:1px solid var(--bw-line)!important}
+footer{border-top:1px solid var(--bw-line)!important}
+.announce{border-bottom:1px solid var(--bw-line)!important}
+button,.btn,.addbag,.add-to-bag,input,select,textarea{
+  background:#ffffff!important;color:var(--bw-ink)!important}
+button,.btn{border:1px solid var(--bw-line)!important}
+.addbag,.add-to-bag{border-top:1px solid var(--bw-line2)!important;font-weight:700;letter-spacing:.06em}
+.cats button{border:none!important;background:transparent!important}
+.cats button.on{border-bottom:2px solid var(--bw-line2)!important;font-weight:700}
+.card,.product-card{border:1px solid var(--bw-line)!important;border-radius:14px!important}
+.price,.pprice,h1,h2,h3{color:var(--bw-ink)!important}
+a{color:var(--bw-ink)!important}
+svg{color:var(--bw-ink)!important}
+.badge,.pill,.tag{background:#ffffff!important;color:var(--bw-ink)!important;border:1px solid var(--bw-line2)!important}
+::selection{background:#111111;color:#ffffff}
+input::placeholder,textarea::placeholder{color:#777777!important}
+.backdrop,.overlay{background:rgba(0,0,0,.45)!important;background-image:none!important}
+.viewer img{box-shadow:none!important}
+html[data-theme="dark"],html[data-theme="dark"] body{background:#ffffff!important;color:var(--bw-ink)!important}
+
+body .price,body .pprice,body h1,body h2,body h3,body .sec-head h2,body .faq-q,
+body .addbag,body .add-to-bag,body .cats button,body .cats button.on,body a,
+body .badge,body .pill,body .tag,body button,body .btn,body input,body select,body textarea{
+  color:var(--bw-ink)!important}
+
+
+html body *:not(#tbBWx):not(#tbBWy){color:var(--bw-ink)!important}
+html body *:not(#tbBWx):not(#tbBWy):not(img):not(video):not(canvas){background-color:#ffffff!important;background-image:none!important}
+html body .backdrop:not(#tbBWx),html body .overlay:not(#tbBWx){background:rgba(0,0,0,.45)!important;background-image:none!important}
+html body input::placeholder,html body textarea::placeholder{color:#777777!important}
 </style>
 
 </body>
