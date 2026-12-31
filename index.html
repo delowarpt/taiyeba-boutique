@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#5c1226">
+<meta name="theme-color" content="#064e3b">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon.svg">
 <title>তাইয়েবা বুটিক — শাড়ি, থ্রি-পিস, দুই-পিস ও বোরকার অনলাইন দোকান</title>
@@ -924,6 +924,105 @@ footer button,footer .fline{white-space:normal;overflow-wrap:break-word;max-widt
 .topsearch select{padding:6px 10px!important;font-size:13px}
 .topsearch .cats button{padding:5px 10px!important;font-size:13px}
 @media(max-width:640px){.topsearch{margin:6px 10px 2px!important;padding:8px 10px!important}.topsearch .toolgroup{flex:1 1 100%}}
+</style>
+
+<style id="best2Demo">
+/* BEST2 DEMO: premium emerald/gold Islamic luxury.
+   Deep emerald header/footer, gold lines, ivory background,
+   uniform cards name+price+ADD TO BAG, less text, compact.
+   Static emblem, animated TAIYEBA BOUTIQUE name. No new features. */
+:root{--bg:#fffdf6;--soft:#f7f1df;--ink:#123528;--mut:#6d7a6a;--line:#e7dcc0;
+--gold:#c5a04a;--gold2:#d4af37;--emerald:#064e3b;--emerald2:#0a6b4f;
+--deep:#04382a;--ivory:#fffdf6;--card:#fff;
+--shadow:0 12px 32px rgba(4,56,42,.12);--lift:0 20px 44px rgba(4,56,42,.20)}
+body{background:radial-gradient(1000px 460px at 50% -140px,#e9f2e4 0,rgba(233,242,228,0) 62%),linear-gradient(180deg,#fffdf6,#f8f3e3 48%,#fffdf6)!important;color:var(--ink)}
+.announce{display:none!important}
+/* deep emerald header, gold line */
+header{top:0!important;padding:5px 14px!important;background:linear-gradient(120deg,#04382a,#064e3b 55%,#0a5c44)!important;border-bottom:1px solid rgba(212,175,55,.85)!important;box-shadow:0 10px 28px rgba(4,56,42,.35)!important}
+header .brand{justify-self:center!important;width:172px!important;background:transparent!important}
+header .brand .logo-anim{width:172px!important;margin:0 auto}
+/* static emblem on ivory medallion so gold line art stays visible on emerald */
+.brand .logo-anim img{height:38px!important;animation:none!important;transform:none!important;mix-blend-mode:normal!important;background:#fffdf6!important;border:1px solid rgba(212,175,55,.8);border-radius:10px;padding:2px 6px}
+.brand .logo-name{font-size:16px!important;color:#f3e5bb!important}
+.brand .logo-sub{font-size:7.5px!important;color:var(--gold2)!important;letter-spacing:4px}
+header .hnav button{color:#f3e5bb!important}
+header .hamburger,header .iconbtn{border-radius:50%!important;border:1px solid rgba(212,175,55,.75)!important;background:rgba(255,253,246,.08)!important;color:#f3e5bb!important;box-shadow:0 6px 16px rgba(0,0,0,.25)!important}
+header .hamburger{width:40px!important;height:40px!important}
+header .iconbtn{width:38px;height:38px;min-width:38px;padding:0!important;display:inline-flex;align-items:center;justify-content:center}
+header .cartbtn #cartCount{background:var(--gold2)!important;color:#04382a!important;font-weight:800}
+/* drawer */
+.menu-drawer{background:linear-gradient(180deg,#fffdf6,#f4eed8)!important}
+.menu-head{background:linear-gradient(120deg,#04382a,#0a6b4f)!important;color:#f3e5bb!important;border-bottom:1px solid rgba(212,175,55,.85)}
+.menu-head span{color:#d9e8d2!important}
+.section{padding:20px 16px 2px!important;max-width:1200px}
+.sec-head{margin-bottom:12px!important;text-align:center}
+.sec-head .eyebrow{color:var(--emerald2)!important;letter-spacing:3px;font-size:11px!important;margin-bottom:3px!important}
+.sec-head h2{font-size:24px!important;color:var(--deep)!important;font-weight:600!important}
+.sec-head .rule{width:76px!important;height:1px!important;margin:7px auto 0!important;background:linear-gradient(90deg,transparent,var(--gold),transparent)!important}
+.sec-head p{display:none!important}
+.topsearch{margin:10px auto 0!important;padding:8px 12px!important;max-width:1200px}
+.cats{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto;gap:8px!important;padding:6px 8px!important;scrollbar-width:none}
+.cats::-webkit-scrollbar{display:none}
+.cats button{flex:none;border-radius:999px!important;border:1px solid rgba(197,160,74,.65)!important;background:#fff!important;color:var(--deep)!important;padding:7px 14px!important;box-shadow:0 6px 16px rgba(4,56,42,.10)!important;text-transform:none!important;letter-spacing:.4px!important}
+.cats button.on{background:linear-gradient(120deg,#04382a,#0a6b4f)!important;color:#f3e5bb!important;border-color:rgba(212,175,55,.9)!important}
+.toolbar{gap:8px 12px!important;margin:6px 0 8px!important}
+.toolgroup select{border-radius:999px!important;border:1px solid rgba(197,160,74,.65)!important;background:#fff!important;padding:8px 14px!important;color:var(--deep)!important;box-shadow:0 6px 16px rgba(4,56,42,.08)!important}
+.toolgroup label{color:var(--deep)!important;font-size:13px}
+.offer{margin-top:12px!important;padding:0 14px!important}
+.offer-in{border-radius:20px!important;padding:16px!important;background:linear-gradient(120deg,#04382a,#0a6b4f 55%,#12805f)!important;border:1px solid rgba(212,175,55,.7);box-shadow:var(--lift)!important}
+.offer-in h2{font-size:21px!important;margin:5px 0!important;color:#fffdf6!important}
+.offer-in p{display:none!important}
+.tiles{display:grid!important;grid-template-columns:repeat(4,1fr)!important;gap:10px!important}
+.tile{border-radius:16px!important;aspect-ratio:4/3!important;border:1px solid rgba(197,160,74,.55);box-shadow:var(--shadow)!important;overflow:hidden}
+.tile .tlabel{padding:9px!important;background:linear-gradient(180deg,transparent,rgba(4,56,42,.88))!important}
+.tile .tlabel b{font-size:14px!important;color:#f3e5bb!important}
+.grid{gap:18px 14px!important}
+.card{background:#fff!important;border-radius:18px!important;overflow:hidden;border:1px solid rgba(231,220,192,.95);box-shadow:var(--shadow)!important;transition:transform .35s,box-shadow .35s}
+.card:hover{transform:translateY(-4px);box-shadow:var(--lift)!important}
+.card .ph{aspect-ratio:3/4!important;border-radius:0!important}
+.card .ph img{object-fit:cover!important;object-position:center!important}
+.card .badge,.card .cod,.card .fabric,.card .code,.card .comparebtn{display:none!important}
+.card .info{padding:10px 12px 13px!important;text-align:center}
+.card h3{font-size:13.5px!important;min-height:35px!important;margin:0 0 3px!important;color:var(--ink)!important;line-height:1.35!important;justify-content:center}
+.card .price{font-size:15px!important;color:var(--emerald)!important;font-weight:800}
+.card .old{color:var(--mut)!important;font-size:12.5px}
+.card .colordots{margin:6px 0 0!important;justify-content:center}
+.card .colordots i{border:1px solid rgba(197,160,74,.7)}
+/* ADD TO BAG: minimal white bar, thin bag icon + small text, gold top line */
+.card .quickadd{position:static!important;display:flex!important;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:10px!important;padding:10px 4px 2px!important;background:#fff!important;color:#123528!important;border:0!important;border-top:1px solid rgba(197,160,74,.75)!important;border-radius:0!important;box-shadow:none!important;font-size:11px!important;font-weight:700;letter-spacing:.18em!important;text-transform:uppercase;opacity:1!important;transform:none!important}
+.card .quickadd svg{width:19px;height:19px;stroke:#064e3b}
+.card .quickadd:hover{color:#0a6b4f!important}.card .quickadd:hover svg{stroke:#0a6b4f}
+.btn-dark,.btn,.gift-amounts button,.menu-list button{border-radius:999px!important}
+.btn-dark{background:linear-gradient(120deg,#04382a,#0a6b4f)!important;color:#f3e5bb!important;border:1px solid rgba(212,175,55,.85)!important;padding:11px 28px!important;box-shadow:0 12px 26px rgba(4,56,42,.35)!important;letter-spacing:1.6px!important}
+.gift-amounts button{border:1px solid rgba(197,160,74,.7)!important;background:#fff!important;color:var(--deep)!important;box-shadow:0 6px 16px rgba(4,56,42,.10)!important;padding:8px 16px!important}
+.story{margin-top:20px!important}.story-in{padding:20px 16px!important;gap:16px!important}
+.story h2{font-size:23px!important;color:var(--deep)!important;margin-bottom:5px!important}
+.story p{display:none!important}
+.story .logo-name{color:var(--deep)!important}
+.services{padding:16px!important;gap:10px!important}
+.services .sv{background:#fff;border:1px solid rgba(231,220,192,.95);border-radius:16px;box-shadow:var(--shadow);padding:12px 8px!important}
+.services .ic{font-size:19px!important;margin-bottom:4px!important}.services p{display:none!important}
+.info-sec{padding:18px 16px 2px!important}
+.info-card{background:#fff!important;border:1px solid rgba(231,220,192,.95)!important;border-radius:16px!important;box-shadow:var(--shadow)!important}
+.info-card p{color:var(--mut)!important}
+/* deep emerald footer, gold line */
+footer{background:linear-gradient(180deg,#064e3b,#032e21)!important;border-top:1px solid rgba(212,175,55,.85)!important;margin-top:22px!important}
+.foot-in{padding:30px 18px 20px!important;gap:24px!important}
+footer .flogo,footer .logo-name{color:#f3e5bb!important}
+footer .logo-sub{color:var(--gold2)!important}
+footer a,footer p,footer li{color:#d9e8d2!important}
+footer img.flogo-img{background:#fffdf6!important;border:1px solid rgba(212,175,55,.7)}
+#faqBtn,#waChat,#installBtn,#backTop{border-radius:50%!important;box-shadow:0 12px 26px rgba(4,56,42,.35)!important;border:1px solid rgba(212,175,55,.7)!important}
+@media(max-width:640px){
+ header{padding:5px 10px!important}
+ header .brand,header .brand .logo-anim{width:134px!important}
+ .brand .logo-anim img{height:34px!important}.brand .logo-name{font-size:13.5px!important}
+ .grid{gap:14px 10px!important}.card{border-radius:15px!important}
+ .card .info{padding:9px 9px 11px!important}.card h3{font-size:12.5px!important;min-height:33px!important}
+ .tiles{gap:7px!important}.tile{border-radius:13px!important}.tile .tlabel b{font-size:11px!important}
+ .section{padding:16px 12px 2px!important}
+}
+@media(max-width:380px){header .brand,header .brand .logo-anim{width:114px!important}.brand .logo-name{font-size:12px!important}}
 </style>
 </head>
 <body>
@@ -3569,6 +3668,7 @@ function faqAnswer(qRaw){const q=String(qRaw||"").toLowerCase();
 fillAreaList();renderFlash();recordVisit();
 
 </script>
+
 
 </body>
 </html>
