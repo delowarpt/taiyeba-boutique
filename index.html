@@ -1427,6 +1427,35 @@ html[data-theme="dark"] #faqSec .faq-help .faq-a{color:#e6f2ea}
 }
 @media(prefers-reduced-motion:reduce){#faqSec .faq-item{transition:none!important}}
 </style>
+
+<style id="delivery2Col">
+/* delivery2Col: delivery/return info in same 2-column card style as FAQ */
+#deliverySec{padding-top:30px;padding-bottom:10px}
+#deliverySec .sec-head{margin-bottom:16px}
+#deliverySec .info-grid{max-width:1060px;margin:0 auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start;counter-reset:deln}
+#deliverySec .info-card{position:relative;counter-increment:deln;background:linear-gradient(180deg,#fffdf8,#fffaf0)!important;border:1px solid rgba(212,175,55,.42)!important;border-radius:18px;padding:17px 18px 17px 56px;box-shadow:0 4px 16px rgba(4,56,42,.07)!important;transition:border-color .3s ease,box-shadow .3s ease,transform .3s ease}
+#deliverySec .info-card::before{content:counter(deln,bengali);position:absolute;left:16px;top:16px;width:27px;height:27px;border-radius:50%;background:linear-gradient(145deg,#0a6b4f,#04382a);color:#ffe9b8;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 10px rgba(4,56,42,.28),inset 0 0 0 1px rgba(212,175,55,.55);pointer-events:none}
+@media(hover:hover){#deliverySec .info-card:hover{transform:translateY(-2px);border-color:rgba(212,175,55,.75)!important;box-shadow:0 14px 30px rgba(4,56,42,.14)!important}}
+#deliverySec .info-card h3{color:#04382a;font-size:15.5px;margin:2px 0 8px;line-height:1.5}
+#deliverySec .info-card p,#deliverySec .info-card li{color:#4c5a54;font-size:14px;line-height:1.75}
+#deliverySec .info-card ul{padding-left:17px;margin:0}
+#deliverySec .areacheck{max-width:1060px;margin:14px auto 0;background:linear-gradient(180deg,#f4fbf7,#fffaf0);border:1px solid rgba(212,175,55,.55);border-radius:18px;padding:17px 18px;box-shadow:0 4px 16px rgba(4,56,42,.07)}
+#deliverySec .areacheck h3{color:#04382a;font-size:15.5px;margin:0 0 6px}
+html[data-theme="dark"] #deliverySec .info-card{background:linear-gradient(180deg,#123128,#0d241c)!important;border-color:rgba(212,175,55,.35)!important}
+html[data-theme="dark"] #deliverySec .info-card h3,html[data-theme="dark"] #deliverySec .areacheck h3{color:#ffe9b8}
+html[data-theme="dark"] #deliverySec .info-card p,html[data-theme="dark"] #deliverySec .info-card li{color:#cfe3d8}
+html[data-theme="dark"] #deliverySec .areacheck{background:linear-gradient(180deg,#123128,#0d241c);border-color:rgba(212,175,55,.35)}
+@media(max-width:760px){
+ #deliverySec{padding-top:22px}
+ #deliverySec .info-grid{grid-template-columns:1fr;gap:8px;max-width:560px}
+ #deliverySec .info-card{border-radius:14px;padding:12px 14px 12px 45px}
+ #deliverySec .info-card::before{left:11px;top:11px;width:23px;height:23px;font-size:11.5px}
+ #deliverySec .info-card h3{font-size:14px}
+ #deliverySec .info-card p,#deliverySec .info-card li{font-size:13.5px}
+ #deliverySec .areacheck{max-width:560px;border-radius:14px;padding:14px}
+}
+@media(prefers-reduced-motion:reduce){#deliverySec .info-card{transition:none!important}}
+</style>
 </head>
 <body>
 <div class="announce"><div class="marquee"><span>✦ সারা বাংলাদেশে ক্যাশ অন ডেলিভারি</span><span>✦ হোম ডেলিভারি</span><span>✦ নতুন কালেকশন এসেছে</span><span>✦ প্রিমিয়াম কোয়ালিটি, সৎ দাম</span><span>✦ সারা বাংলাদেশে ক্যাশ অন ডেলিভারি</span><span>✦ হোম ডেলিভারি</span><span>✦ নতুন কালেকশন এসেছে</span><span>✦ প্রিমিয়াম কোয়ালিটি, সৎ দাম</span></div></div>
