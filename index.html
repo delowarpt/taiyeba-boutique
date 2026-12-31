@@ -3292,7 +3292,7 @@ let deferredInstall=null;
 window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();deferredInstall=e;const b=$("installBtn");if(b)b.style.display="flex";});
 async function installApp(){if(!deferredInstall){toast("ব্রাউজারের মেনু থেকে 'হোম স্ক্রিনে যোগ করুন' চাপুন");return}
  deferredInstall.prompt();try{await deferredInstall.userChoice}catch(e){}deferredInstall=null;const b=$("installBtn");if(b)b.style.display="none";}
-if("serviceWorker" in navigator){window.addEventListener("load",function(){var reg=function(){navigator.serviceWorker.register("sw.js?v=21",{updateViaCache:"none"}).catch(function(){});};if(window.requestIdleCallback)requestIdleCallback(reg,{timeout:3000});else setTimeout(reg,800);});}
+if("serviceWorker" in navigator){window.addEventListener("load",function(){var reg=function(){navigator.serviceWorker.register("sw.js?v=22",{updateViaCache:"none"}).catch(function(){});};if(window.requestIdleCallback)requestIdleCallback(reg,{timeout:3000});else setTimeout(reg,800);});}
 applyWaChat();
 
 // premium-zoom: magnifier lens (desktop) + pinch / double-tap / press-hold (touch) on detail photo
@@ -5185,5 +5185,47 @@ html body #deliverySec #areaSuggest button.area-sug small{color:#888!important;f
 html body #deliverySec #areaSuggest button.area-sug:hover small{color:#555!important}
 </style>
 <!-- deliveryCleanDropdownLive -->
+<style id="tbCategoryHoverLive">
+/* Category pills: no black underline below. On hover/focus/tap a small oval
+   black blurred backdrop rises behind the word, text turns white. */
+html body .cats{overflow:visible!important;padding:8px 4px!important;gap:2px!important}
+html body .cats button:not(#tbCHx):not(#tbCHy):not(#tbCHz){
+ position:relative!important;isolation:isolate!important;z-index:0!important;
+ border:none!important;border-bottom:none!important;outline:none!important;box-shadow:none!important;
+ background:transparent!important;background-image:none!important;text-decoration:none!important;
+ border-radius:999px!important;color:#666!important;font-weight:600!important;
+ padding:8px 15px!important;transform:translateY(0) scale(1)!important;
+ transition:color .45s ease,transform .65s cubic-bezier(.16,1,.3,1),letter-spacing .65s cubic-bezier(.16,1,.3,1)!important}
+html body .cats button:not(#tbCHx):not(#tbCHy):not(#tbCHz)::before{
+ content:""!important;display:block!important;position:absolute!important;inset:4px 2px!important;z-index:-1!important;
+ border-radius:999px!important;background:rgba(8,8,8,.92)!important;
+ -webkit-backdrop-filter:blur(10px) saturate(140%)!important;backdrop-filter:blur(10px) saturate(140%)!important;
+ box-shadow:0 8px 20px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.18)!important;
+ opacity:0!important;transform:scale(.55,.42)!important;filter:blur(6px)!important;transform-origin:center!important;
+ transition:opacity .5s ease,transform .7s cubic-bezier(.16,1.18,.3,1)!important;pointer-events:none!important}
+html body .cats button:not(#tbCHx):not(#tbCHy):not(#tbCHz)::after{content:none!important;display:none!important}
+html body .cats button:not(#tbCHx):not(#tbCHy):not(#tbCHz):hover,
+html body .cats button:not(#tbCHx):not(#tbCHy):not(#tbCHz):focus-visible,
+html body .cats button:not(#tbCHx):not(#tbCHy):not(#tbCHz):active{
+ color:#ffffff!important;background:transparent!important;border:none!important;border-bottom:none!important;
+ box-shadow:none!important;transform:translateY(-2px) scale(1.04)!important;letter-spacing:.4px!important}
+html body .cats button:not(#tbCHx):not(#tbCHy):not(#tbCHz):hover::before,
+html body .cats button:not(#tbCHx):not(#tbCHy):not(#tbCHz):focus-visible::before,
+html body .cats button:not(#tbCHx):not(#tbCHy):not(#tbCHz):active::before{
+ opacity:1!important;transform:scale(1,1)!important}
+html body .cats button .cat-count{transition:color .3s ease!important}
+html body .cats button:hover .cat-count,html body .cats button:focus-visible .cat-count,
+html body .cats button:active .cat-count{color:rgba(255,255,255,.78)!important}
+html body .cats button.on:not(#tbCHx):not(#tbCHy):not(#tbCHz){
+ color:#111!important;font-weight:800!important;background:transparent!important;
+ border:none!important;border-bottom:none!important;box-shadow:none!important}
+html body .cats button.on:not(#tbCHx):not(#tbCHy):not(#tbCHz):hover{color:#fff!important}
+html body .cats button::before{transition:opacity .5s ease,transform .7s cubic-bezier(.16,1.18,.3,1),filter .6s ease!important}
+html body .cats button:hover::before,html body .cats button:focus-visible::before,html body .cats button:active::before{filter:blur(0)!important}
+@media(max-width:640px){html body .cats button:not(#tbCHx):not(#tbCHy):not(#tbCHz){padding:8px 12px!important}}
+@media(prefers-reduced-motion:reduce){
+ html body .cats button,html body .cats button::before{transition:none!important;transform:none!important}}
+</style>
+<!-- categoryHoverOvalBlurLive -->
 </body>
 </html>
