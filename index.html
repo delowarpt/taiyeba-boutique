@@ -1051,6 +1051,13 @@ header .brand{contain:layout}
 footer{content-visibility:auto;contain-intrinsic-size:auto 520px}
 /* Cleaner look: no borders around EN, dark-mode button, or category pills */
 header .langbtn,header .themebtn,.cats button{border:none!important}
+/* Sort + price filter live inside hamburger drawer, not on page bar */
+.menu-tools{display:flex;flex-direction:column;align-items:stretch;gap:10px;margin:10px 16px 2px;padding:12px 0 4px;border-top:1px solid rgba(212,175,55,.45)}
+.menu-tools .toolgroup{display:flex;flex-direction:column;align-items:stretch;gap:6px;flex:none;max-width:none;width:100%}
+.menu-tools label{font-size:13px;font-weight:700;color:var(--deep,#04382a)}
+.menu-tools select{width:100%;box-sizing:border-box;font:inherit;font-size:14px;padding:10px 14px;border:1px solid rgba(197,160,74,.65);border-radius:999px;background:#fff;color:var(--deep,#04382a);cursor:pointer;outline:none}
+html[data-theme="dark"] .menu-tools label{color:#f0d9c8}
+html[data-theme="dark"] .menu-tools select{background:#2a1a28;color:#f0d9c8}
 </style>
 </head>
 <body>
@@ -1079,6 +1086,21 @@ header .langbtn,header .themebtn,.cats button{border:none!important}
 <aside class="menu-drawer" id="menuDrawer" aria-label="মেনু">
   <div class="menu-head"><div><b>TAIYEBA</b><span>তাইয়েবা বুটিক — মেনু</span></div><button class="menu-close" onclick="closeMenu()" aria-label="মেনু বন্ধ করুন">✕</button></div>
   <div class="menu-search search"><input id="q" type="search" placeholder="নাম বা কোড খুঁজুন" oninput="debRender()" onkeydown="if(event.key==='Enter'){event.preventDefault();drawerSearch()}"><button onclick="drawerSearch()" aria-label="খুঁজুন" title="খুঁজুন">🔍</button></div>
+  <div class="menu-tools toolbar" aria-label="দাম অনুযায়ী সাজান ও দামের সীমা">
+      <div class="toolgroup"><label for="sortSel">দাম অনুযায়ী সাজান:</label>
+      <select id="sortSel" onchange="render()">
+        <option value="">সাধারণ ক্রম</option>
+        <option value="low">কম থেকে বেশি</option>
+        <option value="high">বেশি থেকে কম</option>
+      </select></div>
+      <div class="toolgroup"><label for="priceSel">দামের সীমা:</label>
+      <select id="priceSel" onchange="render()">
+        <option value="">সব দাম</option>
+        <option value="0-1500">৳১,৫০০ পর্যন্ত</option>
+        <option value="1501-2500">৳১,৫০১ – ৳২,৫০০</option>
+        <option value="2501-999999">৳২,৫০০ এর বেশি</option>
+      </select></div>
+    </div>
   <nav class="menu-list">
     <button onclick="menuGo('home')"><span class="mi">⌂</span>হোম</button>
     <div class="menu-sep"></div>
@@ -1107,21 +1129,6 @@ header .langbtn,header .themebtn,.cats button{border:none!important}
   <div class="shopbar">
     <nav class="cats" id="cats"></nav>
   </div>
-    <div class="toolbar">
-      <div class="toolgroup"><label for="sortSel">দাম অনুযায়ী সাজান:</label>
-      <select id="sortSel" onchange="render()">
-        <option value="">সাধারণ ক্রম</option>
-        <option value="low">কম থেকে বেশি</option>
-        <option value="high">বেশি থেকে কম</option>
-      </select></div>
-      <div class="toolgroup"><label for="priceSel">দামের সীমা:</label>
-      <select id="priceSel" onchange="render()">
-        <option value="">সব দাম</option>
-        <option value="0-1500">৳১,৫০০ পর্যন্ত</option>
-        <option value="1501-2500">৳১,৫০১ – ৳২,৫০০</option>
-        <option value="2501-999999">৳২,৫০০ এর বেশি</option>
-      </select></div>
-    </div>
   </div>
 <section class="offer reveal" id="offerSec">
   <div class="offer-in" id="offerIn">
