@@ -1429,7 +1429,7 @@ html[data-theme="dark"] #faqSec .faq-steps span{background:#222;color:#fff;borde
 #faqBtn,#waChat,#installBtn,#backTop{outline:none!important;-webkit-tap-highlight-color:transparent}
 #faqBtn:focus-visible,#waChat:focus-visible,#installBtn:focus-visible,#backTop:focus-visible{outline:none!important;box-shadow:0 0 0 2px #fff,0 0 0 4px #111!important}
 @media(max-width:640px){#faqSec{padding-right:58px!important;padding-bottom:118px!important;scroll-margin-top:78px}#faqSec .faq{max-width:100%!important}}
-</style></head>
+</style><style id="tbGiftEverywhere">.tbGiftSvg{width:1.05em;height:1.05em;display:inline-block;vertical-align:-.18em}</style></head>
 <body style="background:#ffffff">
 
 <div class="announce"><div class="marquee"><span>✦ সারা বাংলাদেশে ক্যাশ অন ডেলিভারি</span><span>✦ হোম ডেলিভারি</span><span>✦ নতুন কালেকশন এসেছে</span><span>✦ প্রিমিয়াম কোয়ালিটি, সৎ দাম</span><span>✦ সারা বাংলাদেশে ক্যাশ অন ডেলিভারি</span><span>✦ হোম ডেলিভারি</span><span>✦ নতুন কালেকশন এসেছে</span><span>✦ প্রিমিয়াম কোয়ালিটি, সৎ দাম</span></div></div>
@@ -1528,7 +1528,7 @@ html[data-theme="dark"] #faqSec .faq-steps span{background:#222;color:#fff;borde
 
 <section class="section reveal" id="giftSec">
   <div class="sec-head">
-    <div class="eyebrow">🎁 উপহার</div>
+    <div class="eyebrow"><svg class="tbGiftSvg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7c-3.8.2-5.2-3.6-2.7-3.9C11.6 2.9 12 7 12 7Zm0 0c3.8.2 5.2-3.6 2.7-3.9C12.4 2.9 12 7 12 7Z"/><path d="M3.5 7h17v3h-17zM5 10v9a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19v-9M12 7v13.5"/></svg> উপহার</div>
     <h2>গিফট কার্ড</h2>
     <div class="rule"></div>
     <p style="color:#8a7f72">প্রিয়জনকে উপহার দিন তাইয়েবা বুটিকের গিফট কার্ড। কার্ডের কোড দিয়ে তিনি পছন্দের পণ্য কিনতে পারবেন। প্রতি ১০০ টাকার কেনাকাটায় ১ পয়েন্টও জমবে!</p>
@@ -1539,7 +1539,7 @@ html[data-theme="dark"] #faqSec .faq-steps span{background:#222;color:#fff;borde
     <button onclick="pickGiftAmount(2000,this)">৳২,০০০</button>
     <button onclick="pickGiftCustom(this)">অন্য পরিমাণ</button>
   </div>
-  <button class="gift-toggle" id="giftToggle" onclick="toggleGiftForm()">🎁 গিফট কার্ড কিনুন ▾</button>
+  <button class="gift-toggle" id="giftToggle" onclick="toggleGiftForm()"><svg class="tbGiftSvg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7c-3.8.2-5.2-3.6-2.7-3.9C11.6 2.9 12 7 12 7Zm0 0c3.8.2 5.2-3.6 2.7-3.9C12.4 2.9 12 7 12 7Z"/><path d="M3.5 7h17v3h-17zM5 10v9a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19v-9M12 7v13.5"/></svg> গিফট কার্ড কিনুন ▾</button>
   <form class="gift-form" id="giftForm" onsubmit="return buyGiftCard(event)">
     <div id="giftCustomRow">
     <label>অন্য পরিমাণ (টাকা)</label>
@@ -1552,7 +1552,7 @@ html[data-theme="dark"] #faqSec .faq-steps span{background:#222;color:#fff;borde
     <div class="err" id="eGiftPhone"></div>
     <label>শুভেচ্ছা বার্তা (চাইলে)</label>
     <textarea id="giftMessage" rows="2" placeholder="যেমন: ঈদ মোবারক!"></textarea>
-    <button class="btn black" type="submit" id="giftBuyBtn">🎁 গিফট কার্ড কিনুন</button>
+    <button class="btn black" type="submit" id="giftBuyBtn"><svg class="tbGiftSvg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7c-3.8.2-5.2-3.6-2.7-3.9C11.6 2.9 12 7 12 7Zm0 0c3.8.2 5.2-3.6 2.7-3.9C12.4 2.9 12 7 12 7Z"/><path d="M3.5 7h17v3h-17zM5 10v9a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19v-9M12 7v13.5"/></svg> গিফট কার্ড কিনুন</button>
     <div id="giftResult"></div>
     <p style="color:#8a7f72;font-size:13px;margin-top:10px">কার্ড তৈরি হলে একটি কোড পাবেন। টাকা পরিশোধ নিশ্চিত হলে আমরা কার্ডটি চালু করে দেবো, তারপর কোডটি চেকআউটে ব্যবহার করা যাবে।</p>
   </form>
@@ -2029,7 +2029,7 @@ function renderProfile(){
   <button class="btn black" type="submit">সেভ করুন</button>
  </form>
  <div class="pointsbox" id="pointsBox">⭐ আমার পয়েন্ট<br><b>লোড হচ্ছে......</b><br><small>প্রতি ১০০ টাকার ডেলিভারি হওয়া কেনাকাটায় ১ পয়েন্ট · ১ পয়েন্ট = ৳১ ছাড়</small></div>
- <div class="refbox">🎁 <b>বন্ধুকে আনুন, দুজনেই লাভবান হোন</b><br>
+ <div class="refbox"><svg class="tbGiftSvg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7c-3.8.2-5.2-3.6-2.7-3.9C11.6 2.9 12 7 12 7Zm0 0c3.8.2 5.2-3.6 2.7-3.9C12.4 2.9 12 7 12 7Z"/><path d="M3.5 7h17v3h-17zM5 10v9a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19v-9M12 7v13.5"/></svg> <b>বন্ধুকে আনুন, দুজনেই লাভবান হোন</b><br>
  আপনার রেফারেল কোড: <code id="myRefCode">${myReferralCode()}</code><br>
  <small>বন্ধু এই কোডে অর্ডার করলে তিনি ছাড় পাবেন, ডেলিভারি হলে আপনি বোনাস পয়েন্ট পাবেন।</small><br>
  <button class="btn plain" style="margin:8px 0 0" onclick="copyReferralLink()">🔗 রেফারেল লিংক কপি করুন</button>
@@ -2098,14 +2098,14 @@ function openCart(){
   <label style="display:block;font-size:13px;font-weight:600;margin:14px 0 4px">কুপন কোড (থাকলে)</label>
   <div class="couponrow"><input id="couponInput" placeholder="যেমন: EID10" value="${esc(appliedCoupon?appliedCoupon.code:"")}"><button class="btn plain" style="margin:0;width:auto;padding:10px 18px" onclick="applyCoupon()">প্রয়োগ করুন</button></div>
   <div id="couponMsg" style="font-size:13px;margin-top:4px">${appliedCoupon?'<span style="color:#464646;font-weight:700">কুপন প্রয়োগ হয়েছে: '+esc(appliedCoupon.code)+'</span>':""}</div>
-  <label style="display:block;font-size:13px;font-weight:600;margin:14px 0 4px">🎁 গিফট কার্ডের কোড (থাকলে)</label>
+  <label style="display:block;font-size:13px;font-weight:600;margin:14px 0 4px"><svg class="tbGiftSvg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7c-3.8.2-5.2-3.6-2.7-3.9C11.6 2.9 12 7 12 7Zm0 0c3.8.2 5.2-3.6 2.7-3.9C12.4 2.9 12 7 12 7Z"/><path d="M3.5 7h17v3h-17zM5 10v9a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19v-9M12 7v13.5"/></svg> গিফট কার্ডের কোড (থাকলে)</label>
   <div class="couponrow"><input id="giftInput" placeholder="যেমন: TB-GIFT-ABC123" value="${esc(appliedGift?appliedGift.code:"")}"><button class="btn plain" style="margin:0;width:auto;padding:10px 18px" onclick="applyGift()">প্রয়োগ করুন</button></div>
   <div id="giftMsg" style="font-size:13px;margin-top:4px">${appliedGift?'<span style="color:#464646;font-weight:700">গিফট কার্ড প্রয়োগ হয়েছে: '+esc(appliedGift.code)+' (বাকি '+money(appliedGift.balance)+')</span>':""}</div>
   <label style="display:block;font-size:13px;font-weight:600;margin:14px 0 4px">⭐ পয়েন্ট ব্যবহার করুন (১ পয়েন্ট = ৳১)</label>
   ${session&&session.user?`<div class="couponrow"><input id="pointsInput" type="number" min="0" max="${myPointsBalance}" placeholder="আপনার পয়েন্ট: ${bnNum(myPointsBalance)}টি" value="${redeemPoints||""}"><button class="btn plain" style="margin:0;width:auto;padding:10px 18px" onclick="applyPoints()">প্রয়োগ করুন</button></div>
   <div style="font-size:13px;margin-top:4px;color:#8a7f72">আপনার পয়েন্ট: <b>${bnNum(myPointsBalance)}টি</b> · প্রতি ১০০ টাকার ডেলিভারি হওয়া কেনাকাটায় ১ পয়েন্ট জমে</div>`
   :`<div style="font-size:13px;color:#8a7f72">পয়েন্ট জমাতে ও ব্যবহার করতে <a href="#" onclick="closeSheet('cartSheet');openAccount();return false"><b>লগইন করুন</b></a></div>`}
-  <label style="display:block;font-size:13px;font-weight:600;margin:14px 0 4px">🎁 রেফারেল কোড (বন্ধুর কোড থাকলে)</label>
+  <label style="display:block;font-size:13px;font-weight:600;margin:14px 0 4px"><svg class="tbGiftSvg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7c-3.8.2-5.2-3.6-2.7-3.9C11.6 2.9 12 7 12 7Zm0 0c3.8.2 5.2-3.6 2.7-3.9C12.4 2.9 12 7 12 7Z"/><path d="M3.5 7h17v3h-17zM5 10v9a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19v-9M12 7v13.5"/></svg> রেফারেল কোড (বন্ধুর কোড থাকলে)</label>
   <div class="couponrow"><input id="refInput" placeholder="যেমন: TB-REF-ABC123" value="${esc(appliedReferral?appliedReferral.code:"")}"><button class="btn plain" style="margin:0;width:auto;padding:10px 18px" onclick="applyReferral()">প্রয়োগ করুন</button></div>
   <div id="refCartMsg" style="font-size:13px;margin-top:4px">${appliedReferral?'<span style="color:#464646;font-weight:700">রেফারেল ছাড় প্রয়োগ হয়েছে: '+esc(appliedReferral.code)+'</span>':""}</div>
   <div class="line"><span>উপমোট</span><b>${money(sub)}</b></div>
@@ -2726,7 +2726,7 @@ function toggleGiftForm(open){
  const f=$("giftForm");if(!f)return;
  const show=(open===undefined)?!f.classList.contains("open"):!!open;
  f.classList.toggle("open",show);
- const t=$("giftToggle");if(t)t.textContent=show?"🎁 গিফট কার্ড কিনুন ▴":"🎁 গিফট কার্ড কিনুন ▾";
+ const t=$("giftToggle");if(t)t.innerHTML=show?'<svg class="tbGiftSvg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7c-3.8.2-5.2-3.6-2.7-3.9C11.6 2.9 12 7 12 7Zm0 0c3.8.2 5.2-3.6 2.7-3.9C12.4 2.9 12 7 12 7Z"/><path d="M3.5 7h17v3h-17zM5 10v9a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19v-9M12 7v13.5"/></svg>'+" গিফট কার্ড কিনুন ▴":'<svg class="tbGiftSvg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7c-3.8.2-5.2-3.6-2.7-3.9C11.6 2.9 12 7 12 7Zm0 0c3.8.2 5.2-3.6 2.7-3.9C12.4 2.9 12 7 12 7Z"/><path d="M3.5 7h17v3h-17zM5 10v9a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19v-9M12 7v13.5"/></svg>'+" গিফট কার্ড কিনুন ▾";
 }
 function pickGiftAmount(v,btn){
  giftAmount=v;const inp=$("giftCustom");if(inp)inp.value="";
@@ -2762,9 +2762,9 @@ async function buyGiftCard(ev){
  try{const r=await fetch(SUPABASE_URL+"/rest/v1/gift_cards",{method:"POST",
   headers:sbHeaders({Prefer:"return=minimal"}),body:JSON.stringify(row)});savedDb=r.ok}catch(e){}
  if(!savedDb){const l=localGiftCards();l.unshift(Object.assign({id:"local-"+Date.now(),date:new Date().toISOString()},row));saveLocalGiftCards(l)}
- btn.disabled=false;btn.textContent="🎁 গিফট কার্ড কিনুন";
+ btn.disabled=false;btn.innerHTML='<svg class="tbGiftSvg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7c-3.8.2-5.2-3.6-2.7-3.9C11.6 2.9 12 7 12 7Zm0 0c3.8.2 5.2-3.6 2.7-3.9C12.4 2.9 12 7 12 7Z"/><path d="M3.5 7h17v3h-17zM5 10v9a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19v-9M12 7v13.5"/></svg>'+" গিফট কার্ড কিনুন";
  $("giftResult").innerHTML=`<div class="giftcode">${esc(code)}</div>
-  <p style="text-align:center">🎁 <b>${esc(name)}</b>-এর জন্য <b>${money(amount)}</b> গিফট কার্ড তৈরি হয়েছে${savedDb?"":" (এই ডিভাইসে সেভ হয়েছে)"}।<br>
+  <p style="text-align:center"><svg class="tbGiftSvg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7c-3.8.2-5.2-3.6-2.7-3.9C11.6 2.9 12 7 12 7Zm0 0c3.8.2 5.2-3.6 2.7-3.9C12.4 2.9 12 7 12 7Z"/><path d="M3.5 7h17v3h-17zM5 10v9a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19v-9M12 7v13.5"/></svg> <b>${esc(name)}</b>-এর জন্য <b>${money(amount)}</b> গিফট কার্ড তৈরি হয়েছে${savedDb?"":" (এই ডিভাইসে সেভ হয়েছে)"}।<br>
   টাকা পরিশোধ নিশ্চিত হলে আমরা কার্ডটি চালু করে দেবো। চালু হলে এই কোডটি ব্যাগে বসিয়ে ছাড় পাওয়া যাবে। কোডটি প্রিয়জনকে পাঠিয়ে দিন।</p>`;
  toast("গিফট কার্ড তৈরি হয়েছে ✓ "+code);
  return false;
@@ -2801,7 +2801,7 @@ async function deductGiftCard(code,used){
 async function renderAdminGiftCards(){
  const box=$("adminBody");box.innerHTML='<p class="empty">গিফট কার্ড লোড হচ্ছে......</p>';
  const list=await loadGiftCards();window._giftCards=list;
- box.innerHTML=`<h3>🎁 গিফট কার্ড</h3>
+ box.innerHTML=`<h3><svg class="tbGiftSvg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7c-3.8.2-5.2-3.6-2.7-3.9C11.6 2.9 12 7 12 7Zm0 0c3.8.2 5.2-3.6 2.7-3.9C12.4 2.9 12 7 12 7Z"/><path d="M3.5 7h17v3h-17zM5 10v9a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19v-9M12 7v13.5"/></svg> গিফট কার্ড</h3>
  <p style="color:#8a7f72;font-size:14px">ক্রেতা কার্ড কিনলে এখানে আসবে। টাকা পেলে "চালু করুন" চাপুন — তারপর ক্রেতা কোডটি ব্যবহার করতে পারবে।</p>`+
  (list.length?list.map((x,i)=>`<div class="orderbox">
    <b>${esc(x.code)}</b> · ${money(x.amount)} · বাকি <b>${money(x.balance)}</b><br>
@@ -3202,7 +3202,7 @@ function renderAdminSettings(){
   <h3 style="margin-top:20px">⚡ জরুরি ডেলিভারি</h3>
   <p style="color:#8a7f72;font-size:13px">ঢাকার ভিতরে একই দিনে ডেলিভারির অতিরিক্ত চার্জ। ক্রেতা চেকআউটে বেছে নিতে পারবে, অর্ডারে লাল "জরুরি" ব্যাজ আসবে।</p>
   <label>জরুরি ডেলিভারির অতিরিক্ত চার্জ (টাকা)</label><input id="expressChargeInput" type="number" min="0" value="${expressCharge()}">
-  <h3 style="margin-top:20px">🎁 রেফারেল ছাড়</h3>
+  <h3 style="margin-top:20px"><svg class="tbGiftSvg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7c-3.8.2-5.2-3.6-2.7-3.9C11.6 2.9 12 7 12 7Zm0 0c3.8.2 5.2-3.6 2.7-3.9C12.4 2.9 12 7 12 7Z"/><path d="M3.5 7h17v3h-17zM5 10v9a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19v-9M12 7v13.5"/></svg> রেফারেল ছাড়</h3>
   <label>বন্ধুর ছাড়ের ধরন</label><select id="refType"><option value="percent" ${referralConfig().type==="percent"?"selected":""}>শতাংশ (%)</option><option value="fixed" ${referralConfig().type==="fixed"?"selected":""}>নির্দিষ্ট টাকা</option></select>
   <label>ছাড়ের পরিমাণ (% বা টাকা, ০ দিলে বন্ধ)</label><input id="refValue" type="number" min="0" value="${referralConfig().value}">
   <label>রেফারেলকারীর বোনাস পয়েন্ট (ডেলিভারি হলে)</label><input id="refBonus" type="number" min="0" value="${referralConfig().bonus}">
@@ -3304,7 +3304,7 @@ let deferredInstall=null;
 window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();deferredInstall=e;const b=$("installBtn");if(b)b.style.display="flex";});
 async function installApp(){if(!deferredInstall){toast("ব্রাউজারের মেনু থেকে 'হোম স্ক্রিনে যোগ করুন' চাপুন");return}
  deferredInstall.prompt();try{await deferredInstall.userChoice}catch(e){}deferredInstall=null;const b=$("installBtn");if(b)b.style.display="none";}
-if("serviceWorker" in navigator){window.addEventListener("load",function(){var reg=function(){navigator.serviceWorker.register("sw.js?v=33",{updateViaCache:"none"}).catch(function(){});};if(window.requestIdleCallback)requestIdleCallback(reg,{timeout:3000});else setTimeout(reg,800);});}
+if("serviceWorker" in navigator){window.addEventListener("load",function(){var reg=function(){navigator.serviceWorker.register("sw.js?v=34",{updateViaCache:"none"}).catch(function(){});};if(window.requestIdleCallback)requestIdleCallback(reg,{timeout:3000});else setTimeout(reg,800);});}
 applyWaChat();
 
 // premium-zoom: magnifier lens (desktop) + pinch / double-tap / press-hold (touch) on detail photo
@@ -3839,7 +3839,7 @@ async function renderAdminReferrals(){const box=$("adminBody");box.innerHTML='<p
  const seen=new Set();const list=[];
  fromOrders.concat(saved).forEach(x=>{const k=x.code+"|"+(x.order_id||x.date||"");if(seen.has(k))return;seen.add(k);list.push(x)});
  const delivered=list.filter(x=>x.status==="delivered");
- box.innerHTML='<h3>🎁 রেফারেল তালিকা</h3><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:end;margin-bottom:10px"><div style="flex:1;min-width:140px">'+exportRangeHtml()+'</div>'+exportButtonHtml("referrals","রেফারেল")+'</div>'
+ box.innerHTML='<h3><svg class="tbGiftSvg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7c-3.8.2-5.2-3.6-2.7-3.9C11.6 2.9 12 7 12 7Zm0 0c3.8.2 5.2-3.6 2.7-3.9C12.4 2.9 12 7 12 7Z"/><path d="M3.5 7h17v3h-17zM5 10v9a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19v-9M12 7v13.5"/></svg> রেফারেল তালিকা</h3><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:end;margin-bottom:10px"><div style="flex:1;min-width:140px">'+exportRangeHtml()+'</div>'+exportButtonHtml("referrals","রেফারেল")+'</div>'
  +'<p style="color:#8a7f72;font-size:14px">বন্ধুর কোডে অর্ডার হলে এখানে আসবে। ডেলিভারি হলে রেফারেলকারী বোনাস পয়েন্ট পাবেন। ছাড়ের পরিমাণ সেটিংস থেকে বদলানো যাবে।</p>'
  +'<div class="repgrid"><div class="repcard"><small>মোট রেফারেল অর্ডার</small><b>'+bnNum(list.length)+'টি</b></div>'
  +'<div class="repcard"><small>ডেলিভারি হওয়া</small><b>'+bnNum(delivered.length)+'টি</b></div>'
