@@ -1436,11 +1436,11 @@ html[data-theme="dark"] #faqSec .faq-steps span{background:#222;color:#fff;borde
 <header id="siteHeader">
   <div class="hleft">
   <button class="hamburger" onclick="openMenu()" aria-label="মেনু খুলুন" title="মেনু">☰</button>
-  <nav class="hnav">
-    <button onclick="pickCat('Saree')">শাড়ি</button>
-    <button onclick="pickCat('Three-Piece')">থ্রি-পিস</button>
-    <button onclick="pickCat('Two-Piece')">দুই-পিস</button>
-    <button onclick="pickCat('Burqa')">বোরকা</button>
+  <nav class="hnav" aria-label="ক্যাটাগরি">
+    <button type="button" data-cat="Saree" onclick="pickCat('Saree')">শাড়ি</button>
+    <button type="button" data-cat="Three-Piece" onclick="pickCat('Three-Piece')">থ্রি-পিস</button>
+    <button type="button" data-cat="Two-Piece" onclick="pickCat('Two-Piece')">দুই-পিস</button>
+    <button type="button" data-cat="Burqa" onclick="pickCat('Burqa')">বোরকা</button>
   </nav>
   </div>
   <button class="brand" onclick="goHome()" aria-label="তাইয়েবা বুটিক হোম">
@@ -1632,10 +1632,10 @@ html[data-theme="dark"] #faqSec .faq-steps span{background:#222;color:#fff;borde
     </div>
     <div>
       <h3>কেনাকাটা</h3>
-      <button onclick="pickCat('Saree')">শাড়ি</button>
-      <button onclick="pickCat('Three-Piece')">থ্রি-পিস</button>
-      <button onclick="pickCat('Two-Piece')">দুই-পিস</button>
-      <button onclick="pickCat('Burqa')">বোরকা</button>
+      <button type="button" data-cat="Saree" onclick="pickCat('Saree')">শাড়ি</button>
+      <button type="button" data-cat="Three-Piece" onclick="pickCat('Three-Piece')">থ্রি-পিস</button>
+      <button type="button" data-cat="Two-Piece" onclick="pickCat('Two-Piece')">দুই-পিস</button>
+      <button type="button" data-cat="Burqa" onclick="pickCat('Burqa')">বোরকা</button>
     </div>
     <div>
       <h3>সাহায্য</h3>
@@ -3304,7 +3304,7 @@ let deferredInstall=null;
 window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();deferredInstall=e;const b=$("installBtn");if(b)b.style.display="flex";});
 async function installApp(){if(!deferredInstall){toast("ব্রাউজারের মেনু থেকে 'হোম স্ক্রিনে যোগ করুন' চাপুন");return}
  deferredInstall.prompt();try{await deferredInstall.userChoice}catch(e){}deferredInstall=null;const b=$("installBtn");if(b)b.style.display="none";}
-if("serviceWorker" in navigator){window.addEventListener("load",function(){var reg=function(){navigator.serviceWorker.register("sw.js?v=35",{updateViaCache:"none"}).catch(function(){});};if(window.requestIdleCallback)requestIdleCallback(reg,{timeout:3000});else setTimeout(reg,800);});}
+if("serviceWorker" in navigator){window.addEventListener("load",function(){var reg=function(){navigator.serviceWorker.register("sw.js?v=36",{updateViaCache:"none"}).catch(function(){});};if(window.requestIdleCallback)requestIdleCallback(reg,{timeout:3000});else setTimeout(reg,800);});}
 applyWaChat();
 
 // premium-zoom: magnifier lens (desktop) + pinch / double-tap / press-hold (touch) on detail photo
@@ -5404,5 +5404,90 @@ html[data-theme="dark"] body #deliverySec .area-search #areaInput{caret-color:#f
 html.tb-ready .menu-overlay{visibility:visible}
 </style>
 <script>/* tbWhiteEntry */requestAnimationFrame(function(){requestAnimationFrame(function(){document.documentElement.classList.add("tb-ready")})});window.addEventListener("load",function(){document.documentElement.classList.add("tb-ready")});</script>
+<style id="tbHeaderCatsLive">
+/* Header cats live: category options between the three-dot menu and the logo.
+   Black text on white; hover/focus/active = small black oval, white text
+   (same shape language as the menu rows). No border, no underline. */
+html body header#siteHeader:not(#tbHCx){
+  grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)!important;
+  column-gap:14px!important;align-items:center!important}
+html body header#siteHeader .hleft:not(#tbHCx):not(#tbHCy){
+  width:auto!important;min-width:0!important;max-width:none!important;flex:none!important;
+  display:flex!important;align-items:center!important;gap:14px!important;
+  justify-self:start!important;overflow:visible!important;position:relative!important;z-index:6!important}
+html body header#siteHeader .hnav:not(#tbHCx):not(#tbHCy){
+  display:flex!important;align-items:center!important;gap:2px!important;flex:none!important;
+  min-width:0!important;overflow:visible!important;white-space:nowrap!important}
+html body header#siteHeader .hnav button:not(#tbHCx):not(#tbHCy):not(#tbHCz){
+  position:relative!important;isolation:isolate!important;
+  background:transparent!important;background-image:none!important;
+  border:none!important;border-bottom:none!important;outline:none!important;box-shadow:none!important;
+  border-radius:999px!important;color:#111111!important;
+  font:inherit!important;font-size:14.5px!important;font-weight:600!important;
+  letter-spacing:.2px!important;line-height:1.45!important;text-transform:none!important;
+  padding:8px 13px!important;margin:0!important;cursor:pointer!important;white-space:nowrap!important;
+  transition:color .35s ease,transform .45s cubic-bezier(.22,1,.36,1)!important;
+  -webkit-tap-highlight-color:transparent!important}
+html body header#siteHeader .hnav button:not(#tbHCx):not(#tbHCy):not(#tbHCz)::before{
+  content:""!important;position:absolute!important;inset:1px 0!important;z-index:-1!important;
+  background:#111111!important;border-radius:999px!important;
+  opacity:0!important;transform:scale(.72,.6)!important;transform-origin:center!important;
+  transition:opacity .35s ease,transform .55s cubic-bezier(.22,1.35,.36,1)!important;pointer-events:none!important}
+html body header#siteHeader .hnav button:not(#tbHCx):not(#tbHCy):not(#tbHCz)::after{
+  content:none!important;display:none!important}
+html body header#siteHeader .hnav button:not(#tbHCx):not(#tbHCy):not(#tbHCz):hover,
+html body header#siteHeader .hnav button:not(#tbHCx):not(#tbHCy):not(#tbHCz):focus-visible,
+html body header#siteHeader .hnav button:not(#tbHCx):not(#tbHCy):not(#tbHCz):active,
+html body header#siteHeader .hnav button.tb-cat-on:not(#tbHCx):not(#tbHCy):not(#tbHCz){
+  color:#ffffff!important;background:transparent!important;border:none!important;
+  border-bottom:none!important;box-shadow:none!important;transform:translateY(-1px) scale(1.03)!important}
+html body header#siteHeader .hnav button:not(#tbHCx):not(#tbHCy):not(#tbHCz):hover::before,
+html body header#siteHeader .hnav button:not(#tbHCx):not(#tbHCy):not(#tbHCz):focus-visible::before,
+html body header#siteHeader .hnav button:not(#tbHCx):not(#tbHCy):not(#tbHCz):active::before::before,
+html body header#siteHeader .hnav button.tb-cat-on:not(#tbHCx):not(#tbHCy):not(#tbHCz)::before{
+  opacity:1!important;transform:scale(1,1)!important}
+html[data-theme="dark"] body header#siteHeader .hnav button:not(#tbHCx):not(#tbHCy):not(#tbHCz){color:#ffffff!important}
+html[data-theme="dark"] body header#siteHeader .hnav button:not(#tbHCx):not(#tbHCy):not(#tbHCz)::before{background:#ffffff!important}
+html[data-theme="dark"] body header#siteHeader .hnav button:not(#tbHCx):not(#tbHCy):not(#tbHCz):hover,
+html[data-theme="dark"] body header#siteHeader .hnav button.tb-cat-on:not(#tbHCx):not(#tbHCy):not(#tbHCz){color:#111111!important}
+/* Tablet: keep the options visible, slightly smaller logo/buttons */
+@media(max-width:1020px){
+  html body header#siteHeader .hleft{gap:8px!important}
+  html body header#siteHeader .hnav button:not(#tbHCx):not(#tbHCy):not(#tbHCz){font-size:13.5px!important;padding:7px 9px!important}
+  html body header#siteHeader .brand,html body header#siteHeader .brand .logo-anim{width:190px!important}
+}
+@media(max-width:860px){
+  html body header#siteHeader{grid-template-columns:auto minmax(0,1fr) auto!important;column-gap:8px!important;padding:8px 12px!important}
+  html body header#siteHeader .brand,html body header#siteHeader .brand .logo-anim{width:150px!important}
+  html body header#siteHeader .brand .logo-anim img{height:44px!important}
+  html body header#siteHeader .brand .logo-name{font-size:15px!important}
+  html body header#siteHeader .hnav button:not(#tbHCx):not(#tbHCy):not(#tbHCz){font-size:13px!important;padding:7px 8px!important}
+}
+/* Mobile: menu + logo + icons on row 1, the four options centred on row 2 */
+@media(max-width:640px){
+  html body header#siteHeader:not(#tbHCx){
+    grid-template-columns:44px minmax(0,1fr) auto!important;
+    grid-template-areas:"tbmenu tbbrand tbright" "tbcats tbcats tbcats"!important;
+    column-gap:6px!important;row-gap:2px!important;padding:8px 8px 6px!important}
+  html body header#siteHeader .hleft:not(#tbHCx):not(#tbHCy){display:contents!important}
+  html body header#siteHeader .hamburger{grid-area:tbmenu!important;justify-self:start!important}
+  html body header#siteHeader .brand{grid-area:tbbrand!important;justify-self:center!important;width:min(132px,34vw)!important}
+  html body header#siteHeader .brand .logo-anim{width:min(132px,34vw)!important}
+  html body header#siteHeader .hright{grid-area:tbright!important}
+  html body header#siteHeader .hnav:not(#tbHCx):not(#tbHCy){
+    grid-area:tbcats!important;justify-self:center!important;justify-content:center!important;
+    gap:2px!important;padding:2px 0 4px!important}
+  html body header#siteHeader .hnav button:not(#tbHCx):not(#tbHCy):not(#tbHCz){
+    font-size:13.5px!important;padding:7px 11px!important}
+}
+@media(max-width:380px){
+  html body header#siteHeader .hnav button:not(#tbHCx):not(#tbHCy):not(#tbHCz){
+    font-size:12.5px!important;padding:6px 8px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  html body header#siteHeader .hnav button,html body header#siteHeader .hnav button::before{transition:none!important}
+}
+</style>
+<script>/* tbHeaderCatsLive mark */(function(){function mark(cat){document.querySelectorAll("header#siteHeader .hnav button").forEach(function(b){var on=b.getAttribute("data-cat")===cat;b.classList.toggle("tb-cat-on",on);if(on)b.setAttribute("aria-current","true");else b.removeAttribute("aria-current");});}var origPick=window.pickCat;if(typeof origPick==="function"){window.pickCat=function(cat){mark(cat);return origPick.apply(this,arguments)};}var origHome=window.goHome;if(typeof origHome==="function"){window.goHome=function(){mark("");return origHome.apply(this,arguments)};}})();</script>
 </body>
 </html>
