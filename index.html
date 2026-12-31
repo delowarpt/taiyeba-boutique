@@ -1359,8 +1359,7 @@ function render(){cats();const q=$("q").value.trim().toLowerCase();
  const sv=$("sortSel")?$("sortSel").value:"";
  if(sv==="low")list=[...list].sort((a,b)=>a.price-b.price);
  if(sv==="high")list=[...list].sort((a,b)=>b.price-a.price);
- const _filtered=cat!=="All"||!!q||!!pr[1]||!!sv;
- $("secTitle").textContent=(_filtered?"ফলাফল":"সব পণ্য দেখুন")+" ("+bnNum(list.length)+")";
+ $("secTitle").textContent="সব পণ্য দেখুন";
  $("grid").innerHTML=list.map(card).join("");if(window.renderEid)renderEid();$("empty").style.display=list.length?"none":"block";if(window.observeReveal)observeReveal()}
 function openMenu(){$("menuDrawer").classList.add("open");$("menuOverlay").classList.add("open");document.body.classList.add("menu-open");document.body.style.overflow="hidden"}
 function closeMenu(){var d=$("menuDrawer"),o=$("menuOverlay");if(d)d.classList.remove("open");if(o)o.classList.remove("open");document.body.classList.remove("menu-open");if(!document.querySelector(".sheet.open"))document.body.style.overflow=""}
@@ -3428,7 +3427,7 @@ const I18N=[
 ["নতুন কালেকশন এসেছে","New collection has arrived"],
 ["হোম ডেলিভারি","Home Delivery"],["আমার অ্যাকাউন্ট","My Account"],["অ্যাকাউন্ট","Account"],
 ["শপিং ব্যাগ","Shopping Bag"],["ব্যাগে যোগ করুন","Add to Bag"],["ব্যাগ","Bag"],
-["হোম","Home"],["সব পণ্য দেখুন","Shop All Products"],["সব পণ্য","All Products"],["ফলাফল","Results"],["সব (","All ("],["আমাদের সেবা","Our Services"],
+["হোম","Home"],["সব পণ্য দেখুন","Shop All Products"],["সব পণ্য","All Products"],["সব (","All ("],["আমাদের সেবা","Our Services"],
 ["ঈদ কালেকশন","Eid Collection"],["অফার","Offers"],["গিফট কার্ড","Gift Card"],
 ["ডেলিভারি তথ্য","Delivery Info"],["সাধারণ প্রশ্ন","FAQ"],
 ["রিটার্ন আবেদন","Return Request"],["সাইজ বদলি","Size Exchange"],["সাইজ বদলির আবেদন","Size Exchange Request"],["জরুরি ডেলিভারি","Express Delivery"],["⚡ জরুরি ডেলিভারি (ঢাকায় একই দিনে)","⚡ Express Delivery (same day in Dhaka)"],["ফেসবুক পেজ শীঘ্রই আসছে","Facebook page coming soon"],
