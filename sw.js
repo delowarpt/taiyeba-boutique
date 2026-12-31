@@ -1,10 +1,10 @@
-/* Taiyeba Boutique service worker v28.
+/* Taiyeba Boutique service worker v29.
    Old cached (emerald/green) pages must never paint again:
    on activation every old cache is deleted and open pages reload once
    so they render the current white page from the network.
    Navigations are network-only (never served from cache). */
-const CACHE = 'taiyeba-boutique-v28';
-const IMG_CACHE = 'taiyeba-images-v28';
+const CACHE = 'taiyeba-boutique-v29';
+const IMG_CACHE = 'taiyeba-images-v29';
 self.addEventListener('install', (e) => { e.waitUntil(self.skipWaiting()); });
 self.addEventListener('activate', (e) => {
   e.waitUntil((async () => {

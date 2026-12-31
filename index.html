@@ -1477,11 +1477,7 @@ html[data-theme="dark"] #faqSec .faq-steps span{background:#222;color:#fff;borde
 </aside>
 
 <h1 class="visually-hidden">তাইয়েবা বুটিক — শাড়ি, থ্রি-পিস, দুই-পিস ও বোরকার অনলাইন দোকান</h1>
-<div class="topsearch" id="topSearch">
-  <div class="shopbar">
-    <nav class="cats" id="cats"></nav>
-  </div>
-  </div>
+<!-- tbNoCatPillsRow: category pills row removed -->
 <section class="offer reveal" id="offerSec">
   <div class="offer-in" id="offerIn">
     <span class="offer-badge">বিশেষ অফার</span>
@@ -1718,11 +1714,8 @@ const PAY_BN={cod:"ক্যাশ অন ডেলিভারি",bkash:"ব�
 const payBn=v=>PAY_BN[String(v||"cod").toLowerCase()]||v;
 const AREA_BN={"Inside Dhaka":"ঢাকার ভিতরে","Outside Dhaka":"ঢাকার বাইরে"};
 function toast(m){const t=$("toast");t.textContent=m;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2600)}
-/* tbNoCatCounts: category pills show name only, no count numbers */
-let _catsSig="";function cats(){const names=["All","Saree","Three-Piece","Two-Piece","Burqa"];
- const sig=cat;
- if(sig===_catsSig&&$("cats").children.length)return;_catsSig=sig;
- $("cats").innerHTML=names.map(n=>`<button class="${cat===n?'on':''}" onclick="cat='${n}';render()">${catLabel(n)}</button>`).join("")}
+/* tbNoCatPillsRow: pills row removed; menu/tiles still filter */
+function cats(){}
 function imgW(u,w){if(!u||typeof u!=="string")return u;if(u.includes("/cdn/shop/")||u.includes("cdn.shopify.com"))return u+(u.includes("?")?"&":"?")+"width="+w;return u}
 /* hoverbar: wishlist / share / quick view */
 let tbWish=[];try{tbWish=JSON.parse(localStorage.getItem("tb_wishlist")||"[]")}catch(e){tbWish=[]}
@@ -3292,7 +3285,7 @@ let deferredInstall=null;
 window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();deferredInstall=e;const b=$("installBtn");if(b)b.style.display="flex";});
 async function installApp(){if(!deferredInstall){toast("ব্রাউজারের মেনু থেকে 'হোম স্ক্রিনে যোগ করুন' চাপুন");return}
  deferredInstall.prompt();try{await deferredInstall.userChoice}catch(e){}deferredInstall=null;const b=$("installBtn");if(b)b.style.display="none";}
-if("serviceWorker" in navigator){window.addEventListener("load",function(){var reg=function(){navigator.serviceWorker.register("sw.js?v=28",{updateViaCache:"none"}).catch(function(){});};if(window.requestIdleCallback)requestIdleCallback(reg,{timeout:3000});else setTimeout(reg,800);});}
+if("serviceWorker" in navigator){window.addEventListener("load",function(){var reg=function(){navigator.serviceWorker.register("sw.js?v=29",{updateViaCache:"none"}).catch(function(){});};if(window.requestIdleCallback)requestIdleCallback(reg,{timeout:3000});else setTimeout(reg,800);});}
 applyWaChat();
 
 // premium-zoom: magnifier lens (desktop) + pinch / double-tap / press-hold (touch) on detail photo
