@@ -1508,8 +1508,27 @@ body{touch-action:pan-x pan-y;overscroll-behavior-y:none}
 .vbar{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(6,40,28,.94)}
 #zoomPct{contain:content}
 </style>
+
+<style id="tbHarmony" data-harmony="harmonyLive">
+/* Harmony: typography + product + color in one rhythm */
+:root{--harmony-emerald:#064e3b;--harmony-deep:#04382a;--harmony-gold:#c5a04a;--harmony-gold-soft:#e7dcc0;--harmony-ivory:#fffdf6;--harmony-ink:#17352b;--harmony-muted:#6f7a6e}
+body{font-family:"Hind Siliguri","Inter",system-ui,sans-serif;color:var(--harmony-ink);line-height:1.65;letter-spacing:.01em}
+h1,h2,h3,.sec-title,.section-title{font-family:"Hind Siliguri",sans-serif;font-weight:700;color:var(--harmony-deep);letter-spacing:.015em;line-height:1.3}
+p,li,small{line-height:1.7}
+.card,.product-card{background:#fff;border:1px solid var(--harmony-gold-soft)!important;border-radius:18px!important;overflow:hidden;box-shadow:0 10px 28px rgba(4,56,42,.07)}
+.card img,.product-card img{aspect-ratio:3/4;object-fit:cover}
+.card h3,.product-card h3,.pname,.product-name{font-size:1rem;font-weight:600;color:var(--harmony-ink);line-height:1.45;margin:.65rem .8rem .2rem}
+.price,.pprice{color:var(--harmony-emerald)!important;font-weight:700;font-size:1.08rem;letter-spacing:.01em}
+button,.btn{font-family:inherit;letter-spacing:.02em}
+.addbag,.add-to-bag{background:#fff!important;color:var(--harmony-deep)!important;border-top:1px solid var(--harmony-gold-soft)!important;font-weight:600}
+.faq-item,.delivery-card,.service-card{border:1px solid var(--harmony-gold-soft)!important;border-radius:16px!important;background:linear-gradient(160deg,#fff,var(--harmony-ivory))}
+::selection{background:#f3e5bb;color:#04382a}
+@media(max-width:640px){body{line-height:1.6}.card h3,.product-card h3{font-size:.94rem}.price{font-size:1rem}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
 </head>
 <body>
+
 <div class="announce"><div class="marquee"><span>✦ সারা বাংলাদেশে ক্যাশ অন ডেলিভারি</span><span>✦ হোম ডেলিভারি</span><span>✦ নতুন কালেকশন এসেছে</span><span>✦ প্রিমিয়াম কোয়ালিটি, সৎ দাম</span><span>✦ সারা বাংলাদেশে ক্যাশ অন ডেলিভারি</span><span>✦ হোম ডেলিভারি</span><span>✦ নতুন কালেকশন এসেছে</span><span>✦ প্রিমিয়াম কোয়ালিটি, সৎ দাম</span></div></div>
 <header id="siteHeader">
   <div class="hleft">
@@ -4555,5 +4574,206 @@ openDetail=function(id){m2Qty=1;m2Crop="front";_openDetailM2(id);
   var hb=document.querySelector("#detailPanel .m2-icon");if(hb&&typeof tbWish!=="undefined")hb.classList.toggle("wished",tbWish.indexOf(id)>=0);};
 })();
 </script>
+
+<style id="tbHarmonyColor">
+/* tbHarmonyColor: one brand palette everywhere, like big online shops.
+   Emerald #04382a/#064e3b/#0a6b4f · Gold #c5a04a/#d4af37/#f3e5bb · Ivory #fffdf6/#f7f1df.
+   Semantic error/stock-out red kept only where it means danger. */
+:root{--bg:#fffdf6;--soft:#f7f1df;--ink:#123528;--mut:#6d7a6a;--line:#e7dcc0;
+--gold:#c5a04a;--gold2:#d4af37;--emerald:#064e3b;--emerald2:#0a6b4f;--deep:#04382a;
+--green:#064e3b;--maroon:#064e3b;--rose:#0a6b4f;--blush:#e9f2e4;--ivory:#fffdf6;--card:#fff;
+--shadow:0 4px 14px rgba(4,56,42,.10);--lift:0 10px 24px rgba(4,56,42,.16)}
+html[data-theme="dark"]{--bg:#0d241c;--soft:#123128;--ink:#f3e5bb;--mut:#cfe3d8;--line:#2c5546;
+--card:#123128;--blush:#17352a;--maroon:#0a6b4f;--rose:#d4af37}
+body{background:linear-gradient(180deg,#fffdf6,#f7f1df 48%,#fffdf6)!important;color:#123528!important}
+html[data-theme="dark"] body{background:linear-gradient(180deg,#0d241c,#123128 55%,#0d241c)!important;color:#f3e5bb!important}
+::selection{background:#f3e5bb!important;color:#04382a!important}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid #d4af37!important;outline-offset:2px}
+
+/* header + drawer */
+header{background:linear-gradient(120deg,#04382a,#064e3b 55%,#0a6b4f)!important;border-bottom:1px solid rgba(212,175,55,.9)!important;box-shadow:0 8px 24px rgba(4,56,42,.28)!important}
+header .hnav button,header .hamburger,header .iconbtn,header .acctbtn,header .cartbtn{color:#f3e5bb!important;border-color:rgba(212,175,55,.75)!important;background:rgba(255,253,246,.08)!important}
+header .hamburger:hover,header .iconbtn:hover,header .acctbtn:hover,header .cartbtn:hover{background:rgba(212,175,55,.22)!important;color:#ffe9b8!important}
+.brand .logo-name,footer .logo-name,footer .flogo{color:#f3e5bb!important}
+.brand .logo-sub,footer .logo-sub{color:#d4af37!important}
+.brand .logo-anim img,footer img.flogo-img{background:#fffdf6!important;border-color:rgba(212,175,55,.85)!important}
+header .cartbtn #cartCount,#cartCount{background:#d4af37!important;color:#04382a!important}
+.menu-drawer{background:linear-gradient(180deg,#fffdf6,#f7f1df)!important}
+.menu-head{background:linear-gradient(120deg,#04382a,#0a6b4f)!important;color:#f3e5bb!important;border-bottom:1px solid rgba(212,175,55,.9)!important}
+.menu-head span{color:#d9e8d2!important}
+.menu-list button{color:#04382a!important}
+.menu-list button:hover,.menu-list button:active{background:#e9f2e4!important;color:#04382a!important}
+.menu-list .mi{background:#e9f2e4!important;color:#064e3b!important;border:1px solid rgba(197,160,74,.5)}
+.menu-sep{background:linear-gradient(90deg,transparent,rgba(197,160,74,.7),transparent)!important}
+.menu-search input,.menu-tools select,.toolgroup select,.toolbar select,.search input,.topsearch select{
+  background:#fff!important;color:#04382a!important;border:1px solid rgba(197,160,74,.7)!important}
+.menu-search button{background:linear-gradient(145deg,#0a6b4f,#04382a)!important;color:#ffe9b8!important;border:1px solid rgba(212,175,55,.8)!important}
+.menu-tools label,.toolgroup label,.toolbar label{color:#04382a!important}
+
+/* section heads, categories, offer, tiles */
+.sec-head .eyebrow{color:#0a6b4f!important}
+.sec-head h2{color:#04382a!important}
+.sec-head .rule{background:linear-gradient(90deg,transparent,#c5a04a,transparent)!important}
+.cats button{background:#fff!important;color:#04382a!important;border-color:rgba(197,160,74,.65)!important}
+.cats button:hover{color:#0a6b4f!important}
+.cats button.on{background:linear-gradient(120deg,#04382a,#0a6b4f)!important;color:#f3e5bb!important;border-color:rgba(212,175,55,.9)!important}
+.offer-in{background:linear-gradient(120deg,#04382a,#064e3b 55%,#0a6b4f)!important;border:1px solid rgba(212,175,55,.8)!important;box-shadow:var(--lift)!important}
+.offer-in h2,.offer-in p{color:#fffdf6!important}
+.offer-badge{background:#d4af37!important;color:#04382a!important}
+.flashcount div{background:#04382a!important;color:#ffe9b8!important;border:1px solid #d4af37!important}
+.tile{border-color:rgba(197,160,74,.55)!important;box-shadow:var(--shadow)!important}
+.tile .tlabel{background:linear-gradient(180deg,transparent,rgba(4,56,42,.9))!important}
+.tile .tlabel b{color:#f3e5bb!important}
+
+/* product cards */
+.card{background:#fff!important;border:1px solid #e7dcc0!important;box-shadow:var(--shadow)!important}
+.card:hover{box-shadow:var(--lift)!important}
+.card h3{color:#123528!important}
+.card .price,.price,.bigprice{color:#064e3b!important}
+.card .old,.old{color:#6d7a6a!important}
+.card .badge,.badge{background:linear-gradient(120deg,#064e3b,#0a6b4f)!important;color:#ffe9b8!important;border:1px solid rgba(212,175,55,.8)!important;box-shadow:0 6px 16px rgba(4,56,42,.3)!important}
+.card .quickadd{background:#fff!important;color:#04382a!important;border-top:1px solid rgba(197,160,74,.8)!important}
+.card .quickadd svg{stroke:#064e3b!important}
+.card .quickadd:hover{color:#0a6b4f!important;background:#f7f1df!important}
+.hoverbar button{color:#064e3b!important}
+.hoverbar button:hover{background:#064e3b!important;color:#ffe9b8!important}
+.hoverbar button.wished{background:#d4af37!important;border-color:#d4af37!important;color:#04382a!important}
+.comparebtn{color:#064e3b!important;border-color:rgba(197,160,74,.7)!important}
+.comparebtn.on{background:#064e3b!important;color:#ffe9b8!important;border-color:#d4af37!important}
+
+/* all buttons — one system */
+.btn-dark,.btn-gold,.btn.gold,.btn.wa,.m2-order,#confirmBtn{
+  background:linear-gradient(120deg,#04382a,#0a6b4f)!important;color:#f3e5bb!important;
+  border:1px solid rgba(212,175,55,.9)!important;box-shadow:0 10px 24px rgba(4,56,42,.28)!important}
+.btn-dark:hover,.btn-gold:hover,.btn.gold:hover,.btn.wa:hover,.m2-order:hover{
+  background:linear-gradient(120deg,#064e3b,#0a6b4f)!important;color:#ffe9b8!important;box-shadow:0 14px 30px rgba(4,56,42,.34)!important}
+.btn,.btn.rose,.btn.plain,.m2-add{background:#fff!important;color:#04382a!important;border:1px solid rgba(6,78,59,.55)!important}
+.btn:hover,.btn.rose:hover,.btn.plain:hover,.m2-add:hover{border-color:#c5a04a!important;color:#0a6b4f!important;background:#fffdf6!important}
+.gift-amounts button,.chartbtns button{background:#fff!important;color:#04382a!important;border-color:rgba(197,160,74,.75)!important}
+.gift-amounts button.on,.gift-amounts button:hover,.chartbtns button.on{
+  background:linear-gradient(120deg,#04382a,#0a6b4f)!important;color:#f3e5bb!important;border-color:rgba(212,175,55,.9)!important}
+.qtybtn{background:#fffdf6!important;color:#064e3b!important;border-color:rgba(197,160,74,.75)!important}
+.tabs{border-bottom:1px solid #e7dcc0!important}
+.tabs button{color:#6d7a6a!important}
+.tabs button.on{color:#064e3b!important;border-color:#d4af37!important}
+.steps div{background:#e9f2e4!important;color:#04382a!important;border:1px solid rgba(197,160,74,.55)}
+.steps div.on{background:linear-gradient(120deg,#04382a,#0a6b4f)!important;color:#ffe9b8!important;border-color:rgba(212,175,55,.9)!important}
+.payopt{border-color:#e7dcc0!important;background:#fff}
+.payopt.on{border-color:#c5a04a!important;background:#f7f1df!important}
+.sizes button,#detailPanel .m2-sizes button{background:#fff!important;color:#04382a!important;border-color:rgba(197,160,74,.8)!important}
+.sizes button.on,#detailPanel .m2-sizes button.on{background:linear-gradient(120deg,#04382a,#0a6b4f)!important;color:#ffe9b8!important;border-color:#d4af37!important}
+
+/* sheets / panels / forms (cart, checkout, account, admin, compare) */
+.sheet{background:rgba(4,32,24,.62)!important}
+.panel,#detailPanel{background:#fffdf6!important;color:#123528!important}
+.panel .top{background:linear-gradient(120deg,#04382a,#064e3b 58%,#0a6b4f)!important;color:#f3e5bb!important;border-bottom:1px solid rgba(212,175,55,.9)!important}
+.panel .top .logo{background:#fffdf6!important;color:#064e3b!important;border-color:#d4af37!important}
+.panel .top button{color:#f3e5bb!important}
+form input,form textarea,form select,.gift-form input,.gift-form textarea,.couponrow input{
+  background:#fff!important;color:#123528!important;border:1px solid #e7dcc0!important}
+form input:focus,form textarea:focus,form select:focus,.menu-search input:focus,.search input:focus{
+  border-color:#c5a04a!important;box-shadow:0 0 0 4px rgba(212,175,55,.18)!important}
+.orderbox,.repcard,.reviewbox,.refbox,.pointsbox,.giftcode,.areacheck{
+  background:linear-gradient(180deg,#fffdf8,#fffaf0)!important;border-color:rgba(212,175,55,.5)!important;color:#123528!important}
+.repcard small{color:#6d7a6a!important}.repcard b,.pointsbox b,.giftcode,.refbox code{color:#064e3b!important}
+.stockrow{border-bottom-color:#e7dcc0!important}
+.toast{background:linear-gradient(120deg,#04382a,#0a6b4f)!important;color:#ffe9b8!important;border:1px solid rgba(212,175,55,.9)!important;box-shadow:0 14px 30px rgba(4,56,42,.35)!important}
+
+/* product detail (Model 2) + quality table */
+#detailPanel .m2-top{background:linear-gradient(120deg,#04382a,#064e3b 58%,#0a5c44)!important;border-bottom:1px solid rgba(212,175,55,.9)!important}
+.m2-brand b{color:#f3e5bb!important}.m2-brand small{color:#d4af37!important}
+.m2-icon{color:#f3e5bb!important;border-color:rgba(212,175,55,.8)!important;background:rgba(255,253,246,.08)!important}
+.m2-icon.wished{background:#d4af37!important;color:#04382a!important}
+#detailPanel .m2-pad h2,.m2-label,.m2-sec,.m2-trust b,.qm-head h3{color:#04382a!important}
+.m2-code,.m2-total{color:#6d7a6a!important}
+.m2-price,.m2-total b{color:#064e3b!important}
+.m2-off{background:linear-gradient(120deg,#d4af37,#c5a04a)!important;color:#04382a!important}
+.m2-stock{background:#e9f2e4!important;color:#0a5c44!important;border-color:#bcd8b8!important}
+.m2-thumb.on{border-color:#c5a04a!important}
+.m2-thumb em,.m2-zoomhint{background:rgba(4,56,42,.88)!important;color:#ffe9b8!important}
+.m2-stepper{border-color:rgba(197,160,74,.85)!important;background:#fff!important}
+.m2-stepper button{background:#fffdf6!important;color:#064e3b!important}
+.m2-stepper button:active{background:#f3e5bb!important}
+.m2-stepper b{color:#04382a!important}
+.m2-trust div{background:#fff!important;border-color:#e7dcc0!important;box-shadow:0 4px 14px rgba(4,56,42,.07)!important}
+.m2-trust small{color:#6d7a6a!important}
+.m2-sticky{background:rgba(255,253,246,.97)!important;border-top:1px solid rgba(197,160,74,.9)!important}
+.qm1-wrap{background:#fff!important;border-color:rgba(212,175,55,.5)!important}
+.qm1-table th{color:#6d7a6a!important}
+.qm1-table td{color:#04382a!important}
+.qm1-dot{color:#c5a04a!important}
+
+/* FAQ + delivery + service — same card system */
+#faqSec .faq-item,#deliverySec .info-card,.services .sv,.info-card{
+  background:linear-gradient(180deg,#fffdf8,#fffaf0)!important;border:1px solid rgba(212,175,55,.45)!important;
+  box-shadow:0 4px 16px rgba(4,56,42,.07)!important}
+#faqSec .faq-item.open{border-color:#d4af37!important;background:linear-gradient(180deg,#f4fbf7,#fffaf0)!important}
+#faqSec .faq-item::before,#deliverySec .info-card::before,.services .ic{
+  background:linear-gradient(145deg,#0a6b4f,#04382a)!important;color:#ffe9b8!important;border-color:rgba(212,175,55,.7)!important}
+#faqSec .faq-q,#deliverySec .info-card h3,#deliverySec .areacheck h3,.info-card h3,.services h3{color:#04382a!important}
+#faqSec .faq-a,#deliverySec .info-card p,#deliverySec .info-card li,.info-card p{color:#4c5a54!important}
+#faqSec .faq-item .plus{border-color:rgba(212,175,55,.7)!important;color:#0a6b4f!important;background:#fff!important}
+#faqSec .faq-item.open .plus{background:linear-gradient(145deg,#0a6b4f,#04382a)!important;color:#ffe9b8!important}
+#deliverySec .areacheck{background:linear-gradient(180deg,#f4fbf7,#fffaf0)!important;border-color:rgba(212,175,55,.55)!important}
+
+/* chat, floating, viewer, wa CTA */
+.faq-head{background:linear-gradient(120deg,#04382a,#0a6b4f)!important;color:#f3e5bb!important;border-bottom:1px solid rgba(212,175,55,.85)}
+.faq-msg.me{background:#064e3b!important;color:#fffdf6!important}
+.faq-quick button{border-color:rgba(197,160,74,.7)!important;background:#fffdf6!important;color:#04382a!important}
+.faq-form button{background:linear-gradient(120deg,#04382a,#0a6b4f)!important;color:#ffe9b8!important}
+.faq-prod{background:#fffdf6!important;border-color:#e7dcc0!important;color:#04382a!important}
+.faq-form input{border-color:#e7dcc0!important;background:#fff!important;color:#123528!important}
+#faqBtn,#waChat,#installBtn,#backTop{background:linear-gradient(145deg,#0a6b4f,#04382a)!important;color:#ffe9b8!important;border:1px solid rgba(212,175,55,.85)!important;box-shadow:0 12px 26px rgba(4,56,42,.35)!important}
+.viewer{background:rgba(2,18,12,.97)!important}
+.vbar{background:rgba(6,40,28,.94)!important;color:#ffe9b8!important;border-color:rgba(212,175,55,.6)!important}
+.wa-cta,.wa-in{background:linear-gradient(120deg,#04382a,#0a6b4f)!important;color:#f3e5bb!important;border-color:rgba(212,175,55,.8)!important}
+
+/* footer */
+footer{background:linear-gradient(180deg,#064e3b,#032e21)!important;border-top:1px solid rgba(212,175,55,.9)!important}
+footer h3,footer h4{color:#d4af37!important}
+footer a,footer p,footer li{color:#d9e8d2!important}
+footer a:hover{color:#ffe9b8!important}
+.foot-base{border-top:1px solid rgba(212,175,55,.45)!important;color:#d9e8d2!important}
+
+/* dark mode: deep emerald, never maroon */
+html[data-theme="dark"] header{background:linear-gradient(120deg,#032e21,#04382a 55%,#064e3b)!important}
+html[data-theme="dark"] .menu-drawer{background:linear-gradient(180deg,#123128,#0d241c)!important}
+html[data-theme="dark"] .menu-list button{color:#f3e5bb!important}
+html[data-theme="dark"] .menu-list button:hover{background:#17352a!important}
+html[data-theme="dark"] .menu-list .mi{background:#17352a!important;color:#ffe9b8!important}
+html[data-theme="dark"] .menu-tools select,html[data-theme="dark"] .menu-search input,
+html[data-theme="dark"] input,html[data-theme="dark"] textarea,html[data-theme="dark"] select{
+  background:#0d241c!important;color:#f3e5bb!important;border-color:#2c5546!important}
+html[data-theme="dark"] .card,html[data-theme="dark"] .panel,html[data-theme="dark"] #detailPanel{background:#123128!important;color:#f3e5bb!important}
+html[data-theme="dark"] .card h3{color:#f3e5bb!important}
+html[data-theme="dark"] .card .price,html[data-theme="dark"] .price,html[data-theme="dark"] .bigprice{color:#ffe9b8!important}
+html[data-theme="dark"] .card .quickadd{background:#123128!important;color:#f3e5bb!important}
+html[data-theme="dark"] .btn,html[data-theme="dark"] .btn.plain,html[data-theme="dark"] .btn.rose,html[data-theme="dark"] .m2-add{
+  background:#17352a!important;color:#f3e5bb!important;border-color:#2c5546!important}
+html[data-theme="dark"] .btn.gold,html[data-theme="dark"] .sizes button.on,html[data-theme="dark"] .steps div.on{
+  background:linear-gradient(120deg,#0a6b4f,#04382a)!important;color:#ffe9b8!important;border-color:#d4af37!important}
+html[data-theme="dark"] .sizes button,html[data-theme="dark"] .steps div{background:#17352a!important;color:#f3e5bb!important}
+html[data-theme="dark"] .payopt.on{background:#17352a!important;border-color:#c5a04a!important}
+html[data-theme="dark"] .orderbox,html[data-theme="dark"] .repcard,html[data-theme="dark"] .reviewbox,
+html[data-theme="dark"] .refbox,html[data-theme="dark"] .pointsbox,html[data-theme="dark"] .giftcode,
+html[data-theme="dark"] .areacheck,html[data-theme="dark"] #deliverySec .areacheck{
+  background:linear-gradient(180deg,#123128,#0d241c)!important;border-color:rgba(212,175,55,.4)!important;color:#f3e5bb!important}
+html[data-theme="dark"] .repcard b{color:#ffe9b8!important}
+html[data-theme="dark"] #faqSec .faq-item,html[data-theme="dark"] #deliverySec .info-card,
+html[data-theme="dark"] .services .sv,html[data-theme="dark"] .info-card{
+  background:linear-gradient(180deg,#123128,#0d241c)!important;border-color:rgba(212,175,55,.4)!important}
+html[data-theme="dark"] #faqSec .faq-q,html[data-theme="dark"] #deliverySec .info-card h3,
+html[data-theme="dark"] .services h3,html[data-theme="dark"] .sec-head h2{color:#ffe9b8!important}
+html[data-theme="dark"] #faqSec .faq-a,html[data-theme="dark"] #deliverySec .info-card p,
+html[data-theme="dark"] #deliverySec .info-card li{color:#cfe3d8!important}
+html[data-theme="dark"] .cats button{color:#f3e5bb!important;background:transparent!important}
+html[data-theme="dark"] .cats button.on{background:linear-gradient(120deg,#0a6b4f,#04382a)!important;color:#ffe9b8!important}
+html[data-theme="dark"] .m2-trust div{background:#17352a!important;border-color:#2c5546!important}
+html[data-theme="dark"] .m2-sticky{background:rgba(16,35,28,.97)!important}
+html[data-theme="dark"] .qm1-wrap{background:#17352a!important;border-color:#2c5546!important}
+html[data-theme="dark"] .qm1-table td{color:#e8f0e6!important}
+
+</style>
+
 </body>
 </html>
