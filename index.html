@@ -1496,12 +1496,22 @@ body{touch-action:pan-x pan-y;overscroll-behavior-y:none}
 </style>
 
 <style id="viewerFitFix">
-.viewer{background:rgba(0,0,0,.96)}
-.viewer .stage{padding:72px 18px 28px;box-sizing:border-box;cursor:zoom-out}
-.viewer .img{width:fit-content;height:fit-content;max-width:min(94vw,760px);max-height:calc(100dvh - 110px);aspect-ratio:auto;margin:auto;overflow:visible;border-radius:14px;cursor:grab;touch-action:none}
-.viewer .img img{position:static;width:auto;height:auto;max-width:min(94vw,760px);max-height:calc(100dvh - 110px);object-fit:contain;object-position:center;display:block;border-radius:14px;user-select:none;-webkit-user-drag:none}
-.viewer .img.smooth{transition:transform .22s cubic-bezier(.22,.61,.36,1)}
-@media(max-width:640px){.viewer .stage{padding:68px 12px 22px}.viewer .img,.viewer .img img{max-width:94vw;max-height:calc(100dvh - 100px)}}
+/* zoomSpringPremium: spring rAF viewer, elegant gold controls */
+.viewer{background:radial-gradient(120% 90% at 50% 38%,rgba(11,81,54,.55),rgba(0,0,0,.97) 62%)}
+.viewer.open{animation:viewerIn .32s cubic-bezier(.22,.61,.36,1)}
+@keyframes viewerIn{from{opacity:0}to{opacity:1}}
+.viewer .stage{padding:76px 18px 34px;box-sizing:border-box;cursor:zoom-out}
+.viewer .img{width:fit-content;height:fit-content;max-width:min(94vw,760px);max-height:calc(100dvh - 116px);aspect-ratio:auto;margin:auto;overflow:visible;border-radius:16px;cursor:grab;touch-action:none;will-change:transform;transform-origin:center center;filter:drop-shadow(0 24px 60px rgba(0,0,0,.55))}
+.viewer .img:active{cursor:grabbing}
+.viewer .img img{position:static;width:auto;height:auto;max-width:min(94vw,760px);max-height:calc(100dvh - 116px);object-fit:contain;object-position:center;display:block;border-radius:16px;user-select:none;-webkit-user-drag:none;box-shadow:0 0 0 1px rgba(212,175,55,.55),0 0 0 5px rgba(212,175,55,.12)}
+.vbar{top:12px;left:50%;right:auto;transform:translateX(-50%);width:min(94vw,760px);box-sizing:border-box;padding:8px 10px;border-radius:999px;background:rgba(6,40,28,.72);border:1px solid rgba(212,175,55,.45);box-shadow:0 12px 34px rgba(0,0,0,.4);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.vbar button{background:rgba(255,251,240,.96);color:#0b5136;border:1px solid rgba(212,175,55,.6);border-radius:999px;padding:8px 16px;font-weight:700;cursor:pointer;transition:transform .18s,background .18s,color .18s}
+.vbar button:hover{background:#d4af37;color:#06301f;transform:translateY(-1px)}
+.vbar button:active{transform:scale(.96)}
+#zoomPct{color:#f3d98b;font-weight:800;min-width:58px;text-align:center;letter-spacing:.5px}
+.viewer .vhint{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);z-index:5;color:#f5efe4;background:rgba(6,40,28,.66);border:1px solid rgba(212,175,55,.4);border-radius:999px;padding:6px 14px;font-size:12px;pointer-events:none;white-space:nowrap}
+@media(max-width:640px){.viewer .stage{padding:72px 12px 30px}.viewer .img,.viewer .img img{max-width:94vw;max-height:calc(100dvh - 106px)}.vbar{top:8px}}
+@media(prefers-reduced-motion:reduce){.viewer.open{animation:none}}
 </style>
 </head>
 <body>
@@ -1741,7 +1751,7 @@ body{touch-action:pan-x pan-y;overscroll-behavior-y:none}
 <div id="compareTray"></div>
 <div class="viewer" id="viewer">
   <div class="vbar"><button onclick="closeViewer()">✕ বন্ধ</button><span id="zoomPct">100%</span><div class="spacer"></div><button onclick="zoomStep(-0.5)">−</button><button onclick="zoomStep(0.5)">+</button></div>
-  <div class="stage" id="stage"><div class="img" id="viewerImg">T</div></div>
+  <div class="stage" id="stage"><div class="img" id="viewerImg">T</div></div><div class="vhint">বাইরে চাপ দিলেই বন্ধ হবে</div>
 </div>
 <button id="waChat" onclick="openLiveChat()" aria-label="লাইভ চ্যাট" title="লাইভ চ্যাট"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5Z"/><path d="M8.5 10.5h.01M12 10.5h.01M15.5 10.5h.01" stroke-width="2.6"/></svg></button>
 <button id="installBtn" onclick="installApp()" aria-label="অ্যাপ ইনস্টল করুন" title="অ্যাপ ইনস্টল করুন"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M12 7v6M9.5 10.5 12 13l2.5-2.5M10.5 18.5h3"/></svg></button>
@@ -1893,50 +1903,69 @@ function waOrder(){if(!WA_NUMBER){toast("হোয়াটসঅ্যাপ �
 function waCart(){if(!WA_NUMBER){toast("হোয়াটসঅ্যাপ নম্বর শীঘ্রই আসছে");return}
  const items=cart.map(i=>{const p=P.find(x=>x.id===i.id);return `${p.name} (${p.code}) সাইজ ${i.size} × ${bnNum(i.qty)}`}).join("\n");
  window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent("Assalamu Alaikum, I want to order:\n"+items)}`,"_blank")}
-/* full-screen viewer: fit-screen, bounded pan, smooth pinch/wheel/buttons */
-let scale=1,tx=0,ty=0,pointers=new Map(),startDist=0,startScale=1,lastTap=0,downX=0,downY=0,downT=0,downTarget=null,lastMid=null;
-function clampPan(){const v=$("viewerImg"),st=$("stage");if(!v||!st)return;
+/* full-screen viewer: fit centered, spring rAF, inertia pan, smooth pinch/wheel */
+let scale=1,tx=0,ty=0,tScale=1,tTx=0,tTy=0,pointers=new Map(),startDist=0,startScale=1,lastTap=0,downX=0,downY=0,downT=0,downTarget=null,lastMid=null;
+let rafId=0,lastFrame=0,velX=0,velY=0,lastMoveT=0,inertia=false;
+const rafFn=window.requestAnimationFrame?window.requestAnimationFrame.bind(window):cb=>setTimeout(()=>cb(Date.now()),16);
+const cancelRaf=window.cancelAnimationFrame?window.cancelAnimationFrame.bind(window):clearTimeout;
+function clampTarget(){const v=$("viewerImg"),st=$("stage");if(!v||!st)return;
  const w=v.offsetWidth||300,h=v.offsetHeight||400;
- const maxX=Math.max(0,(w*scale-st.clientWidth)/2+24),maxY=Math.max(0,(h*scale-st.clientHeight)/2+24);
- tx=Math.min(maxX,Math.max(-maxX,tx));ty=Math.min(maxY,Math.max(-maxY,ty));
- if(scale<=1){tx=0;ty=0}}
-function applyT(smooth){clampPan();const v=$("viewerImg");v.classList.toggle("smooth",!!smooth);
- v.style.transform=`translate(${tx}px,${ty}px) scale(${scale})`;
- $("zoomPct").textContent=Math.round(scale*100)+"%"}
+ const maxX=Math.max(0,(w*tScale-st.clientWidth)/2+24),maxY=Math.max(0,(h*tScale-st.clientHeight)/2+24);
+ tTx=Math.min(maxX,Math.max(-maxX,tTx));tTy=Math.min(maxY,Math.max(-maxY,tTy));
+ if(tScale<=1){tScale=1;tTx=0;tTy=0}}
+function renderT(){const v=$("viewerImg");if(v)v.style.transform=`translate3d(${tx.toFixed(2)}px,${ty.toFixed(2)}px,0) scale(${scale.toFixed(4)})`;
+ const z=$("zoomPct");if(z)z.textContent=Math.round(tScale*100)+"%"}
+function springStep(now){rafId=0;const dt=Math.min(50,Math.max(1,now-(lastFrame||now)));lastFrame=now;
+ if(inertia&&pointers.size===0&&tScale>1){tTx+=velX*dt;tTy+=velY*dt;const decay=Math.pow(0.94,dt/16.7);velX*=decay;velY*=decay;
+  clampTarget();if(Math.hypot(velX,velY)<0.02)inertia=false}
+ const k=1-Math.exp(-dt/55); /* silky spring toward target */
+ scale+=(tScale-scale)*k;tx+=(tTx-tx)*k;ty+=(tTy-ty)*k;
+ if(Math.abs(tScale-scale)<0.0005&&Math.abs(tTx-tx)<0.05&&Math.abs(tTy-ty)<0.05&&!inertia){
+  scale=tScale;tx=tTx;ty=tTy;renderT();lastFrame=0;return}
+ renderT();rafId=rafFn(springStep)}
+function kick(){if(!rafId){lastFrame=0;rafId=rafFn(springStep)}}
+function applyT(smooth){clampTarget();
+ if(smooth===false){scale=tScale;tx=tTx;ty=tTy;renderT();return}
+ renderT();kick()}
 function zoomAt(ns,cx,cy,smooth){ns=Math.min(4,Math.max(1,ns));
  if(cx!==undefined){const r=$("stage").getBoundingClientRect();
-  const px=cx-(r.left+r.width/2),py=cy-(r.top+r.height/2),k=ns/scale;
-  tx=px-(px-tx)*k;ty=py-(py-ty)*k}
- scale=ns;if(scale===1){tx=0;ty=0}applyT(smooth)}
+  const px=cx-(r.left+r.width/2),py=cy-(r.top+r.height/2),k=ns/tScale;
+  tTx=px-(px-tTx)*k;tTy=py-(py-tTy)*k}
+ tScale=ns;if(tScale===1){tTx=0;tTy=0}inertia=false;applyT(smooth)}
 function openViewer(){const v=$("viewerImg");v.style.background=`linear-gradient(150deg,${cur.c1},${cur.c2})`;v.innerHTML=cur.img?`<img decoding="async" src="${cur.img}" alt="${esc(cur.name)}" draggable="false" onerror="this.remove()">`:cur.name[0];
- scale=1;tx=0;ty=0;pointers.clear();applyT(false);$("viewer").classList.add("open")}
-function closeViewer(){$("viewer").classList.remove("open");pointers.clear();scale=1;tx=0;ty=0}
-function zoomStep(d){zoomAt(scale+d,undefined,undefined,true)}
+ scale=1;tx=0;ty=0;tScale=1;tTx=0;tTy=0;velX=velY=0;inertia=false;pointers.clear();applyT(false);$("viewer").classList.add("open")}
+function closeViewer(){$("viewer").classList.remove("open");pointers.clear();inertia=false;velX=velY=0;
+ if(rafId){cancelRaf(rafId);rafId=0}scale=1;tx=0;ty=0;tScale=1;tTx=0;tTy=0}
+function zoomStep(d){zoomAt(tScale+d,undefined,undefined,true)}
 const stage=$("stage");
 stage.addEventListener("wheel",e=>{if(!$("viewer").classList.contains("open"))return;e.preventDefault();
- zoomAt(scale*Math.exp(-e.deltaY*0.0016),e.clientX,e.clientY,true)},{passive:false});
+ const unit=e.deltaMode===1?16:e.deltaMode===2?400:1;
+ zoomAt(tScale*Math.exp(-e.deltaY*unit*0.0016),e.clientX,e.clientY,true)},{passive:false});
 stage.addEventListener("pointerdown",e=>{pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
  try{stage.setPointerCapture(e.pointerId)}catch(_){}
+ inertia=false;velX=velY=0;lastMoveT=Date.now();
  downX=e.clientX;downY=e.clientY;downT=Date.now();downTarget=e.target;
- if(pointers.size===2){const[a,b]=[...pointers.values()];startDist=Math.hypot(a.x-b.x,a.y-b.y);startScale=scale;
+ if(pointers.size===2){const[a,b]=[...pointers.values()];startDist=Math.hypot(a.x-b.x,a.y-b.y);startScale=tScale;
   lastMid={x:(a.x+b.x)/2,y:(a.y+b.y)/2}}
  const now=Date.now();
- if(pointers.size===1&&now-lastTap<320){zoomAt(scale>1?1:2.5,e.clientX,e.clientY,true);lastTap=0}else lastTap=now});
+ if(pointers.size===1&&now-lastTap<320){zoomAt(tScale>1?1:2.5,e.clientX,e.clientY,true);lastTap=0}else lastTap=now});
 stage.addEventListener("pointermove",e=>{if(!pointers.has(e.pointerId))return;
  const prev=pointers.get(e.pointerId);pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+ const now=Date.now(),dt=Math.max(1,now-lastMoveT);lastMoveT=now;
  if(pointers.size===2){const[a,b]=[...pointers.values()];const d=Math.hypot(a.x-b.x,a.y-b.y);
   const mid={x:(a.x+b.x)/2,y:(a.y+b.y)/2};
-  if(lastMid){tx+=mid.x-lastMid.x;ty+=mid.y-lastMid.y}
-  lastMid=mid;zoomAt(startScale*d/Math.max(startDist,1),mid.x,mid.y,false)}
- else if(scale>1){tx+=e.clientX-prev.x;ty+=e.clientY-prev.y;applyT(false)}});
+  if(lastMid){tTx+=mid.x-lastMid.x;tTy+=mid.y-lastMid.y}
+  lastMid=mid;zoomAt(startScale*d/Math.max(startDist,1),mid.x,mid.y,true)}
+ else if(tScale>1){const dx=e.clientX-prev.x,dy=e.clientY-prev.y;tTx+=dx;tTy+=dy;
+  velX=velX*0.7+(dx/dt)*0.3;velY=velY*0.7+(dy/dt)*0.3;applyT(true)}});
 const endP=e=>{const wasSingle=pointers.size===1;pointers.delete(e.pointerId);
  if(pointers.size<2)lastMid=null;
- if(scale<=1){scale=1;tx=0;ty=0;applyT(true)}
- // tap/click outside image closes (not after drag/pinch)
+ if(tScale<=1){tScale=1;tTx=0;tTy=0;applyT(true)}
+ else if(wasSingle&&Math.hypot(velX,velY)>0.08){inertia=true;kick()}
  if(wasSingle&&Date.now()-downT<450&&Math.hypot(e.clientX-downX,e.clientY-downY)<8
-    &&(downTarget===stage||e.target===stage)&&scale<=1)closeViewer()};
+    &&(downTarget===stage||e.target===stage)&&tScale<=1)closeViewer()};
 stage.addEventListener("pointerup",endP);stage.addEventListener("pointercancel",endP);
-window.addEventListener("resize",()=>{if($("viewer").classList.contains("open"))applyT(false)});
+window.addEventListener("resize",()=>{if($("viewer").classList.contains("open"))applyT(true)});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeViewer();closeSheet("detailSheet");closeSheet("cartSheet");closeSheet("accountSheet")}});
 render();applyFacebook();loadFacebookSetting();
 const GRADS=[["#0b5136","#2e8b6e"],["#93335f","#d16a9c"],["#31517d","#6d90bd"],["#8a4b2a","#d19a5b"],["#5b3a8e","#9a7bc8"],["#1c1c22","#454552"],["#b3541e","#e08a4c"]];
