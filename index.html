@@ -1718,11 +1718,11 @@ const PAY_BN={cod:"ক্যাশ অন ডেলিভারি",bkash:"ব�
 const payBn=v=>PAY_BN[String(v||"cod").toLowerCase()]||v;
 const AREA_BN={"Inside Dhaka":"ঢাকার ভিতরে","Outside Dhaka":"ঢাকার বাইরে"};
 function toast(m){const t=$("toast");t.textContent=m;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2600)}
+/* tbNoCatCounts: category pills show name only, no count numbers */
 let _catsSig="";function cats(){const names=["All","Saree","Three-Piece","Two-Piece","Burqa"];
- const sig=cat+"|"+P.length+"|"+names.map(n=>P.filter(p=>p.cat===n).length).join(",");
+ const sig=cat;
  if(sig===_catsSig&&$("cats").children.length)return;_catsSig=sig;
- $("cats").innerHTML=names.map(n=>{const c=n==="All"?P.length:P.filter(p=>p.cat===n).length;
- return `<button class="${cat===n?'on':''}" onclick="cat='${n}';render()">${catLabel(n)}<span class="cat-count">${bnNum(c)}</span></button>`}).join("")}
+ $("cats").innerHTML=names.map(n=>`<button class="${cat===n?'on':''}" onclick="cat='${n}';render()">${catLabel(n)}</button>`).join("")}
 function imgW(u,w){if(!u||typeof u!=="string")return u;if(u.includes("/cdn/shop/")||u.includes("cdn.shopify.com"))return u+(u.includes("?")?"&":"?")+"width="+w;return u}
 /* hoverbar: wishlist / share / quick view */
 let tbWish=[];try{tbWish=JSON.parse(localStorage.getItem("tb_wishlist")||"[]")}catch(e){tbWish=[]}
@@ -3292,7 +3292,7 @@ let deferredInstall=null;
 window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();deferredInstall=e;const b=$("installBtn");if(b)b.style.display="flex";});
 async function installApp(){if(!deferredInstall){toast("ব্রাউজারের মেনু থেকে 'হোম স্ক্রিনে যোগ করুন' চাপুন");return}
  deferredInstall.prompt();try{await deferredInstall.userChoice}catch(e){}deferredInstall=null;const b=$("installBtn");if(b)b.style.display="none";}
-if("serviceWorker" in navigator){window.addEventListener("load",function(){var reg=function(){navigator.serviceWorker.register("sw.js?v=26",{updateViaCache:"none"}).catch(function(){});};if(window.requestIdleCallback)requestIdleCallback(reg,{timeout:3000});else setTimeout(reg,800);});}
+if("serviceWorker" in navigator){window.addEventListener("load",function(){var reg=function(){navigator.serviceWorker.register("sw.js?v=27",{updateViaCache:"none"}).catch(function(){});};if(window.requestIdleCallback)requestIdleCallback(reg,{timeout:3000});else setTimeout(reg,800);});}
 applyWaChat();
 
 // premium-zoom: magnifier lens (desktop) + pinch / double-tap / press-hold (touch) on detail photo
@@ -4902,8 +4902,6 @@ html body .cats button:not(#tbTCx):not(#tbTCy):hover{color:#111111!important;bac
 html body .cats button.on:not(#tbTCx):not(#tbTCy){
  color:#111111!important;font-weight:800!important;background:transparent!important;
  border-bottom:2px solid #111111!important;box-shadow:none!important}
-html body .cats .cat-count{font-size:11px!important;font-weight:600!important;color:#999999!important;margin-left:5px!important;vertical-align:2px}
-html body .cats button.on .cat-count{color:#555555!important}
 </style>
 <style id="tbTileNoCropHead">
 /* Category tiles: portrait 3:4, photo anchored to top so head is never cropped */
@@ -4984,7 +4982,7 @@ html body .cats button:not(#tbABx):not(#tbABy)::after{content:none!important;dis
  html body .cats button:not(#tbABx):not(#tbABy):hover{
   color:#000000!important;background:transparent!important;border:none!important;box-shadow:none!important;
   transform:translateY(-4px) scale(1.09)!important;letter-spacing:.6px!important}
- html body .cats button:hover .cat-count{color:#000000!important}}
+}
 html body .cats button:not(#tbABx):not(#tbABy):active{
  color:#000000!important;transform:translateY(-2px) scale(1.05)!important}
 html body .cats button.on:not(#tbABx):not(#tbABy){
@@ -5213,9 +5211,6 @@ html body .cats button:not(#tbCHx):not(#tbCHy):not(#tbCHz):hover::before,
 html body .cats button:not(#tbCHx):not(#tbCHy):not(#tbCHz):focus-visible::before,
 html body .cats button:not(#tbCHx):not(#tbCHy):not(#tbCHz):active::before{
  opacity:1!important;transform:scale(1,1)!important}
-html body .cats button .cat-count{transition:color .3s ease!important}
-html body .cats button:hover .cat-count,html body .cats button:focus-visible .cat-count,
-html body .cats button:active .cat-count{color:rgba(255,255,255,.78)!important}
 html body .cats button.on:not(#tbCHx):not(#tbCHy):not(#tbCHz){
  color:#111!important;font-weight:800!important;background:transparent!important;
  border:none!important;border-bottom:none!important;box-shadow:none!important}
@@ -5274,8 +5269,6 @@ html body .cats button:not(#tbMCx):not(#tbMCy):active::before{
  opacity:1!important;transform:scale(1,1)!important;filter:blur(0)!important}
 html body .menu-list button:hover .mi,html body .menu-list button:focus-visible .mi,
 html body .menu-list button:active .mi{color:#ffffff!important;background:transparent!important}
-html body .cats button:hover .cat-count,html body .cats button:focus-visible .cat-count,
-html body .cats button:active .cat-count{color:rgba(255,255,255,.78)!important}
 @media(prefers-reduced-motion:reduce){
  html body .menu-list button,html body .menu-list button::before,
  html body .cats button,html body .cats button::before{transition:none!important;transform:none!important}}
