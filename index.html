@@ -1059,6 +1059,31 @@ header .langbtn,header .themebtn,.cats button{border:none!important}
 html[data-theme="dark"] .menu-tools label{color:#f0d9c8}
 html[data-theme="dark"] .menu-tools select{background:#2a1a28;color:#f0d9c8}
 </style>
+
+<style id="headerIconFix">
+/* Header icons: SVG theme icon (no emoji tofu), clean borderless buttons, cart badge fully inside */
+header{overflow:visible!important}
+header .hright{overflow:visible!important;align-items:center}
+header .hright .iconbtn,header .langbtn,header .themebtn,header .acctbtn,header .cartbtn{border:none!important;outline:none;box-shadow:none!important}
+header .langbtn,header .themebtn,header .acctbtn,header .cartbtn{width:40px;height:40px;min-width:40px;padding:0!important;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;flex:none;box-sizing:border-box;background:rgba(255,255,255,.08)!important;color:#f3d9a4!important}
+header .langbtn{font-size:12px;font-weight:700;letter-spacing:.4px}
+header .themebtn svg,header .acctbtn svg{width:20px;height:20px;display:block}
+header .cartbtn{position:relative;overflow:visible}
+header .cartbtn svg{width:21px;height:21px;display:block}
+header .cartbtn #cartCount{position:absolute;top:1px!important;right:1px!important;min-width:16px;height:16px;padding:0 4px;border:none!important;box-shadow:none!important;font-size:10px;line-height:16px;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;z-index:2}
+header .hright .iconbtn:hover{background:rgba(255,255,255,.16)!important;color:#ffe9b8!important;transform:none}
+header .hright .iconbtn:focus-visible{outline:2px solid #d4af37;outline-offset:2px}
+@media(max-width:640px){
+ header .langbtn,header .themebtn,header .acctbtn,header .cartbtn{width:36px;height:36px;min-width:36px}
+ header .themebtn svg,header .acctbtn svg{width:19px;height:19px}
+ header .cartbtn svg{width:20px;height:20px}
+ header .cartbtn #cartCount{top:0!important;right:0!important;min-width:15px;height:15px;line-height:15px;font-size:9.5px}
+}
+@media(max-width:380px){
+ header .langbtn,header .themebtn,header .acctbtn,header .cartbtn{width:33px;height:33px;min-width:33px}
+ header .langbtn{font-size:10.5px}
+}
+</style>
 </head>
 <body>
 <div class="announce"><div class="marquee"><span>✦ সারা বাংলাদেশে ক্যাশ অন ডেলিভারি</span><span>✦ হোম ডেলিভারি</span><span>✦ নতুন কালেকশন এসেছে</span><span>✦ প্রিমিয়াম কোয়ালিটি, সৎ দাম</span><span>✦ সারা বাংলাদেশে ক্যাশ অন ডেলিভারি</span><span>✦ হোম ডেলিভারি</span><span>✦ নতুন কালেকশন এসেছে</span><span>✦ প্রিমিয়াম কোয়ালিটি, সৎ দাম</span></div></div>
@@ -1077,7 +1102,7 @@ html[data-theme="dark"] .menu-tools select{background:#2a1a28;color:#f0d9c8}
   </button>
   <div class="hright">
     <button class="iconbtn langbtn" id="langBtn" onclick="toggleLang()" title="English / বাংলা">EN</button>
-    <button class="iconbtn themebtn" id="themeBtn" onclick="toggleTheme()" title="ডার্ক মোড" aria-label="ডার্ক মোড">🌙</button>
+    <button class="iconbtn themebtn" id="themeBtn" onclick="toggleTheme()" title="ডার্ক মোড" aria-label="ডার্ক মোড"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z"/></svg></button>
     <button class="iconbtn acctbtn" id="acctBtn" onclick="openAccount()" aria-label="অ্যাকাউন্ট" title="অ্যাকাউন্ট"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c1.4-3.4 4-5 7-5s5.6 1.6 7 5"/></svg><span class="visually-hidden">অ্যাকাউন্ট</span></button>
     <button class="iconbtn cartbtn" onclick="openCart()" aria-label="ব্যাগ" title="ব্যাগ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5.5 8h13l-1.1 11.2a2 2 0 0 1-2 1.8H8.6a2 2 0 0 1-2-1.8L5.5 8Z"/><path d="M9 10V6.5a3 3 0 0 1 6 0V10"/></svg><span id="cartCount">০</span></button>
   </div>
@@ -3445,10 +3470,10 @@ function openCompare(){
 /* ডার্ক মোড */
 function applyTheme(t){const dark=t==="dark";
  document.documentElement.setAttribute("data-theme",dark?"dark":"light");
- const b=$("themeBtn");if(b){b.textContent=dark?"☀️":"🌙";b.title=dark?"লাইট মোড":"ডার্ক মোড";b.setAttribute("aria-label",b.title)}
+ const b=$("themeBtn");if(b){b.innerHTML=dark?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z"/></svg>';b.title=dark?"লাইট মোড":"ডার্ক মোড";b.setAttribute("aria-label",b.title)}
  try{localStorage.setItem("tb_theme",dark?"dark":"light")}catch(e){}}
 function toggleTheme(){applyTheme(document.documentElement.getAttribute("data-theme")==="dark"?"light":"dark");
- toast(document.documentElement.getAttribute("data-theme")==="dark"?"ডার্ক মোড চালু হয়েছে 🌙":"লাইট মোড চালু হয়েছে ☀️")}
+ toast(document.documentElement.getAttribute("data-theme")==="dark"?"ডার্ক মোড চালু হয়েছে":"লাইট মোড চালু হয়েছে")}
 /* English টগল — মূল UI-এর অভিধান, ব্র্যান্ডের নাম বদলায় না */
 const I18N=[
 ["সারা বাংলাদেশে ক্যাশ অন ডেলিভারি","Cash on Delivery all over Bangladesh"],
