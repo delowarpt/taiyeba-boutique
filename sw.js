@@ -1,5 +1,5 @@
-const CACHE='taiyeba-boutique-v4';
-const IMG_CACHE='taiyeba-images-v4';
+const CACHE='taiyeba-boutique-v5';
+const IMG_CACHE='taiyeba-images-v5';
 const ASSETS=['./','./index.html','./manifest.json','./icon.svg'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE&&k!==IMG_CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
@@ -15,7 +15,7 @@ self.addEventListener('fetch',e=>{
    if(dest!=='image'&&dest!=='font')return;
    e.respondWith(caches.open(IMG_CACHE).then(cache=>cache.match(e.request).then(hit=>{
      const net=fetch(e.request).then(res=>{
-       if(res&&(res.ok||res.type==='opaque')){cache.put(e.request,res.clone()).then(()=>trim(IMG_CACHE,90)).catch(()=>{})}
+       if(res&&(res.ok||res.type==='opaque')){cache.put(e.request,res.clone()).then(()=>trim(IMG_CACHE,140)).catch(()=>{})}
        return res;
      }).catch(()=>hit);
      return hit||net;
