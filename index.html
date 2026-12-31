@@ -1494,6 +1494,15 @@ body{touch-action:pan-x pan-y;overscroll-behavior-y:none}
 @media(hover:none){.card,.tile,.services .sv,.info-card{transition:none!important}.card .ph img,.tile img{transition:none!important}}
 @media(prefers-reduced-motion:reduce){.reveal{transition:none!important}.reveal.pre{opacity:1;transform:none}}
 </style>
+
+<style id="viewerFitFix">
+.viewer{background:rgba(0,0,0,.96)}
+.viewer .stage{padding:72px 18px 28px;box-sizing:border-box;cursor:zoom-out}
+.viewer .img{width:fit-content;height:fit-content;max-width:min(94vw,760px);max-height:calc(100dvh - 110px);aspect-ratio:auto;margin:auto;overflow:visible;border-radius:14px;cursor:grab;touch-action:none}
+.viewer .img img{position:static;width:auto;height:auto;max-width:min(94vw,760px);max-height:calc(100dvh - 110px);object-fit:contain;object-position:center;display:block;border-radius:14px;user-select:none;-webkit-user-drag:none}
+.viewer .img.smooth{transition:transform .22s cubic-bezier(.22,.61,.36,1)}
+@media(max-width:640px){.viewer .stage{padding:68px 12px 22px}.viewer .img,.viewer .img img{max-width:94vw;max-height:calc(100dvh - 100px)}}
+</style>
 </head>
 <body>
 <div class="announce"><div class="marquee"><span>✦ সারা বাংলাদেশে ক্যাশ অন ডেলিভারি</span><span>✦ হোম ডেলিভারি</span><span>✦ নতুন কালেকশন এসেছে</span><span>✦ প্রিমিয়াম কোয়ালিটি, সৎ দাম</span><span>✦ সারা বাংলাদেশে ক্যাশ অন ডেলিভারি</span><span>✦ হোম ডেলিভারি</span><span>✦ নতুন কালেকশন এসেছে</span><span>✦ প্রিমিয়াম কোয়ালিটি, সৎ দাম</span></div></div>
@@ -1884,25 +1893,50 @@ function waOrder(){if(!WA_NUMBER){toast("হোয়াটসঅ্যাপ �
 function waCart(){if(!WA_NUMBER){toast("হোয়াটসঅ্যাপ নম্বর শীঘ্রই আসছে");return}
  const items=cart.map(i=>{const p=P.find(x=>x.id===i.id);return `${p.name} (${p.code}) সাইজ ${i.size} × ${bnNum(i.qty)}`}).join("\n");
  window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent("Assalamu Alaikum, I want to order:\n"+items)}`,"_blank")}
-/* full-screen viewer with pinch / button zoom */
-let scale=1,tx=0,ty=0,pointers=new Map(),startDist=0,startScale=1,lastTap=0;
-function applyT(){$("viewerImg").style.transform=`translate(${tx}px,${ty}px) scale(${scale})`;
+/* full-screen viewer: fit-screen, bounded pan, smooth pinch/wheel/buttons */
+let scale=1,tx=0,ty=0,pointers=new Map(),startDist=0,startScale=1,lastTap=0,downX=0,downY=0,downT=0,downTarget=null,lastMid=null;
+function clampPan(){const v=$("viewerImg"),st=$("stage");if(!v||!st)return;
+ const w=v.offsetWidth||300,h=v.offsetHeight||400;
+ const maxX=Math.max(0,(w*scale-st.clientWidth)/2+24),maxY=Math.max(0,(h*scale-st.clientHeight)/2+24);
+ tx=Math.min(maxX,Math.max(-maxX,tx));ty=Math.min(maxY,Math.max(-maxY,ty));
+ if(scale<=1){tx=0;ty=0}}
+function applyT(smooth){clampPan();const v=$("viewerImg");v.classList.toggle("smooth",!!smooth);
+ v.style.transform=`translate(${tx}px,${ty}px) scale(${scale})`;
  $("zoomPct").textContent=Math.round(scale*100)+"%"}
-function openViewer(){const v=$("viewerImg");v.style.background=`linear-gradient(150deg,${cur.c1},${cur.c2})`;v.innerHTML=cur.img?`<img decoding="async" src="${cur.img}" alt="${esc(cur.name)}" onerror="this.remove()">`:cur.name[0];
- scale=1;tx=0;ty=0;applyT();$("viewer").classList.add("open")}
-function closeViewer(){$("viewer").classList.remove("open")}
-function zoomStep(d){scale=Math.min(4,Math.max(1,scale+d));if(scale===1){tx=0;ty=0}applyT()}
+function zoomAt(ns,cx,cy,smooth){ns=Math.min(4,Math.max(1,ns));
+ if(cx!==undefined){const r=$("stage").getBoundingClientRect();
+  const px=cx-(r.left+r.width/2),py=cy-(r.top+r.height/2),k=ns/scale;
+  tx=px-(px-tx)*k;ty=py-(py-ty)*k}
+ scale=ns;if(scale===1){tx=0;ty=0}applyT(smooth)}
+function openViewer(){const v=$("viewerImg");v.style.background=`linear-gradient(150deg,${cur.c1},${cur.c2})`;v.innerHTML=cur.img?`<img decoding="async" src="${cur.img}" alt="${esc(cur.name)}" draggable="false" onerror="this.remove()">`:cur.name[0];
+ scale=1;tx=0;ty=0;pointers.clear();applyT(false);$("viewer").classList.add("open")}
+function closeViewer(){$("viewer").classList.remove("open");pointers.clear();scale=1;tx=0;ty=0}
+function zoomStep(d){zoomAt(scale+d,undefined,undefined,true)}
 const stage=$("stage");
-stage.addEventListener("pointerdown",e=>{pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});stage.setPointerCapture(e.pointerId);
- if(pointers.size===2){const[a,b]=[...pointers.values()];startDist=Math.hypot(a.x-b.x,a.y-b.y);startScale=scale}
- const now=Date.now();if(now-lastTap<300){scale=scale>1?1:2.5;if(scale===1){tx=0;ty=0}applyT()}lastTap=now});
+stage.addEventListener("wheel",e=>{if(!$("viewer").classList.contains("open"))return;e.preventDefault();
+ zoomAt(scale*Math.exp(-e.deltaY*0.0016),e.clientX,e.clientY,true)},{passive:false});
+stage.addEventListener("pointerdown",e=>{pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+ try{stage.setPointerCapture(e.pointerId)}catch(_){}
+ downX=e.clientX;downY=e.clientY;downT=Date.now();downTarget=e.target;
+ if(pointers.size===2){const[a,b]=[...pointers.values()];startDist=Math.hypot(a.x-b.x,a.y-b.y);startScale=scale;
+  lastMid={x:(a.x+b.x)/2,y:(a.y+b.y)/2}}
+ const now=Date.now();
+ if(pointers.size===1&&now-lastTap<320){zoomAt(scale>1?1:2.5,e.clientX,e.clientY,true);lastTap=0}else lastTap=now});
 stage.addEventListener("pointermove",e=>{if(!pointers.has(e.pointerId))return;
  const prev=pointers.get(e.pointerId);pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
  if(pointers.size===2){const[a,b]=[...pointers.values()];const d=Math.hypot(a.x-b.x,a.y-b.y);
-  scale=Math.min(4,Math.max(1,startScale*d/startDist));applyT()}
- else if(scale>1){tx+=e.clientX-prev.x;ty+=e.clientY-prev.y;applyT()}});
-const endP=e=>{pointers.delete(e.pointerId);if(scale<=1){scale=1;tx=0;ty=0;applyT()}};
+  const mid={x:(a.x+b.x)/2,y:(a.y+b.y)/2};
+  if(lastMid){tx+=mid.x-lastMid.x;ty+=mid.y-lastMid.y}
+  lastMid=mid;zoomAt(startScale*d/Math.max(startDist,1),mid.x,mid.y,false)}
+ else if(scale>1){tx+=e.clientX-prev.x;ty+=e.clientY-prev.y;applyT(false)}});
+const endP=e=>{const wasSingle=pointers.size===1;pointers.delete(e.pointerId);
+ if(pointers.size<2)lastMid=null;
+ if(scale<=1){scale=1;tx=0;ty=0;applyT(true)}
+ // tap/click outside image closes (not after drag/pinch)
+ if(wasSingle&&Date.now()-downT<450&&Math.hypot(e.clientX-downX,e.clientY-downY)<8
+    &&(downTarget===stage||e.target===stage)&&scale<=1)closeViewer()};
 stage.addEventListener("pointerup",endP);stage.addEventListener("pointercancel",endP);
+window.addEventListener("resize",()=>{if($("viewer").classList.contains("open"))applyT(false)});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeViewer();closeSheet("detailSheet");closeSheet("cartSheet");closeSheet("accountSheet")}});
 render();applyFacebook();loadFacebookSetting();
 const GRADS=[["#0b5136","#2e8b6e"],["#93335f","#d16a9c"],["#31517d","#6d90bd"],["#8a4b2a","#d19a5b"],["#5b3a8e","#9a7bc8"],["#1c1c22","#454552"],["#b3541e","#e08a4c"]];
