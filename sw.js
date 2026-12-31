@@ -1,5 +1,5 @@
-const CACHE='taiyeba-boutique-v5';
-const IMG_CACHE='taiyeba-images-v5';
+const CACHE='taiyeba-boutique-v6';
+const IMG_CACHE='taiyeba-images-v6';
 const ASSETS=['./','./index.html','./manifest.json','./icon.svg'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE&&k!==IMG_CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
