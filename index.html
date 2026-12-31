@@ -3292,7 +3292,7 @@ let deferredInstall=null;
 window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();deferredInstall=e;const b=$("installBtn");if(b)b.style.display="flex";});
 async function installApp(){if(!deferredInstall){toast("ব্রাউজারের মেনু থেকে 'হোম স্ক্রিনে যোগ করুন' চাপুন");return}
  deferredInstall.prompt();try{await deferredInstall.userChoice}catch(e){}deferredInstall=null;const b=$("installBtn");if(b)b.style.display="none";}
-if("serviceWorker" in navigator){window.addEventListener("load",function(){var reg=function(){navigator.serviceWorker.register("sw.js?v=27",{updateViaCache:"none"}).catch(function(){});};if(window.requestIdleCallback)requestIdleCallback(reg,{timeout:3000});else setTimeout(reg,800);});}
+if("serviceWorker" in navigator){window.addEventListener("load",function(){var reg=function(){navigator.serviceWorker.register("sw.js?v=28",{updateViaCache:"none"}).catch(function(){});};if(window.requestIdleCallback)requestIdleCallback(reg,{timeout:3000});else setTimeout(reg,800);});}
 applyWaChat();
 
 // premium-zoom: magnifier lens (desktop) + pinch / double-tap / press-hold (touch) on detail photo
@@ -5320,5 +5320,72 @@ html body .menu-drawer .menu-tools select{min-height:46px!important;line-height:
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",bind);else bind();})();
 </script>
 <!-- tbFixDec31LateLive -->
+
+<style id="tbDeliveryCursorLeftBilingual">
+/* Delivery search: first click/caret and placeholder start at the left */
+html body #deliverySec .area-search #areaInput{
+ text-align:left!important;direction:ltr!important;unicode-bidi:plaintext!important;
+ padding-left:18px!important;padding-right:18px!important;caret-color:#111!important}
+html body #deliverySec .area-search #areaInput::placeholder{
+ text-align:left!important;direction:ltr!important;opacity:.72!important}
+html[data-theme="dark"] body #deliverySec .area-search #areaInput{caret-color:#fff!important}
+</style>
+<script>
+(function(){
+ var PAIRS=[["dhaka","ঢাকা"],["mirpur","মিরপুর"],["uttara","উত্তরা"],["dhanmondi","ধানমন্ডি"],["mohammadpur","মোহাম্মদপুর"],["badda","বাড্ডা"],["gulshan","গুলশান"],["banani","বনানী"],["motijheel","মতিঝিল"],["jatrabari","যাত্রাবাড়ী"],["demra","ডেমরা"],["rampura","রামপুরা"],["khilgaon","খিলগাঁও"],["shyamoli","শ্যামলী"],["agargaon","আগারগাঁও"],["pallabi","পল্লবী"],["tejgaon","তেজগাঁও"],["lalbagh","লালবাগ"],["wari","ওয়ারী"],["shahbagh","শাহবাগ"],["ramna","রমনা"],["moghbazar","মগবাজার"],["malibagh","মালিবাগ"],["bashabo","বাসাবো"],["mugda","মুগদা"],["vatara","ভাটারা"],["khilkhet","খিলক্ষেত"],["airport","বিমানবন্দর"],
+ ["narayanganj","নারায়ণগঞ্জ"],["gazipur","গাজীপুর"],["keraniganj","কেরানীগঞ্জ"],["savar","সাভার"],["ashulia","আশুলিয়া"],["tongi","টঙ্গী"],["chattogram","চট্টগ্রাম"],["chittagong","চট্টগ্রাম"],["khulna","খুলনা"],["rajshahi","রাজশাহী"],["sylhet","সিলেট"],["barishal","বরিশাল"],["rangpur","রংপুর"],["mymensingh","ময়মনসিংহ"],["cumilla","কুমিল্লা"],["comilla","কুমিল্লা"],["jashore","যশোর"],["bogura","বগুড়া"],["dinajpur","দিনাজপুর"],["kushtia","কুষ্টিয়া"],["faridpur","ফরিদপুর"],["tangail","টাঙ্গাইল"],["noakhali","নোয়াখালী"],["cox","কক্সবাজার"],["pabna","পাবনা"],["sirajganj","সিরাজগঞ্জ"],["chandpur","চাঁদপুর"],["munshiganj","মুন্সীগঞ্জ"],["manikganj","মানিকগঞ্জ"],["narsingdi","নরসিংদী"],["habiganj","হবিগঞ্জ"],["moulvibazar","মৌলভীবাজার"],["sunamganj","সুনামগঞ্জ"],["patuakhali","পটুয়াখালী"],["bhola","ভোলা"],["bagerhat","বাগেরহাট"],["satkhira","সাতক্ষীরা"],["feni","ফেনী"],["lakshmipur","লক্ষ্মীপুর"],["bandarban","বান্দরবান"],["rangamati","রাঙামাটি"],["khagrachhari","খাগড়াছড়ি"],["sonargaon","সোনারগাঁও"],["beanibazar","বিয়ানীবাজার"],["bhairab","ভৈরব"]];
+ function counterpart(q){
+  if(!q)return "";
+  for(var i=0;i<PAIRS.length;i++){
+   var en=PAIRS[i][0],bn=PAIRS[i][1];
+   if(en.indexOf(q)===0||q.indexOf(en)===0)return bn;
+   if(bn.indexOf(q)===0||q.indexOf(bn)===0)return en;
+  }
+  return "";
+ }
+ function bind(){
+  var inp=document.getElementById("areaInput"),box=document.getElementById("areaSuggest");
+  if(!inp||!box||inp.__cursorLeftBilingual)return;
+  inp.__cursorLeftBilingual=1;
+  inp.setAttribute("dir","ltr");
+  function caretLeft(){
+   if(!inp.value){
+    try{inp.setSelectionRange(0,0)}catch(e){}
+    inp.scrollLeft=0;
+   }
+  }
+  inp.addEventListener("mousedown",function(){setTimeout(caretLeft,0)});
+  inp.addEventListener("touchstart",function(){setTimeout(caretLeft,0)},{passive:true});
+  inp.addEventListener("focus",function(){setTimeout(caretLeft,0)});
+  inp.addEventListener("click",caretLeft);
+  var original=window.showAreaSuggest;
+  if(typeof original!=="function")return;
+  window.showAreaSuggest=function(){
+   var typed=inp.value, q=typed.trim().toLowerCase();
+   original();
+   if(!q)return;
+   var other=counterpart(q);
+   if(!other||other===q)return;
+   var firstHTML=box.innerHTML;
+   var start=inp.selectionStart,end=inp.selectionEnd;
+   inp.value=other;
+   original();
+   var secondHTML=box.innerHTML;
+   inp.value=typed;
+   try{inp.setSelectionRange(start,end)}catch(e){}
+   var holder=document.createElement("div"),seen={},out=[];
+   holder.innerHTML=firstHTML+secondHTML;
+   Array.prototype.forEach.call(holder.querySelectorAll("button.area-sug"),function(btn){
+    var key=(btn.textContent||"").replace(/\s+/g," ").trim().toLowerCase();
+    if(seen[key])return;seen[key]=1;out.push(btn.outerHTML);
+   });
+   if(out.length){box.innerHTML=out.slice(0,8).join("");box.classList.add("open")}
+   else if(firstHTML){box.innerHTML=firstHTML;box.classList.add("open")}
+  };
+ }
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",bind);else bind();
+})();
+</script>
+<!-- tbDeliveryCursorLeftBilingualLive -->
 </body>
 </html>
