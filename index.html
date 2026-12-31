@@ -1509,6 +1509,15 @@ body{touch-action:pan-x pan-y;overscroll-behavior-y:none}
 @media(max-width:640px){.viewer .stage{padding:72px 12px 30px}.viewer .img,.viewer .img img{max-width:94vw;max-height:calc(100dvh - 106px)}.vbar{top:8px}}
 @media(prefers-reduced-motion:reduce){.viewer.open{animation:none}}
 </style>
+<style id="zoomPerfDesktop">
+/* zoomPerfDesktop: GPU-only transform, no filter/backdrop repaint during zoom */
+.viewer{background:rgba(2,18,12,.97)}
+.viewer .img{filter:none;will-change:auto;backface-visibility:hidden;-webkit-backface-visibility:hidden;contain:layout style}
+.viewer.open .img{will-change:transform}
+.viewer .img img{box-shadow:0 0 0 1px rgba(212,175,55,.55)}
+.vbar{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(6,40,28,.94)}
+#zoomPct{contain:content}
+</style>
 </head>
 <body>
 <div class="announce"><div class="marquee"><span>✦ সারা বাংলাদেশে ক্যাশ অন ডেলিভারি</span><span>✦ হোম ডেলিভারি</span><span>✦ নতুন কালেকশন এসেছে</span><span>✦ প্রিমিয়াম কোয়ালিটি, সৎ দাম</span><span>✦ সারা বাংলাদেশে ক্যাশ অন ডেলিভারি</span><span>✦ হোম ডেলিভারি</span><span>✦ নতুন কালেকশন এসেছে</span><span>✦ প্রিমিয়াম কোয়ালিটি, সৎ দাম</span></div></div>
@@ -1927,40 +1936,45 @@ function waCart(){if(!WA_NUMBER){toast("হোয়াটসঅ্যাপ ন
 let scale=1,tx=0,ty=0,tScale=1,tTx=0,tTy=0,pointers=new Map(),startDist=0,startScale=1,lastTap=0,downX=0,downY=0,downT=0,downTarget=null,lastMid=null;
 let rafId=0,lastFrame=0,velX=0,velY=0,lastMoveT=0,inertia=false;
 const rafFn=window.requestAnimationFrame?window.requestAnimationFrame.bind(window):cb=>setTimeout(()=>cb(Date.now()),16);
+const vImgEl=$("viewerImg"),vStageEl=$("stage"),vPctEl=$("zoomPct"),vRootEl=$("viewer");
+let vW=300,vH=400,vSW=0,vSH=0,vRect=null,lastPct=-1,wheelAcc=0,wheelX=0,wheelY=0,wheelRaf=0;
+function measureViewer(){if(!vImgEl||!vStageEl)return;vW=vImgEl.offsetWidth||300;vH=vImgEl.offsetHeight||400;vRect=vStageEl.getBoundingClientRect();vSW=vRect.width;vSH=vRect.height}
+function zoomSrc(u){try{const url=new URL(u);if(/shopify\.com|\/cdn\/shop\//.test(url.href)){url.pathname=url.pathname.replace(/_(\d+)x(\.)/,"_1200x$2");url.searchParams.set("width","1200")}return url.href}catch(_){return u}}
 const cancelRaf=window.cancelAnimationFrame?window.cancelAnimationFrame.bind(window):clearTimeout;
-function clampTarget(){const v=$("viewerImg"),st=$("stage");if(!v||!st)return;
- const w=v.offsetWidth||300,h=v.offsetHeight||400;
- const maxX=Math.max(0,(w*tScale-st.clientWidth)/2+24),maxY=Math.max(0,(h*tScale-st.clientHeight)/2+24);
+function clampTarget(){if(!vSW)measureViewer();
+ const maxX=Math.max(0,(vW*tScale-vSW)/2+24),maxY=Math.max(0,(vH*tScale-vSH)/2+24);
  tTx=Math.min(maxX,Math.max(-maxX,tTx));tTy=Math.min(maxY,Math.max(-maxY,tTy));
  if(tScale<=1){tScale=1;tTx=0;tTy=0}}
-function renderT(){const v=$("viewerImg");if(v)v.style.transform=`translate3d(${tx.toFixed(2)}px,${ty.toFixed(2)}px,0) scale(${scale.toFixed(4)})`;
- const z=$("zoomPct");if(z)z.textContent=Math.round(tScale*100)+"%"}
+function renderT(){if(vImgEl)vImgEl.style.transform=`translate3d(${tx.toFixed(2)}px,${ty.toFixed(2)}px,0) scale(${scale.toFixed(4)})`;
+ const pct=Math.round(tScale*100);if(vPctEl&&pct!==lastPct){lastPct=pct;vPctEl.textContent=pct+"%"}}
 function springStep(now){rafId=0;const dt=Math.min(50,Math.max(1,now-(lastFrame||now)));lastFrame=now;
  if(inertia&&pointers.size===0&&tScale>1){tTx+=velX*dt;tTy+=velY*dt;const decay=Math.pow(0.94,dt/16.7);velX*=decay;velY*=decay;
   clampTarget();if(Math.hypot(velX,velY)<0.02)inertia=false}
- const k=1-Math.exp(-dt/55); /* silky spring toward target */
+ const k=1-Math.exp(-dt/34); /* silky spring toward target */
  scale+=(tScale-scale)*k;tx+=(tTx-tx)*k;ty+=(tTy-ty)*k;
- if(Math.abs(tScale-scale)<0.0005&&Math.abs(tTx-tx)<0.05&&Math.abs(tTy-ty)<0.05&&!inertia){
+ if(Math.abs(tScale-scale)<0.001&&Math.abs(tTx-tx)<0.1&&Math.abs(tTy-ty)<0.1&&!inertia){
   scale=tScale;tx=tTx;ty=tTy;renderT();lastFrame=0;return}
  renderT();rafId=rafFn(springStep)}
 function kick(){if(!rafId){lastFrame=0;rafId=rafFn(springStep)}}
 function applyT(smooth){clampTarget();
  if(smooth===false){scale=tScale;tx=tTx;ty=tTy;renderT();return}
- renderT();kick()}
+ kick()}
 function zoomAt(ns,cx,cy,smooth){ns=Math.min(4,Math.max(1,ns));
- if(cx!==undefined){const r=$("stage").getBoundingClientRect();
+ if(cx!==undefined){if(!vRect)measureViewer();const r=vRect;
   const px=cx-(r.left+r.width/2),py=cy-(r.top+r.height/2),k=ns/tScale;
   tTx=px-(px-tTx)*k;tTy=py-(py-tTy)*k}
  tScale=ns;if(tScale===1){tTx=0;tTy=0}inertia=false;applyT(smooth)}
-function openViewer(){const v=$("viewerImg");v.style.background=`linear-gradient(150deg,${cur.c1},${cur.c2})`;v.innerHTML=cur.img?`<img decoding="async" src="${cur.img}" alt="${esc(cur.name)}" draggable="false" onerror="this.remove()">`:cur.name[0];
- scale=1;tx=0;ty=0;tScale=1;tTx=0;tTy=0;velX=velY=0;inertia=false;pointers.clear();applyT(false);$("viewer").classList.add("open")}
-function closeViewer(){$("viewer").classList.remove("open");pointers.clear();inertia=false;velX=velY=0;
+function openViewer(){const v=vImgEl;v.style.background=`linear-gradient(150deg,${cur.c1},${cur.c2})`;v.innerHTML=cur.img?`<img decoding="async" fetchpriority="high" src="${zoomSrc(cur.img)}" alt="${esc(cur.name)}" draggable="false" onload="measureViewer()" onerror="this.remove()">`:cur.name[0];
+ scale=1;tx=0;ty=0;tScale=1;tTx=0;tTy=0;velX=velY=0;inertia=false;pointers.clear();lastPct=-1;vRootEl.classList.add("open");measureViewer();applyT(false)}
+function closeViewer(){vRootEl.classList.remove("open");pointers.clear();inertia=false;velX=velY=0;wheelAcc=0;if(wheelRaf){cancelRaf(wheelRaf);wheelRaf=0}
  if(rafId){cancelRaf(rafId);rafId=0}scale=1;tx=0;ty=0;tScale=1;tTx=0;tTy=0}
 function zoomStep(d){zoomAt(tScale+d,undefined,undefined,true)}
 const stage=$("stage");
-stage.addEventListener("wheel",e=>{if(!$("viewer").classList.contains("open"))return;e.preventDefault();
+stage.addEventListener("wheel",e=>{if(!vRootEl.classList.contains("open"))return;e.preventDefault();
  const unit=e.deltaMode===1?16:e.deltaMode===2?400:1;
- zoomAt(tScale*Math.exp(-e.deltaY*unit*0.0016),e.clientX,e.clientY,true)},{passive:false});
+ wheelAcc+=e.deltaY*unit;wheelX=e.clientX;wheelY=e.clientY;
+ if(!wheelRaf)wheelRaf=rafFn(()=>{wheelRaf=0;const d=wheelAcc;wheelAcc=0;
+  if(d)zoomAt(tScale*Math.exp(-d*0.0016),wheelX,wheelY,true)})},{passive:false});
 stage.addEventListener("pointerdown",e=>{pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
  try{stage.setPointerCapture(e.pointerId)}catch(_){}
  inertia=false;velX=velY=0;lastMoveT=Date.now();
@@ -1985,7 +1999,7 @@ const endP=e=>{const wasSingle=pointers.size===1;pointers.delete(e.pointerId);
  if(wasSingle&&Date.now()-downT<450&&Math.hypot(e.clientX-downX,e.clientY-downY)<8
     &&(downTarget===stage||e.target===stage)&&tScale<=1)closeViewer()};
 stage.addEventListener("pointerup",endP);stage.addEventListener("pointercancel",endP);
-window.addEventListener("resize",()=>{if($("viewer").classList.contains("open"))applyT(true)});
+window.addEventListener("resize",()=>{if(vRootEl.classList.contains("open")){measureViewer();applyT(true)}},{passive:true});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeViewer();closeSheet("detailSheet");closeSheet("cartSheet");closeSheet("accountSheet")}});
 render();applyFacebook();loadFacebookSetting();
 const GRADS=[["#0b5136","#2e8b6e"],["#93335f","#d16a9c"],["#31517d","#6d90bd"],["#8a4b2a","#d19a5b"],["#5b3a8e","#9a7bc8"],["#1c1c22","#454552"],["#b3541e","#e08a4c"]];
