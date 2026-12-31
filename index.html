@@ -3304,7 +3304,7 @@ let deferredInstall=null;
 window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();deferredInstall=e;const b=$("installBtn");if(b)b.style.display="flex";});
 async function installApp(){if(!deferredInstall){toast("ব্রাউজারের মেনু থেকে 'হোম স্ক্রিনে যোগ করুন' চাপুন");return}
  deferredInstall.prompt();try{await deferredInstall.userChoice}catch(e){}deferredInstall=null;const b=$("installBtn");if(b)b.style.display="none";}
-if("serviceWorker" in navigator){window.addEventListener("load",function(){var reg=function(){navigator.serviceWorker.register("sw.js?v=37",{updateViaCache:"none"}).catch(function(){});};if(window.requestIdleCallback)requestIdleCallback(reg,{timeout:3000});else setTimeout(reg,800);});}
+if("serviceWorker" in navigator){window.addEventListener("load",function(){var reg=function(){navigator.serviceWorker.register("sw.js?v=38",{updateViaCache:"none"}).catch(function(){});};if(window.requestIdleCallback)requestIdleCallback(reg,{timeout:3000});else setTimeout(reg,800);});}
 applyWaChat();
 
 // premium-zoom: magnifier lens (desktop) + pinch / double-tap / press-hold (touch) on detail photo
@@ -5443,7 +5443,7 @@ html body header#siteHeader .hnav button.tb-cat-on:not(#tbHCx):not(#tbHCy):not(#
   border-bottom:none!important;box-shadow:none!important;transform:translateY(-1px) scale(1.03)!important}
 html body header#siteHeader .hnav button:not(#tbHCx):not(#tbHCy):not(#tbHCz):hover::before,
 html body header#siteHeader .hnav button:not(#tbHCx):not(#tbHCy):not(#tbHCz):focus-visible::before,
-html body header#siteHeader .hnav button:not(#tbHCx):not(#tbHCy):not(#tbHCz):active::before::before,
+html body header#siteHeader .hnav button:not(#tbHCx):not(#tbHCy):not(#tbHCz):active::before,
 html body header#siteHeader .hnav button.tb-cat-on:not(#tbHCx):not(#tbHCy):not(#tbHCz)::before{
   opacity:1!important;transform:scale(1,1)!important}
 html[data-theme="dark"] body header#siteHeader .hnav button:not(#tbHCx):not(#tbHCy):not(#tbHCz){color:#ffffff!important}
@@ -5584,5 +5584,27 @@ html body header#siteHeader .hnav button.tb-touch-on:not(#tbSRx):not(#tbSRy)::be
   document.addEventListener('touchstart',on,{capture:true,passive:true});
 })();
 </script>
+<style id="tbHeaderCatActiveFinal">
+/* Active header category: black oval STAYS, white text on it — never white-on-white.
+   (Earlier rule was dropped by browsers due to an invalid double-pseudo selector,
+   so after the tap shape faded the white text was invisible on white.) */
+html body header#siteHeader .hnav button.tb-cat-on:not(#tbACx):not(#tbACy):not(#tbACz),
+html body header#siteHeader .hnav button.tb-touch-on:not(#tbACx):not(#tbACy):not(#tbACz),
+html body header#siteHeader .hnav button:not(#tbACx):not(#tbACy):not(#tbACz):hover,
+html body header#siteHeader .hnav button:not(#tbACx):not(#tbACy):not(#tbACz):focus-visible,
+html body header#siteHeader .hnav button:not(#tbACx):not(#tbACy):not(#tbACz):active{
+  color:#ffffff!important;background:transparent!important;background-color:transparent!important;background-image:none!important;
+  border:none!important;box-shadow:none!important}
+html body header#siteHeader .hnav button.tb-cat-on:not(#tbACx):not(#tbACy):not(#tbACz)::before,
+html body header#siteHeader .hnav button.tb-touch-on:not(#tbACx):not(#tbACy):not(#tbACz)::before,
+html body header#siteHeader .hnav button:not(#tbACx):not(#tbACy):not(#tbACz):hover::before,
+html body header#siteHeader .hnav button:not(#tbACx):not(#tbACy):not(#tbACz):focus-visible::before,
+html body header#siteHeader .hnav button:not(#tbACx):not(#tbACy):not(#tbACz):active::before{
+  content:""!important;display:block!important;position:absolute!important;inset:1px 0!important;z-index:-1!important;
+  background:#111111!important;background-color:#111111!important;background-image:none!important;
+  border-radius:999px!important;opacity:1!important;transform:scale(1,1)!important;pointer-events:none!important}
+html[data-theme="dark"] body header#siteHeader .hnav button.tb-cat-on:not(#tbACx):not(#tbACy):not(#tbACz){color:#ffffff!important}
+html[data-theme="dark"] body header#siteHeader .hnav button.tb-cat-on:not(#tbACx):not(#tbACy):not(#tbACz)::before{background:#111111!important;background-color:#111111!important}
+</style>
 </body>
 </html>
