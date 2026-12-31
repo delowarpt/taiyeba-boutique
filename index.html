@@ -12,13 +12,6 @@ html body *:not(img):not(video):not(canvas){background-color:#ffffff!important;b
 html header,html footer{background:#ffffff!important;background-image:none!important;color:#111111!important}
 </style>
 <script>try{if(localStorage.getItem("tb_theme")==="dark")document.documentElement.setAttribute("data-theme","dark")}catch(e){}</script>
-<script>/* tbPurgeOldCacheV10: old cached emerald page must never paint again */
-try{(function(){var K="tb_sw_purge_v10";if(localStorage.getItem(K))return;localStorage.setItem(K,"1");
-if(!("serviceWorker" in navigator)||!navigator.serviceWorker.controller)return;
-var done=false;var go=function(){if(done)return;done=true;location.reload()};
-Promise.all([navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(r){return r.unregister()}))}),
-("caches" in window)?caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k)}))}):Promise.resolve()
-]).then(go).catch(go);setTimeout(go,2500);})()}catch(e){}</script>
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon.svg">
 <title>তাইয়েবা বুটিক — শাড়ি, থ্রি-পিস, দুই-পিস ও বোরকার অনলাইন দোকান</title>
@@ -3299,7 +3292,7 @@ let deferredInstall=null;
 window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();deferredInstall=e;const b=$("installBtn");if(b)b.style.display="flex";});
 async function installApp(){if(!deferredInstall){toast("ব্রাউজারের মেনু থেকে 'হোম স্ক্রিনে যোগ করুন' চাপুন");return}
  deferredInstall.prompt();try{await deferredInstall.userChoice}catch(e){}deferredInstall=null;const b=$("installBtn");if(b)b.style.display="none";}
-if("serviceWorker" in navigator){window.addEventListener("load",function(){var reg=function(){navigator.serviceWorker.register("sw.js?v=17",{updateViaCache:"none"}).catch(function(){});};if(window.requestIdleCallback)requestIdleCallback(reg,{timeout:3000});else setTimeout(reg,800);});}
+if("serviceWorker" in navigator){window.addEventListener("load",function(){var reg=function(){navigator.serviceWorker.register("sw.js?v=18",{updateViaCache:"none"}).catch(function(){});};if(window.requestIdleCallback)requestIdleCallback(reg,{timeout:3000});else setTimeout(reg,800);});}
 applyWaChat();
 
 // premium-zoom: magnifier lens (desktop) + pinch / double-tap / press-hold (touch) on detail photo
@@ -5166,5 +5159,15 @@ html[data-theme="dark"] body #deliverySec #areaSuggest,html[data-theme="dark"] b
 @media(max-width:640px){#deliverySec .areacheck{padding:18px 16px!important}.area-big-grid b{font-size:22px!important}.area-big-top{font-size:15px!important}}
 </style>
 <!-- deliveryMediumBalancedLive -->
+<style id="tbSmoothScrollOpenFix">
+html{scroll-behavior:smooth!important;scroll-padding-top:110px}
+body{touch-action:pan-y!important;overscroll-behavior-y:auto!important;-webkit-overflow-scrolling:touch}
+.reveal,.reveal.pre,.reveal.in{opacity:1!important;transform:none!important;transition:none!important}
+section,.card,.tile{content-visibility:visible!important;contain-intrinsic-size:none!important}
+header{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+img{decoding:async}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}}
+</style>
+<!-- smoothScrollOpenFixLive -->
 </body>
 </html>
