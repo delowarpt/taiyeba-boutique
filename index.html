@@ -5146,5 +5146,21 @@ html body .card .hoverbar button.wished:not(#tbHMx):not(#tbHMy) svg{color:#ff4d6
  html body .card .ph img{transition:none!important;animation:none!important;filter:none!important}}
 </style>
 <!-- hoverMotionLive -->
+<style id="tbHoverNoStreak">
+/* Fix: no long white streak/panel/veil behind the 3 hover boxes — container fully transparent, only the boxes show.
+   Root cause was the black/white theme universal rule painting .hoverbar itself white, so the tall
+   container appeared as a white bar before the staggered boxes arrived. */
+html body .card .hoverbar:not(#tbNSx):not(#tbNSy):not(#tbNSz){
+ background:transparent!important;background-color:transparent!important;background-image:none!important;
+ border:none!important;box-shadow:none!important;outline:none!important;
+ -webkit-backdrop-filter:none!important;backdrop-filter:none!important;padding:0!important}
+html body .card .hoverbar:not(#tbNSx):not(#tbNSy):not(#tbNSz)::before,
+html body .card .hoverbar:not(#tbNSx):not(#tbNSy):not(#tbNSz)::after{
+ content:none!important;display:none!important;background:none!important;box-shadow:none!important}
+html body .card .ph:not(#tbNSx):not(#tbNSy):not(#tbNSz)::before,
+html body .card .ph:not(#tbNSx):not(#tbNSy):not(#tbNSz)::after{
+ content:none!important;display:none!important;background:none!important;background-image:none!important;box-shadow:none!important}
+</style>
+<!-- hoverNoStreakLive -->
 </body>
 </html>
