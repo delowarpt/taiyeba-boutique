@@ -3304,7 +3304,7 @@ let deferredInstall=null;
 window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();deferredInstall=e;const b=$("installBtn");if(b)b.style.display="flex";});
 async function installApp(){if(!deferredInstall){toast("ব্রাউজারের মেনু থেকে 'হোম স্ক্রিনে যোগ করুন' চাপুন");return}
  deferredInstall.prompt();try{await deferredInstall.userChoice}catch(e){}deferredInstall=null;const b=$("installBtn");if(b)b.style.display="none";}
-if("serviceWorker" in navigator){window.addEventListener("load",function(){var reg=function(){navigator.serviceWorker.register("sw.js?v=36",{updateViaCache:"none"}).catch(function(){});};if(window.requestIdleCallback)requestIdleCallback(reg,{timeout:3000});else setTimeout(reg,800);});}
+if("serviceWorker" in navigator){window.addEventListener("load",function(){var reg=function(){navigator.serviceWorker.register("sw.js?v=37",{updateViaCache:"none"}).catch(function(){});};if(window.requestIdleCallback)requestIdleCallback(reg,{timeout:3000});else setTimeout(reg,800);});}
 applyWaChat();
 
 // premium-zoom: magnifier lens (desktop) + pinch / double-tap / press-hold (touch) on detail photo
@@ -5489,5 +5489,100 @@ html[data-theme="dark"] body header#siteHeader .hnav button.tb-cat-on:not(#tbHCx
 }
 </style>
 <script>/* tbHeaderCatsLive mark */(function(){function mark(cat){document.querySelectorAll("header#siteHeader .hnav button").forEach(function(b){var on=b.getAttribute("data-cat")===cat;b.classList.toggle("tb-cat-on",on);if(on)b.setAttribute("aria-current","true");else b.removeAttribute("aria-current");});}var origPick=window.pickCat;if(typeof origPick==="function"){window.pickCat=function(cat){mark(cat);return origPick.apply(this,arguments)};}var origHome=window.goHome;if(typeof origHome==="function"){window.goHome=function(){mark("");return origHome.apply(this,arguments)};}})();</script>
+
+<style id="tbHeaderCatsSameRowFinal">
+/* FINAL: three-dot + শাড়ি/থ্রি-পিস/দুই-পিস/বোরকা + logo + icons = ONE row,
+   mobile and desktop. No second row, no grid areas. */
+html body header#siteHeader:not(#tbSRx):not(#tbSRy){
+  display:flex!important;flex-wrap:nowrap!important;align-items:center!important;
+  grid-template-columns:none!important;grid-template-areas:none!important;
+  column-gap:10px!important;row-gap:0!important}
+html body header#siteHeader .hleft:not(#tbSRx):not(#tbSRy){
+  display:flex!important;flex-wrap:nowrap!important;align-items:center!important;
+  gap:10px!important;flex:none!important;min-width:0!important}
+html body header#siteHeader .hnav:not(#tbSRx):not(#tbSRy){
+  display:flex!important;flex-wrap:nowrap!important;align-items:center!important;
+  gap:2px!important;flex:none!important;grid-area:auto!important}
+html body header#siteHeader .hamburger{grid-area:auto!important;flex:none!important}
+html body header#siteHeader .brand:not(#tbSRx):not(#tbSRy){
+  grid-area:auto!important;flex:none!important;margin-left:auto!important;margin-right:auto!important}
+html body header#siteHeader .hright:not(#tbSRx):not(#tbSRy){
+  display:flex!important;flex-wrap:nowrap!important;align-items:center!important;
+  grid-area:auto!important;flex:none!important;gap:2px!important}
+/* Menu rows + header cats: black oval on hover AND on touch/click.
+   .tb-touch-on is added on pointerdown so the shape clearly shows on tap. */
+html body .menu-list button:not(#tbSRx):not(#tbSRy){
+  position:relative!important;isolation:isolate!important;-webkit-tap-highlight-color:transparent!important}
+html body .menu-list button:not(#tbSRx):not(#tbSRy)::before{
+  content:""!important;display:block!important;position:absolute!important;inset:4px 2px!important;z-index:-1!important;
+  background:#111111!important;border-radius:999px!important;box-shadow:none!important;filter:none!important;
+  opacity:0!important;transform:scale(.72,.6)!important;transform-origin:center!important;
+  transition:opacity .3s ease,transform .45s cubic-bezier(.22,1.35,.36,1)!important;pointer-events:none!important}
+html body .menu-list button:not(#tbSRx):not(#tbSRy):hover,
+html body .menu-list button:not(#tbSRx):not(#tbSRy):focus-visible,
+html body .menu-list button:not(#tbSRx):not(#tbSRy):active,
+html body .menu-list button.tb-touch-on:not(#tbSRx):not(#tbSRy){
+  color:#ffffff!important;background:transparent!important;background-image:none!important;
+  border:none!important;box-shadow:none!important}
+html body .menu-list button:not(#tbSRx):not(#tbSRy):hover::before,
+html body .menu-list button:not(#tbSRx):not(#tbSRy):focus-visible::before,
+html body .menu-list button:not(#tbSRx):not(#tbSRy):active::before,
+html body .menu-list button.tb-touch-on:not(#tbSRx):not(#tbSRy)::before{
+  opacity:1!important;transform:scale(1,1)!important}
+html body .menu-list button:hover .mi,html body .menu-list button:active .mi,
+html body .menu-list button.tb-touch-on .mi{
+  color:#ffffff!important;background:transparent!important;border-color:transparent!important}
+html body .menu-list button:hover .mi svg,html body .menu-list button:active .mi svg,
+html body .menu-list button.tb-touch-on .mi svg{color:#ffffff!important;stroke:#ffffff!important}
+html body header#siteHeader .hnav button.tb-touch-on:not(#tbSRx):not(#tbSRy){color:#ffffff!important}
+html body header#siteHeader .hnav button.tb-touch-on:not(#tbSRx):not(#tbSRy)::before{
+  opacity:1!important;transform:scale(1,1)!important}
+@media(max-width:860px){
+  html body header#siteHeader:not(#tbSRx){column-gap:6px!important;padding:8px 10px!important}
+  html body header#siteHeader .hleft{gap:6px!important}
+  html body header#siteHeader .brand,html body header#siteHeader .brand .logo-anim{width:118px!important}
+  html body header#siteHeader .hnav button:not(#tbSRx):not(#tbSRy):not(#tbSRz){font-size:12.5px!important;padding:7px 7px!important}
+}
+@media(max-width:640px){
+  html body header#siteHeader:not(#tbSRx){column-gap:4px!important;padding:7px 7px!important}
+  html body header#siteHeader .hleft{gap:3px!important}
+  html body header#siteHeader .hamburger{width:34px!important;height:34px!important;font-size:18px!important}
+  html body header#siteHeader .hnav{gap:0!important}
+  html body header#siteHeader .hnav button:not(#tbSRx):not(#tbSRy):not(#tbSRz){
+    font-size:11.5px!important;padding:7px 5px!important;letter-spacing:0!important}
+  html body header#siteHeader .brand,html body header#siteHeader .brand .logo-anim{width:84px!important}
+  html body header#siteHeader .brand .logo-anim img{height:36px!important}
+  html body header#siteHeader .brand .logo-name{font-size:11px!important}
+  html body header#siteHeader .brand .logo-sub{font-size:7.5px!important}
+  html body header#siteHeader .hright .langbtn,html body header#siteHeader .hright .themebtn{display:none!important}
+  html body header#siteHeader .hright .iconbtn{padding:6px 4px!important}
+  html body header#siteHeader .hright .iconbtn svg{width:20px!important;height:20px!important}
+}
+@media(max-width:400px){
+  html body header#siteHeader .hnav button:not(#tbSRx):not(#tbSRy):not(#tbSRz){
+    font-size:10.5px!important;padding:6px 3.5px!important}
+  html body header#siteHeader .brand,html body header#siteHeader .brand .logo-anim{width:66px!important}
+  html body header#siteHeader .brand .logo-name{font-size:9.5px!important}
+  html body header#siteHeader .hamburger{width:32px!important;height:32px!important}
+  html body header#siteHeader .hright .iconbtn{padding:5px 3px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  html body .menu-list button::before{transition:none!important}
+}
+</style>
+<script>
+/* tbTouchShape: show the black oval clearly on tap/click (touch has no hover) */
+(function(){
+  function on(e){
+    var b=e.target.closest&&e.target.closest('.menu-list button, header#siteHeader .hnav button');
+    if(!b)return;
+    b.classList.add('tb-touch-on');
+    clearTimeout(b.__tbTouchT);
+    b.__tbTouchT=setTimeout(function(){b.classList.remove('tb-touch-on')},520);
+  }
+  document.addEventListener('pointerdown',on,true);
+  document.addEventListener('touchstart',on,{capture:true,passive:true});
+})();
+</script>
 </body>
 </html>
