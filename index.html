@@ -1350,6 +1350,29 @@ html[data-theme="dark"] .cats button.on{background:linear-gradient(120deg,#0a6b4
   .hoverbar button,.hoverbar button svg,.card .ph::after,.card .ph img{transition:none!important;animation:none!important}
 }
 </style>
+<style id="faqPremium">
+/* FAQ: tidy premium emerald/gold compact smooth accordion */
+#faqSec{padding-top:34px;padding-bottom:38px}
+#faqSec .sec-head{margin-bottom:18px}
+#faqSec .faq{max-width:760px;margin:0 auto;counter-reset:faqn;display:flex;flex-direction:column;gap:9px}
+#faqSec .faq-item{position:relative;counter-increment:faqn;background:linear-gradient(180deg,#fffdf8,#fffaf0);border:1px solid rgba(212,175,55,.42);border-radius:14px;margin:0;overflow:hidden;box-shadow:0 3px 12px rgba(4,56,42,.06);transition:border-color .3s ease,box-shadow .3s ease,background .3s ease,transform .3s ease}
+#faqSec .faq-item::before{content:counter(faqn,bengali);position:absolute;left:14px;top:13px;width:24px;height:24px;border-radius:50%;background:linear-gradient(145deg,#0a6b4f,#04382a);color:#ffe9b8;font-size:12.5px;font-weight:800;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 8px rgba(4,56,42,.25);pointer-events:none}
+@media(hover:hover){#faqSec .faq-item:hover{transform:translateY(-1px);border-color:rgba(212,175,55,.75);box-shadow:0 8px 20px rgba(4,56,42,.10)}}
+#faqSec .faq-item.open{border-color:#d4af37;background:linear-gradient(180deg,#f4fbf7,#fffaf0);box-shadow:0 10px 24px rgba(4,56,42,.12)}
+#faqSec .faq-q{width:100%;text-align:left;background:none;border:none;font:inherit;font-weight:700;color:#04382a;padding:14px 16px 14px 50px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:15px;line-height:1.5}
+#faqSec .faq-q:focus-visible{outline:2px solid #d4af37;outline-offset:-2px;border-radius:14px}
+#faqSec .faq-item .plus{flex:none;width:26px;height:26px;border-radius:50%;border:1px solid rgba(212,175,55,.7);color:#0a6b4f;background:#fff;display:flex;align-items:center;justify-content:center;font-size:17px;line-height:1;transition:transform .45s cubic-bezier(.22,1,.36,1),background .3s ease,color .3s ease}
+#faqSec .faq-item.open .plus{transform:rotate(135deg);background:linear-gradient(145deg,#0a6b4f,#04382a);color:#ffe9b8}
+#faqSec .faq-a{display:block;max-height:0;opacity:0;overflow:hidden;padding:0 18px 0 50px;line-height:1.75;color:#4c5a54;font-size:14px;transition:max-height .5s cubic-bezier(.22,1,.36,1),opacity .35s ease,padding .5s cubic-bezier(.22,1,.36,1)}
+#faqSec .faq-item.open .faq-a{max-height:240px;opacity:1;padding:0 18px 15px 50px}
+html[data-theme="dark"] #faqSec .faq-item{background:linear-gradient(180deg,#123128,#0d241c);border-color:rgba(212,175,55,.35)}
+html[data-theme="dark"] #faqSec .faq-item.open{background:linear-gradient(180deg,#16402f,#0d241c);border-color:#d4af37}
+html[data-theme="dark"] #faqSec .faq-q{color:#ffe9b8}
+html[data-theme="dark"] #faqSec .faq-a{color:#cfe3d8}
+html[data-theme="dark"] #faqSec .faq-item .plus{background:transparent;color:#ffe9b8}
+@media(max-width:640px){#faqSec{padding-top:26px;padding-bottom:30px}#faqSec .faq-q{font-size:14px;padding:12px 12px 12px 46px}#faqSec .faq-item::before{left:11px;top:11px;width:22px;height:22px;font-size:11.5px}#faqSec .faq-a{padding-left:46px;font-size:13.5px}#faqSec .faq-item.open .faq-a{padding:0 14px 13px 46px}}
+@media(prefers-reduced-motion:reduce){#faqSec .faq-item,#faqSec .faq-a,#faqSec .faq-item .plus{transition:none!important}}
+</style>
 </head>
 <body>
 <div class="announce"><div class="marquee"><span>✦ সারা বাংলাদেশে ক্যাশ অন ডেলিভারি</span><span>✦ হোম ডেলিভারি</span><span>✦ নতুন কালেকশন এসেছে</span><span>✦ প্রিমিয়াম কোয়ালিটি, সৎ দাম</span><span>✦ সারা বাংলাদেশে ক্যাশ অন ডেলিভারি</span><span>✦ হোম ডেলিভারি</span><span>✦ নতুন কালেকশন এসেছে</span><span>✦ প্রিমিয়াম কোয়ালিটি, সৎ দাম</span></div></div>
@@ -1531,11 +1554,11 @@ html[data-theme="dark"] .cats button.on{background:linear-gradient(120deg,#0a6b4
 <section class="info-sec reveal" id="faqSec">
   <div class="sec-head"><div class="eyebrow">সাধারণ প্রশ্ন</div><h2>যা জানতে চান</h2><div class="rule"></div></div>
   <div class="faq">
-    <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">কিভাবে অর্ডার করবো?<span class="plus">+</span></button><div class="faq-a">পছন্দের পণ্যে চাপ দিন, সাইজ বেছে “এখনই অর্ডার করুন” বোতামে চাপ দিন। তারপর নাম, মোবাইল নম্বর ও ঠিকানা লিখে অর্ডার নিশ্চিত করুন। আমরা ফোন করে নিশ্চিত করবো।</div></div>
-    <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">ডেলিভারি চার্জ কত?<span class="plus">+</span></button><div class="faq-a">ঢাকার ভিতরে ৳৬০, ঢাকার বাইরে ৳১২০।</div></div>
-    <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">টাকা কিভাবে দেবো?<span class="plus">+</span></button><div class="faq-a">ক্যাশ অন ডেলিভারিতে পণ্য হাতে পেয়ে টাকা দিতে পারবেন। চাইলে বিকাশ বা নগদে সেন্ড মানি করেও পেমেন্ট করা যাবে।</div></div>
-    <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">পণ্যে সমস্যা থাকলে কি করবো?<span class="plus">+</span></button><div class="faq-a">ডেলিভারির সময় পণ্য দেখে নিন। ত্রুটি বা ভুল পণ্য হলে ডেলিভারি ম্যানের সামনেই জানান, আমরা ব্যবস্থা নেবো।</div></div>
-    <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">সাইজ কিভাবে বুঝবো?<span class="plus">+</span></button><div class="faq-a">প্রতিটি পণ্যের বিস্তারিতে সাইজ ও মাপ লেখা আছে। সন্দেহ হলে অর্ডারের আগে আমাদের জিজ্ঞেস করুন, আমরা সাহায্য করবো।</div></div>
+    <div class="faq-item"><button class="faq-q" aria-expanded="false" onclick="toggleFaq(this)">কিভাবে অর্ডার করবো?<span class="plus">+</span></button><div class="faq-a">পছন্দের পণ্যে চাপ দিন, সাইজ বেছে “এখনই অর্ডার করুন” বোতামে চাপ দিন। তারপর নাম, মোবাইল নম্বর ও ঠিকানা লিখে অর্ডার নিশ্চিত করুন। আমরা ফোন করে নিশ্চিত করবো।</div></div>
+    <div class="faq-item"><button class="faq-q" aria-expanded="false" onclick="toggleFaq(this)">ডেলিভারি চার্জ কত?<span class="plus">+</span></button><div class="faq-a">ঢাকার ভিতরে ৳৬০, ঢাকার বাইরে ৳১২০।</div></div>
+    <div class="faq-item"><button class="faq-q" aria-expanded="false" onclick="toggleFaq(this)">টাকা কিভাবে দেবো?<span class="plus">+</span></button><div class="faq-a">ক্যাশ অন ডেলিভারিতে পণ্য হাতে পেয়ে টাকা দিতে পারবেন। চাইলে বিকাশ বা নগদে সেন্ড মানি করেও পেমেন্ট করা যাবে।</div></div>
+    <div class="faq-item"><button class="faq-q" aria-expanded="false" onclick="toggleFaq(this)">পণ্যে সমস্যা থাকলে কি করবো?<span class="plus">+</span></button><div class="faq-a">ডেলিভারির সময় পণ্য দেখে নিন। ত্রুটি বা ভুল পণ্য হলে ডেলিভারি ম্যানের সামনেই জানান, আমরা ব্যবস্থা নেবো।</div></div>
+    <div class="faq-item"><button class="faq-q" aria-expanded="false" onclick="toggleFaq(this)">সাইজ কিভাবে বুঝবো?<span class="plus">+</span></button><div class="faq-a">প্রতিটি পণ্যের বিস্তারিতে সাইজ ও মাপ লেখা আছে। সন্দেহ হলে অর্ডারের আগে আমাদের জিজ্ঞেস করুন, আমরা সাহায্য করবো।</div></div>
   </div>
 </section>
 <section class="wa-cta reveal">
@@ -3613,7 +3636,7 @@ setHeroTiles();
 </script>
 
 <script>
-function toggleFaq(btn){btn.parentElement.classList.toggle("open")}
+function toggleFaq(btn){const item=btn.parentElement,was=item.classList.contains("open");document.querySelectorAll("#faqSec .faq-item.open").forEach(function(it){it.classList.remove("open");const b=it.querySelector(".faq-q");if(b)b.setAttribute("aria-expanded","false")});if(!was){item.classList.add("open");btn.setAttribute("aria-expanded","true")}}
 
 /* ===== ফ্ল্যাশ সেল, ডেলিভারি এলাকা, রেফারেল ===== */
 let appliedReferral=null;
