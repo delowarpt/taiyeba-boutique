@@ -1111,6 +1111,23 @@ html[data-theme="dark"] .cats button{color:#f0d9c8!important;background:transpar
 html[data-theme="dark"] .cats button.on{background:linear-gradient(120deg,#0a6b4f,#04382a)!important;color:#ffe9b8!important}
 @media(max-width:640px){.topsearch{margin:2px 6px 0!important;padding:2px 4px!important}}
 </style>
+<style id="catsHoverPremium">
+/* Category pills premium hover: lift + gold underline/glow, smooth, still no border box */
+.cats{padding-top:8px!important;padding-bottom:8px!important}
+.cats button{position:relative;transition:transform .28s cubic-bezier(.22,1,.36,1),color .25s ease,background-color .25s ease,box-shadow .28s ease!important;will-change:transform}
+.cats button::after{content:"";position:absolute;left:18%;right:18%;bottom:3px;height:2px;border-radius:999px;background:linear-gradient(90deg,transparent,#d4af37,#f3d9a4,#d4af37,transparent);transform:scaleX(0);transform-origin:center;transition:transform .32s cubic-bezier(.22,1,.36,1);pointer-events:none}
+@media(hover:hover) and (pointer:fine){
+ .cats button:hover{transform:translateY(-3px);color:#04382a!important;background:rgba(212,175,55,.14)!important;box-shadow:0 10px 22px rgba(4,56,42,.16),0 0 0 1px rgba(212,175,55,.0),0 6px 18px rgba(212,175,55,.28)!important}
+ .cats button:hover::after{transform:scaleX(1)}
+ .cats button.on:hover{color:#ffe9b8!important;background:linear-gradient(120deg,#04382a,#0a6b4f)!important;box-shadow:0 12px 26px rgba(4,56,42,.30),0 6px 20px rgba(212,175,55,.42)!important}
+ html[data-theme="dark"] .cats button:hover{color:#ffe9b8!important;background:rgba(212,175,55,.16)!important}
+}
+.cats button:focus-visible{outline:none;transform:translateY(-2px);box-shadow:0 8px 20px rgba(212,175,55,.35)!important}
+.cats button:focus-visible::after{transform:scaleX(1)}
+.cats button:active{transform:translateY(-1px) scale(.98)}
+@media(hover:none){.cats button{transition:color .2s ease,background-color .2s ease!important}.cats button:active{transform:none}}
+@media(prefers-reduced-motion:reduce){.cats button,.cats button::after{transition:none!important}.cats button:hover{transform:none}}
+</style>
 </head>
 <body>
 <div class="announce"><div class="marquee"><span>✦ সারা বাংলাদেশে ক্যাশ অন ডেলিভারি</span><span>✦ হোম ডেলিভারি</span><span>✦ নতুন কালেকশন এসেছে</span><span>✦ প্রিমিয়াম কোয়ালিটি, সৎ দাম</span><span>✦ সারা বাংলাদেশে ক্যাশ অন ডেলিভারি</span><span>✦ হোম ডেলিভারি</span><span>✦ নতুন কালেকশন এসেছে</span><span>✦ প্রিমিয়াম কোয়ালিটি, সৎ দাম</span></div></div>
