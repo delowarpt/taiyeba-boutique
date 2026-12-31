@@ -1401,17 +1401,18 @@ html[data-theme="dark"] #faqSec .faq-item .plus{background:transparent;color:#ff
 #faqSec .faq-item.open .faq-a{max-height:280px;padding:0 18px 17px 56px}
 #faqSec .faq-item.open{box-shadow:0 14px 30px rgba(4,56,42,.14)}
 @media(hover:hover){#faqSec .faq-item:hover{transform:translateY(-2px)}}
-/* 6th help card balances the 2x3 grid */
-#faqSec .faq-help{counter-increment:none;background:linear-gradient(150deg,#1a1a1a,#000);border-color:rgba(212,175,55,.85);box-shadow:0 10px 26px rgba(0,0,0,.28)} /* faqHelpBlack */
+/* 6th help card balances the 2x3 grid: outer emerald, inner black */ /* faqHelpInnerBlack */
+#faqSec .faq-help{counter-increment:none;background:linear-gradient(150deg,#0a6b4f,#04382a);border-color:rgba(212,175,55,.85);box-shadow:0 10px 26px rgba(4,56,42,.28)}
 #faqSec .faq-help::before{content:"?";background:linear-gradient(145deg,#f0d47a,#b8862f);color:#000}
-#faqSec .faq-help .faq-q{color:#f5d67b}
+#faqSec .faq-help .faq-q{color:#ffe9b8}
 #faqSec .faq-help .plus{border-color:rgba(245,214,123,.8);color:#f5d67b;background:rgba(212,175,55,.12)}
 #faqSec .faq-help.open .plus{background:#f5d67b;color:#000}
-#faqSec .faq-help .faq-a{color:#f3e5c0}
-#faqSec .faq-help .faq-chat-btn{margin-top:4px;background:linear-gradient(145deg,#f0d47a,#c9a13c);color:#000;border:none;border-radius:999px;padding:9px 18px;font:inherit;font-size:13.5px;font-weight:800;cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,.22)}
-html[data-theme="dark"] #faqSec .faq-help{background:linear-gradient(150deg,#1a1a1a,#000)}
-html[data-theme="dark"] #faqSec .faq-help .faq-q{color:#f5d67b}
-html[data-theme="dark"] #faqSec .faq-help .faq-a{color:#f3e5c0}
+#faqSec .faq-help .faq-a{color:#f3e5c0;background:linear-gradient(150deg,#1a1a1a,#000);margin:0 12px;border-radius:12px;padding-left:16px;padding-right:16px}
+#faqSec .faq-help.open .faq-a{margin:0 12px 12px;padding:13px 16px 15px}
+#faqSec .faq-help .faq-chat-btn{margin-top:8px;background:linear-gradient(145deg,#f0d47a,#c9a13c);color:#000;border:none;border-radius:999px;padding:9px 18px;font:inherit;font-size:13.5px;font-weight:800;cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,.22)}
+html[data-theme="dark"] #faqSec .faq-help{background:linear-gradient(150deg,#0a6b4f,#04382a)}
+html[data-theme="dark"] #faqSec .faq-help .faq-q{color:#ffe9b8}
+html[data-theme="dark"] #faqSec .faq-help .faq-a{color:#f3e5c0;background:linear-gradient(150deg,#1a1a1a,#000)}
 @media(max-width:760px){
  #faqSec{padding-top:22px;padding-bottom:26px}
  #faqSec .faq{grid-template-columns:1fr;gap:8px;max-width:560px}
