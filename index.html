@@ -4,13 +4,21 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#ffffff">
+<meta name="color-scheme" content="light">
 <style id="tbNoGreenFlash">/* noGreenFlashLive: white first paint, no black flash */
 html{background:#ffffff}
-html:not([data-theme="dark"]),html:not([data-theme="dark"]) body{background:#ffffff!important;background-image:none!important;color:#111111!important}
-html:not([data-theme="dark"]) body *:not(img):not(video):not(canvas){background-color:#ffffff!important;background-image:none!important}
-html:not([data-theme="dark"]) header,html:not([data-theme="dark"]) footer{background:#ffffff!important;background-image:none!important;color:#111111!important}
+html,html body{background:#ffffff!important;background-image:none!important;color:#111111!important}
+html body *:not(img):not(video):not(canvas){background-color:#ffffff!important;background-image:none!important}
+html header,html footer{background:#ffffff!important;background-image:none!important;color:#111111!important}
 </style>
 <script>try{if(localStorage.getItem("tb_theme")==="dark")document.documentElement.setAttribute("data-theme","dark")}catch(e){}</script>
+<script>/* tbPurgeOldCacheV10: old cached emerald page must never paint again */
+try{(function(){var K="tb_sw_purge_v10";if(localStorage.getItem(K))return;localStorage.setItem(K,"1");
+if(!("serviceWorker" in navigator)||!navigator.serviceWorker.controller)return;
+var done=false;var go=function(){if(done)return;done=true;location.reload()};
+Promise.all([navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(r){return r.unregister()}))}),
+("caches" in window)?caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k)}))}):Promise.resolve()
+]).then(go).catch(go);setTimeout(go,2500);})()}catch(e){}</script>
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon.svg">
 <title>তাইয়েবা বুটিক — শাড়ি, থ্রি-পিস, দুই-পিস ও বোরকার অনলাইন দোকান</title>
@@ -939,14 +947,14 @@ footer button,footer .fline{white-space:normal;overflow-wrap:break-word;max-widt
 --gold:#c5a04a;--gold2:#d4af37;--green:#111111;--green2:#222222;
 --deep:#111111;--ivory:#fffdf6;--card:#fff;
 --shadow:0 12px 32px rgba(0,0,0,.12);--lift:0 20px 44px rgba(0,0,0,.20)}
-body{background:radial-gradient(1000px 460px at 50% -140px,#e9f2e4 0,rgba(233,242,228,0) 62%),linear-gradient(180deg,#fffdf6,#f8f3e3 48%,#fffdf6)!important;color:var(--ink)}
+body{background:radial-gradient(1000px 460px at 50% -140px,#f5f5f5 0,rgba(233,242,228,0) 62%),linear-gradient(180deg,#fffdf6,#f8f3e3 48%,#fffdf6)!important;color:var(--ink)}
 .announce{display:none!important}
 /* deep black header, gold line */
 header{top:0!important;padding:5px 14px!important;background:linear-gradient(120deg,#111111,#111111 55%,#111111)!important;border-bottom:1px solid rgba(212,175,55,.85)!important;box-shadow:0 10px 28px rgba(0,0,0,.35)!important}
 header .brand{justify-self:center!important;width:172px!important;background:transparent!important}
 header .brand .logo-anim{width:172px!important;margin:0 auto}
 /* static emblem on ivory medallion so gold line art stays visible on black */
-.brand .logo-anim img{height:38px!important;animation:none!important;transform:none!important;mix-blend-mode:normal!important;background:#fffdf6!important;border:1px solid rgba(212,175,55,.8);border-radius:10px;padding:2px 6px}
+.brand .logo-anim img{height:38px!important;animation:none!important;transform:none!important;mix-blend-mode:normal!important;background:#ffffff!important;border:none;border-radius:0;padding:0}
 .brand .logo-name{font-size:16px!important;color:#f3e5bb!important}
 .brand .logo-sub{font-size:7.5px!important;color:var(--gold2)!important;letter-spacing:4px}
 header .hnav button{color:#f3e5bb!important}
@@ -1013,7 +1021,7 @@ footer{background:linear-gradient(180deg,#111111,#111111)!important;border-top:1
 footer .flogo,footer .logo-name{color:#f3e5bb!important}
 footer .logo-sub{color:var(--gold2)!important}
 footer a,footer p,footer li{color:#dcdcdc!important}
-footer img.flogo-img{background:#fffdf6!important;border:1px solid rgba(212,175,55,.7)}
+footer img.flogo-img{background:#ffffff!important;border:none}
 #faqBtn,#waChat,#installBtn,#backTop{border-radius:50%!important;box-shadow:0 12px 26px rgba(0,0,0,.35)!important;border:1px solid rgba(212,175,55,.7)!important}
 @media(max-width:640px){
  header{padding:5px 10px!important}
@@ -1663,18 +1671,18 @@ const WA_NUMBER = ""; // owner: put WhatsApp number here, e.g. "8801XXXXXXXXX"
 const SUPABASE_URL = "https://ovhqwotqjhdazxxmmdiz.supabase.co";
 const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im92aHF3b3RxamhkYXp4eG1tZGl6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTg1NDE5ODAsImV4cCI6MjExNDExNzk4MH0.E273CXpypxasKeMMnSzWuNCcqovZ1gPBxfXYY8Svwpc";
 let P = [
-{id:1,name:"সাদা-সবুজ জামদানি শাড়ি",cat:"Saree",code:"TB-SR-001",price:2850,old:3400,fabric:"জামদানি",quality:"প্রিমিয়াম",work:"হাতে বোনা নকশা",measure:"১২ হাত",blouse:"ব্লাউজ পিস আছে",care:"শুধু ড্রাই ওয়াশ",size:"ফ্রি সাইজ",img:"https://www.indiansilkhouseagencies.com/cdn/shop/files/8500000145616X9-2.jpg?v=1757593951&width=400",c1:"#0b5136",c2:"#2e8b6e"},
+{id:1,name:"সাদা-সবুজ জামদানি শাড়ি",cat:"Saree",code:"TB-SR-001",price:2850,old:3400,fabric:"জামদানি",quality:"প্রিমিয়াম",work:"হাতে বোনা নকশা",measure:"১২ হাত",blouse:"ব্লাউজ পিস আছে",care:"শুধু ড্রাই ওয়াশ",size:"ফ্রি সাইজ",img:"https://www.indiansilkhouseagencies.com/cdn/shop/files/8500000145616X9-2.jpg?v=1757593951&width=400",c1:"#222222",c2:"#555555"},
 {id:2,name:"আকাশি জামদানি শাড়ি",cat:"Saree",code:"TB-SR-002",price:2650,old:3100,fabric:"জামদানি",quality:"প্রিমিয়াম",work:"হাতে বোনা নকশা",measure:"১২ হাত",blouse:"ব্লাউজ পিস আছে",care:"শুধু ড্রাই ওয়াশ",size:"ফ্রি সাইজ",img:"https://praagneek.com/cdn/shop/files/resham_jamdani_sky_blue_saree_720x.png?v=1769108439",c1:"#3a7ca5",c2:"#8fc7e8"},
 {id:3,name:"মেরুন সিল্ক শাড়ি",cat:"Saree",code:"TB-SR-003",price:3200,old:3800,fabric:"সিল্ক",quality:"প্রিমিয়াম",work:"সোনালি জরি পাড়",measure:"১২ হাত",blouse:"ব্লাউজ পিস আছে",care:"শুধু ড্রাই ওয়াশ",size:"ফ্রি সাইজ",img:"https://cdn.shopify.com/s/files/1/0830/3725/8042/files/8300000142246S3-1_400x.jpg?v=1753082963",c1:"#6d1220",c2:"#a83246"},
 {id:4,name:"গোলাপি সিল্ক শাড়ি",cat:"Saree",code:"TB-SR-004",price:2950,old:3500,fabric:"সিল্ক",quality:"প্রিমিয়াম",work:"জরি কাজ",measure:"১২ হাত",blouse:"ব্লাউজ পিস আছে",care:"শুধু ড্রাই ওয়াশ",size:"ফ্রি সাইজ",img:"https://indiansilkhouseagencies.com/cdn/shop/files/8300000759727O6-2.jpg?v=1739873872&width=700",c1:"#c25e7e",c2:"#eda9bd"},
-{id:5,name:"সবুজ হাফ সিল্ক শাড়ি",cat:"Saree",code:"TB-SR-005",price:1650,old:1950,fabric:"হাফ সিল্ক",quality:"ভালো মানের",work:"প্রিন্ট নকশা",measure:"১২ হাত",blouse:"ব্লাউজ পিস আছে",care:"হালকা হাতে ধুতে হবে",size:"ফ্রি সাইজ",img:"https://www.kalyansilks.com/cdn/shop/files/1_d4f68695-a73f-4d00-87f3-799878c1bcf5.jpg?v=1773032500&width=1792",c1:"#1d6b4f",c2:"#5fae8d"},
+{id:5,name:"সবুজ হাফ সিল্ক শাড়ি",cat:"Saree",code:"TB-SR-005",price:1650,old:1950,fabric:"হাফ সিল্ক",quality:"ভালো মানের",work:"প্রিন্ট নকশা",measure:"১২ হাত",blouse:"ব্লাউজ পিস আছে",care:"হালকা হাতে ধুতে হবে",size:"ফ্রি সাইজ",img:"https://www.kalyansilks.com/cdn/shop/files/1_d4f68695-a73f-4d00-87f3-799878c1bcf5.jpg?v=1773032500&width=1792",c1:"#222222",c2:"#777777"},
 {id:6,name:"জমজম সুতি থ্রি-পিস",cat:"Three-Piece",code:"TB-TP-006",price:1450,old:1750,fabric:"সুতি",quality:"প্রিমিয়াম",work:"ডিজিটাল প্রিন্ট",measure:"কামিজ লম্বা ৪৬ ইঞ্চি",blouse:"—",care:"হালকা হাতে ধুতে হবে",size:"এস / এম / এল / এক্সএল",img:"https://jijibai.com/cdn/shop/files/DSC_1502copy2.jpg?v=1791795003&width=500",c1:"#8a4b2a",c2:"#d19a5b"},
 {id:7,name:"বাটিক থ্রি-পিস",cat:"Three-Piece",code:"TB-TP-007",price:1250,old:1500,fabric:"সুতি বাটিক",quality:"ভালো মানের",work:"হাতে বাটিক",measure:"কামিজ লম্বা ৪৫ ইঞ্চি",blouse:"—",care:"হালকা হাতে ধুতে হবে",size:"এস / এম / এল / এক্সএল",img:"https://samaayajaipur.com/wp-content/uploads/2026/12/703E-Dusty-Rose-Mauve-Pink-Georgette-Ivory-Resham-Sequin-Embroidered-Kurti-Sharara-Suit-Set-with-Dupatta-3.webp",c1:"#5b3a8e",c2:"#9a7bc8"},
 {id:8,name:"জর্জেট পার্টি থ্রি-পিস",cat:"Three-Piece",code:"TB-TP-008",price:2450,old:2900,fabric:"জর্জেট",quality:"প্রিমিয়াম",work:"এমব্রয়ডারি",measure:"কামিজ লম্বা ৪৮ ইঞ্চি",blouse:"—",care:"শুধু ড্রাই ওয়াশ",size:"এস / এম / এল / এক্সএল",img:"https://rivajpk.com/cdn/shop/files/rn-image_picker_lib_temp_b157e5db-8a72-4397-b6c3-8e54ecd606d1.jpg?v=1792268809&width=533",c1:"#93335f",c2:"#d16a9c"},
 {id:9,name:"লন প্রিন্ট থ্রি-পিস",cat:"Three-Piece",code:"TB-TP-009",price:1350,old:1600,fabric:"লন সুতি",quality:"ভালো মানের",work:"ফুলের প্রিন্ট",measure:"কামিজ লম্বা ৪৬ ইঞ্চি",blouse:"—",care:"হালকা হাতে ধুতে হবে",size:"এস / এম / এল / এক্সএল",img:"https://toptenmartltd.com/cdn/shop/files/16.jpg?v=1779686144&width=3200",c1:"#2a7f7f",c2:"#6fc2c2"},
 {id:10,name:"এমব্রয়ডারি সুতি থ্রি-পিস",cat:"Three-Piece",code:"TB-TP-010",price:1850,old:2200,fabric:"সুতি",quality:"প্রিমিয়াম",work:"গলায় এমব্রয়ডারি",measure:"কামিজ লম্বা ৪৬ ইঞ্চি",blouse:"—",care:"হালকা হাতে ধুতে হবে",size:"এস / এম / এল / এক্সএল",img:"https://cottonvistajaipur.com/wp-content/uploads/2026/08/293.png",c1:"#b3541e",c2:"#e08a4c"},
 {id:11,name:"সিল্ক থ্রি-পিস সেট",cat:"Three-Piece",code:"TB-TP-011",price:2650,old:3100,fabric:"সিল্ক",quality:"প্রিমিয়াম",work:"জরি এমব্রয়ডারি",measure:"কামিজ লম্বা ৪৮ ইঞ্চি",blouse:"—",care:"শুধু ড্রাই ওয়াশ",size:"এস / এম / এল / এক্সএল",img:"https://estoretime.com/cdn/shop/files/76B4EB4B-3FC4-4CC4-B1A7-3DEC3B47AEE9.webp?v=1792565937&width=1200",c1:"#7a1f3d",c2:"#b84a6e"},
-{id:12,name:"সুতি দুই-পিস সেট",cat:"Two-Piece",code:"TB-TW-012",price:1250,old:1450,fabric:"সুতি",quality:"ভালো মানের",work:"প্রিন্টেড",measure:"কামিজ লম্বা ৪৪ ইঞ্চি",blouse:"—",care:"হালকা হাতে ধুতে হবে",size:"এস / এম / এল / এক্সএল",img:"https://assets.zatiqeasy.com/easy/uploads/67615/inventories/d9/40/1000049702-5753361863339392/1200w.webp",c1:"#4a6b2a",c2:"#8fb45e"},
+{id:12,name:"সুতি দুই-পিস সেট",cat:"Two-Piece",code:"TB-TW-012",price:1250,old:1450,fabric:"সুতি",quality:"ভালো মানের",work:"প্রিন্টেড",measure:"কামিজ লম্বা ৪৪ ইঞ্চি",blouse:"—",care:"হালকা হাতে ধুতে হবে",size:"এস / এম / এল / এক্সএল",img:"https://assets.zatiqeasy.com/easy/uploads/67615/inventories/d9/40/1000049702-5753361863339392/1200w.webp",c1:"#333333",c2:"#888888"},
 {id:13,name:"কো-অর্ড দুই-পিস সেট",cat:"Two-Piece",code:"TB-TW-013",price:1550,old:1850,fabric:"ক্রেপ",quality:"প্রিমিয়াম",work:"একরঙা, লেসসহ",measure:"কামিজ লম্বা ৪৫ ইঞ্চি",blouse:"—",care:"হালকা হাতে ধুতে হবে",size:"এস / এম / এল / এক্সএল",img:"https://pk.image1993.com/cdn/shop/files/IMPRSS-213693_7.jpg?v=1751309085&width=800",c1:"#31517d",c2:"#6d90bd"},
 {id:14,name:"প্রিন্টেড দুই-পিস সেট",cat:"Two-Piece",code:"TB-TW-014",price:1150,old:1350,fabric:"সুতি",quality:"ভালো মানের",work:"ফুলের প্রিন্ট",measure:"কামিজ লম্বা ৪৪ ইঞ্চি",blouse:"—",care:"হালকা হাতে ধুতে হবে",size:"এস / এম / এল / এক্সএল",img:"https://www.adaapret.com/cdn/shop/files/Woman_standing_in_studio_setting_4K_202609061505.jpg?v=1788764654&width=1445",c1:"#a03d63",c2:"#d97ba3"},
 {id:15,name:"কালো আবায়া বোরকা",cat:"Burqa",code:"TB-BR-015",price:1850,old:2200,fabric:"নিদা",quality:"প্রিমিয়াম",work:"হাতায় পাথরের কাজ",measure:"লম্বা ৫২ / ৫৪ / ৫৬",blouse:"—",care:"হালকা হাতে ধুতে হবে",size:"৫২ / ৫৪ / ৫৬",img:"https://media.zid.store/thumbs/1c80bcd3-d611-48f7-adb5-67ace7df3376/39b69f94-0289-45fd-8e57-7f89754b32f3-thumbnail-770x770-70.jpg",c1:"#1c1c22",c2:"#454552"},
@@ -1873,7 +1881,7 @@ stage.addEventListener("pointerup",endP);stage.addEventListener("pointercancel",
 window.addEventListener("resize",()=>{if(vRootEl.classList.contains("open")){measureViewer();applyT(true)}},{passive:true});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeViewer();closeSheet("detailSheet");closeSheet("cartSheet");closeSheet("accountSheet")}});
 render();applyFacebook();loadFacebookSetting();
-const GRADS=[["#0b5136","#2e8b6e"],["#93335f","#d16a9c"],["#31517d","#6d90bd"],["#8a4b2a","#d19a5b"],["#5b3a8e","#9a7bc8"],["#1c1c22","#454552"],["#b3541e","#e08a4c"]];
+const GRADS=[["#222222","#555555"],["#93335f","#d16a9c"],["#31517d","#6d90bd"],["#8a4b2a","#d19a5b"],["#5b3a8e","#9a7bc8"],["#1c1c22","#454552"],["#b3541e","#e08a4c"]];
 async function loadProducts(){
  try{
   const r=await fetch(SUPABASE_URL+"/rest/v1/products?select=*&order=id",
@@ -3271,7 +3279,7 @@ let deferredInstall=null;
 window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();deferredInstall=e;const b=$("installBtn");if(b)b.style.display="flex";});
 async function installApp(){if(!deferredInstall){toast("ব্রাউজারের মেনু থেকে 'হোম স্ক্রিনে যোগ করুন' চাপুন");return}
  deferredInstall.prompt();try{await deferredInstall.userChoice}catch(e){}deferredInstall=null;const b=$("installBtn");if(b)b.style.display="none";}
-if("serviceWorker" in navigator){window.addEventListener("load",function(){var reg=function(){navigator.serviceWorker.register("sw.js?v=9",{updateViaCache:"none"}).catch(function(){});};if(window.requestIdleCallback)requestIdleCallback(reg,{timeout:3000});else setTimeout(reg,800);});}
+if("serviceWorker" in navigator){window.addEventListener("load",function(){var reg=function(){navigator.serviceWorker.register("sw.js?v=10",{updateViaCache:"none"}).catch(function(){});};if(window.requestIdleCallback)requestIdleCallback(reg,{timeout:3000});else setTimeout(reg,800);});}
 applyWaChat();
 
 // premium-zoom: magnifier lens (desktop) + pinch / double-tap / press-hold (touch) on detail photo
@@ -4308,7 +4316,7 @@ body.dark .qm-head h3{color:#f3e5bb}
 body.dark .qm1-wrap{background:#111111;border-color:#222222}
 body.dark .qm1-table tr:nth-child(even){background:#111111}
 body.dark .qm1-table tr+tr th,body.dark .qm1-table tr+tr td{border-top-color:#222222}
-body.dark .qm1-table td{color:#e8f0e6}
+body.dark .qm1-table td{color:#f2f2f2}
 @media(max-width:480px){.qm1-table th,.qm1-table td{padding:7px 11px}.qm1-table{font-size:13px}}
 .m2-sec{font-family:Georgia,serif;color:#111111;font-size:20px;margin:24px 0 10px;padding-top:16px;border-top:1px solid #e7dcc0}
 #detailPanel #relatedGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
@@ -4321,7 +4329,7 @@ body.dark .qm1-table td{color:#e8f0e6}
 .m2-order{background:linear-gradient(120deg,#111111,#222222);color:#ffe9b8;border:1px solid rgba(212,175,55,.9);box-shadow:0 12px 26px rgba(0,0,0,.35)}
 .m2-sticky button:active{transform:scale(.98)}
 .m2-sticky button:disabled{opacity:.5;cursor:not-allowed}
-body.dark #detailPanel{background:#10231c}body.dark .m2-pad h2,body.dark .m2-label,body.dark .m2-sec,body.dark .m2-trust b{color:#f3e5bb}body.dark .m2-trust div{background:#111111;border-color:#222222}body.dark .m2-sticky{background:rgba(16,35,28,.97)}body.dark .m2-add{background:#111111;color:#f3e5bb}
+body.dark #detailPanel{background:#111111}body.dark .m2-pad h2,body.dark .m2-label,body.dark .m2-sec,body.dark .m2-trust b{color:#f3e5bb}body.dark .m2-trust div{background:#111111;border-color:#222222}body.dark .m2-sticky{background:rgba(17,17,17,.97)}body.dark .m2-add{background:#111111;color:#f3e5bb}
 </style>
 <script id="tbDetailModel2">
 /* detailModel2Live: real order/DB */
@@ -4444,7 +4452,7 @@ openDetail=function(id){m2Qty=1;m2Crop="front";_openDetailM2(id);
    Semantic error/stock-out red kept only where it means danger. */
 :root{--bg:#fffdf6;--soft:#f7f1df;--ink:#252525;--mut:#707070;--line:#e7dcc0;
 --gold:#c5a04a;--gold2:#d4af37;--green:#111111;--green2:#222222;--deep:#111111;
---green:#111111;--maroon:#111111;--rose:#222222;--blush:#e9f2e4;--ivory:#fffdf6;--card:#fff;
+--green:#111111;--maroon:#111111;--rose:#222222;--blush:#f5f5f5;--ivory:#fffdf6;--card:#fff;
 --shadow:0 4px 14px rgba(0,0,0,.10);--lift:0 10px 24px rgba(0,0,0,.16)}
 html[data-theme="dark"]{--bg:#111111;--soft:#111111;--ink:#f3e5bb;--mut:#f2f2f2;--line:#222222;
 --card:#111111;--blush:#111111;--maroon:#222222;--rose:#d4af37}
@@ -4459,14 +4467,14 @@ header .hnav button,header .hamburger,header .iconbtn,header .acctbtn,header .ca
 header .hamburger:hover,header .iconbtn:hover,header .acctbtn:hover,header .cartbtn:hover{background:rgba(212,175,55,.22)!important;color:#ffe9b8!important}
 .brand .logo-name,footer .logo-name,footer .flogo{color:#f3e5bb!important}
 .brand .logo-sub,footer .logo-sub{color:#d4af37!important}
-.brand .logo-anim img,footer img.flogo-img{background:#fffdf6!important;border-color:rgba(212,175,55,.85)!important}
+.brand .logo-anim img,footer img.flogo-img{background:#ffffff!important;border:none!important}
 header .cartbtn #cartCount,#cartCount{background:#d4af37!important;color:#111111!important}
 .menu-drawer{background:linear-gradient(180deg,#fffdf6,#f7f1df)!important}
 .menu-head{background:linear-gradient(120deg,#111111,#222222)!important;color:#f3e5bb!important;border-bottom:1px solid rgba(212,175,55,.9)!important}
 .menu-head span{color:#dcdcdc!important}
 .menu-list button{color:#111111!important}
-.menu-list button:hover,.menu-list button:active{background:#e9f2e4!important;color:#111111!important}
-.menu-list .mi{background:#e9f2e4!important;color:#111111!important;border:1px solid rgba(197,160,74,.5)}
+.menu-list button:hover,.menu-list button:active{background:#f5f5f5!important;color:#111111!important}
+.menu-list .mi{background:#f5f5f5!important;color:#111111!important;border:1px solid rgba(197,160,74,.5)}
 .menu-sep{background:linear-gradient(90deg,transparent,rgba(197,160,74,.7),transparent)!important}
 .menu-search input,.menu-tools select,.toolgroup select,.toolbar select,.search input,.topsearch select{
   background:#fff!important;color:#111111!important;border:1px solid rgba(197,160,74,.7)!important}
@@ -4519,7 +4527,7 @@ header .cartbtn #cartCount,#cartCount{background:#d4af37!important;color:#111111
 .tabs{border-bottom:1px solid #e7dcc0!important}
 .tabs button{color:#707070!important}
 .tabs button.on{color:#111111!important;border-color:#d4af37!important}
-.steps div{background:#e9f2e4!important;color:#111111!important;border:1px solid rgba(197,160,74,.55)}
+.steps div{background:#f5f5f5!important;color:#111111!important;border:1px solid rgba(197,160,74,.55)}
 .steps div.on{background:linear-gradient(120deg,#111111,#222222)!important;color:#ffe9b8!important;border-color:rgba(212,175,55,.9)!important}
 .payopt{border-color:#e7dcc0!important;background:#fff}
 .payopt.on{border-color:#c5a04a!important;background:#f7f1df!important}
@@ -4551,7 +4559,7 @@ form input:focus,form textarea:focus,form select:focus,.menu-search input:focus,
 .m2-code,.m2-total{color:#707070!important}
 .m2-price,.m2-total b{color:#111111!important}
 .m2-off{background:linear-gradient(120deg,#d4af37,#c5a04a)!important;color:#111111!important}
-.m2-stock{background:#e9f2e4!important;color:#111111!important;border-color:#f2f2f2!important}
+.m2-stock{background:#f5f5f5!important;color:#111111!important;border-color:#f2f2f2!important}
 .m2-thumb.on{border-color:#c5a04a!important}
 .m2-thumb em,.m2-zoomhint{background:rgba(0,0,0,.88)!important;color:#ffe9b8!important}
 .m2-stepper{border-color:rgba(197,160,74,.85)!important;background:#fff!important}
@@ -4632,9 +4640,9 @@ html[data-theme="dark"] #deliverySec .info-card li{color:#f2f2f2!important}
 html[data-theme="dark"] .cats button{color:#f3e5bb!important;background:transparent!important}
 html[data-theme="dark"] .cats button.on{background:linear-gradient(120deg,#222222,#111111)!important;color:#ffe9b8!important}
 html[data-theme="dark"] .m2-trust div{background:#111111!important;border-color:#222222!important}
-html[data-theme="dark"] .m2-sticky{background:rgba(16,35,28,.97)!important}
+html[data-theme="dark"] .m2-sticky{background:rgba(17,17,17,.97)!important}
 html[data-theme="dark"] .qm1-wrap{background:#111111!important;border-color:#222222!important}
-html[data-theme="dark"] .qm1-table td{color:#e8f0e6!important}
+html[data-theme="dark"] .qm1-table td{color:#f2f2f2!important}
 
 </style>
 
