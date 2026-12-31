@@ -4421,11 +4421,24 @@ fillAreaList();renderFlash();recordVisit();
 .m2-trust .ic{font-size:20px;line-height:1}
 .m2-trust b{display:block;color:#04382a;font-size:13px;margin:5px 0 2px}
 .m2-trust small{color:#6d7a6a;font-size:11.5px;line-height:1.35;display:block}
-/* quality 2-column cards */
-.m2-quality{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.m2-qcard{background:#fff;border:1px solid #e7dcc0;border-left:3px solid #c5a04a;border-radius:12px;padding:10px 12px}
-.m2-qcard small{display:block;color:#8a7f5f;font-size:11.5px;font-weight:700;letter-spacing:.04em}
-.m2-qcard b{color:#123528;font-size:14.5px}
+/* qualityTableLive: compact spec table */
+.qm-head{display:flex;align-items:center;gap:10px;margin:18px 0 8px}
+.qm-head h3{font-size:16px;font-weight:800;color:#04382a;letter-spacing:.01em;margin:0}
+.qm-head .qm-line{flex:1;height:1px;background:linear-gradient(90deg,#d4af37,rgba(212,175,55,0))}
+body.dark .qm-head h3{color:#f3e5bb}
+.qm1-wrap{border:1px solid #e7dcc0;border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 4px 14px rgba(4,56,42,.06)}
+.qm1-table{width:100%;border-collapse:collapse;font-size:13.5px}
+.qm1-table th,.qm1-table td{padding:8px 14px;text-align:left;vertical-align:top}
+.qm1-table tr+tr th,.qm1-table tr+tr td{border-top:1px solid #f0e7cf}
+.qm1-table tr:nth-child(even){background:#fdfaf1}
+.qm1-table th{width:34%;color:#8a7f5f;font-weight:700;font-size:12.5px;letter-spacing:.03em;white-space:nowrap}
+.qm1-table td{color:#123528;font-weight:700}
+.qm1-table td .qm1-dot{color:#c5a04a;margin-right:7px;font-size:10px;vertical-align:2px}
+body.dark .qm1-wrap{background:#17352a;border-color:#2c5546}
+body.dark .qm1-table tr:nth-child(even){background:#1b3d30}
+body.dark .qm1-table tr+tr th,body.dark .qm1-table tr+tr td{border-top-color:#2c5546}
+body.dark .qm1-table td{color:#e8f0e6}
+@media(max-width:480px){.qm1-table th,.qm1-table td{padding:7px 11px}.qm1-table{font-size:13px}}
 .m2-sec{font-family:Georgia,serif;color:#04382a;font-size:20px;margin:24px 0 10px;padding-top:16px;border-top:1px solid #e7dcc0}
 #detailPanel #relatedGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
 @media(min-width:640px){#detailPanel #relatedGrid{grid-template-columns:repeat(3,1fr)}}
@@ -4437,7 +4450,7 @@ fillAreaList();renderFlash();recordVisit();
 .m2-order{background:linear-gradient(120deg,#04382a,#0a6b4f);color:#ffe9b8;border:1px solid rgba(212,175,55,.9);box-shadow:0 12px 26px rgba(4,56,42,.35)}
 .m2-sticky button:active{transform:scale(.98)}
 .m2-sticky button:disabled{opacity:.5;cursor:not-allowed}
-body.dark #detailPanel{background:#10231c}body.dark .m2-pad h2,body.dark .m2-label,body.dark .m2-sec,body.dark .m2-trust b{color:#f3e5bb}body.dark .m2-qcard,body.dark .m2-trust div{background:#17352a;border-color:#2c5546}body.dark .m2-qcard b{color:#e8f0e6}body.dark .m2-sticky{background:rgba(16,35,28,.97)}body.dark .m2-add{background:#17352a;color:#f3e5bb}
+body.dark #detailPanel{background:#10231c}body.dark .m2-pad h2,body.dark .m2-label,body.dark .m2-sec,body.dark .m2-trust b{color:#f3e5bb}body.dark .m2-trust div{background:#17352a;border-color:#2c5546}body.dark .m2-sticky{background:rgba(16,35,28,.97)}body.dark .m2-add{background:#17352a;color:#f3e5bb}
 </style>
 <script id="tbDetailModel2">
 /* detailModel2Live: real order/DB */
@@ -4491,7 +4504,7 @@ function m2Template(p){
   if(p.cat==="Saree")qcards.push(["ব্লাউজ পিস",p.blouse]);
   qcards.push(["যত্ন",p.care],["ক্যাটাগরি",catLabel(p.cat)]);
   var quality=qcards.map(function(q){
-    return '<div class="m2-qcard"><small>'+esc(q[0])+"</small><b>"+esc(q[1]||"—")+"</b></div>";
+    return '<tr><th>'+esc(q[0])+'</th><td><span class="qm1-dot">◆</span>'+esc(q[1]||"—")+"</td></tr>";
   }).join("");
   var wished=(typeof tbWish!=="undefined"&&tbWish.indexOf(p.id)>=0)?" wished":"";
   return ''
@@ -4530,7 +4543,7 @@ function m2Template(p){
   +    '<div><span class="ic">🚚</span><b>সারা দেশে ডেলিভারি</b><small>ঢাকায় ১–২ দিন, বাইরে ২–৪ দিন</small></div>'
   +    '<div><span class="ic">↩️</span><b>সহজ রিটার্ন</b><small>সমস্যা থাকলে রিটার্ন আবেদন</small></div>'
   +  "</div>"
-  +  '<div class="m2-label">কাপড়ের কোয়ালিটি</div><div class="m2-quality">'+quality+"</div>"
+  +  '<div class="qm-head"><h3>কাপড়ের কোয়ালিটি</h3><span class="qm-line"></span></div><div class="qm1-wrap"><table class="qm1-table"><tbody>'+quality+"</tbody></table></div>"
   +  '<h3 class="m2-sec">ক্রেতার রিভিউ</h3><div id="reviewBox"><p class="empty">রিভিউ লোড হচ্ছে......</p></div>'
   +  '<form onsubmit="return submitReview(event)">'
   +    '<label>আপনার নাম</label><input id="rvName" placeholder="আপনার নাম">'
