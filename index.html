@@ -1456,6 +1456,27 @@ html[data-theme="dark"] #deliverySec .areacheck{background:linear-gradient(180de
 }
 @media(prefers-reduced-motion:reduce){#deliverySec .info-card{transition:none!important}}
 </style>
+<style id="servicesBottom">
+/* servicesBottom: trust/service cards moved to bottom above footer, SVG emerald/gold compact */
+.services{max-width:1060px;margin:26px auto 4px;padding:0 16px!important;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px!important;text-align:center;content-visibility:auto;contain-intrinsic-size:auto 150px}
+.services .sv{background:linear-gradient(180deg,#fffdf8,#fffaf0);border:1px solid rgba(212,175,55,.45);border-radius:18px;box-shadow:0 4px 16px rgba(4,56,42,.07);padding:18px 10px 15px!important;transition:border-color .3s ease,box-shadow .3s ease,transform .3s ease}
+@media(hover:hover) and (pointer:fine){.services .sv:hover{transform:translateY(-3px)!important;border-color:rgba(212,175,55,.8);box-shadow:0 14px 30px rgba(4,56,42,.14)}}
+.services .ic{width:48px;height:48px;margin:0 auto 10px!important;border-radius:50%;display:flex;align-items:center;justify-content:center;background:linear-gradient(145deg,#0a6b4f,#04382a);color:#ffe9b8;border:1px solid rgba(212,175,55,.65);box-shadow:0 6px 16px rgba(4,56,42,.28),inset 0 0 0 1px rgba(255,233,184,.18);font-size:0!important}
+.services .ic svg{width:24px;height:24px;display:block}
+.services h3{font-size:14.5px!important;font-weight:800;color:#04382a!important;letter-spacing:0!important;text-transform:none!important;margin:0!important;line-height:1.45}
+.services p{display:none!important}
+footer{margin-top:26px!important}
+html[data-theme="dark"] .services .sv{background:linear-gradient(180deg,#123128,#0d241c);border-color:rgba(212,175,55,.35)}
+html[data-theme="dark"] .services h3{color:#ffe9b8!important}
+@media(max-width:760px){
+ .services{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important;padding:0 12px!important;margin-top:20px;contain-intrinsic-size:auto 240px}
+ .services .sv{border-radius:15px;padding:14px 8px 12px!important}
+ .services .ic{width:42px;height:42px;margin-bottom:8px!important}
+ .services .ic svg{width:21px;height:21px}
+ .services h3{font-size:13.5px!important}
+}
+@media(prefers-reduced-motion:reduce){.services .sv{transition:none!important}.services .sv:hover{transform:none!important}}
+</style>
 </head>
 <body>
 <div class="announce"><div class="marquee"><span>✦ সারা বাংলাদেশে ক্যাশ অন ডেলিভারি</span><span>✦ হোম ডেলিভারি</span><span>✦ নতুন কালেকশন এসেছে</span><span>✦ প্রিমিয়াম কোয়ালিটি, সৎ দাম</span><span>✦ সারা বাংলাদেশে ক্যাশ অন ডেলিভারি</span><span>✦ হোম ডেলিভারি</span><span>✦ নতুন কালেকশন এসেছে</span><span>✦ প্রিমিয়াম কোয়ালিটি, সৎ দাম</span></div></div>
@@ -1608,12 +1629,6 @@ html[data-theme="dark"] #deliverySec .areacheck{background:linear-gradient(180de
 </section>
 
 
-<section class="services reveal"><h2 class="visually-hidden">আমাদের সেবা</h2>
-  <div class="sv"><div class="ic">৳</div><h3>ক্যাশ অন ডেলিভারি</h3><p>পণ্য হাতে পেয়ে টাকা দিন, অগ্রিম লাগবে না।</p></div>
-  <div class="sv"><div class="ic">⌂</div><h3>হোম ডেলিভারি</h3><p>ঢাকায় ৳৬০, বাইরে ৳১২০ — সারা দেশে পৌঁছে দেওয়া হয়।</p></div>
-  <div class="sv"><div class="ic">✆</div><h3>বিকাশ ও নগদ</h3><p>সেন্ড মানি করেও পেমেন্ট করা যাবে। নম্বর শীঘ্রই আসছে।</p></div>
-  <div class="sv"><div class="ic">✓</div><h3>সহজ অর্ডার</h3><p>কয়েক মিনিটে অর্ডার করুন, ফোনে নিশ্চিত করি।</p></div>
-</section>
 
 
 <section class="info-sec reveal" id="deliverySec">
@@ -1652,6 +1667,13 @@ html[data-theme="dark"] #deliverySec .areacheck{background:linear-gradient(180de
     <p>সর্বশেষ শাড়ি, থ্রি-পিস, দুই-পিস ও বোরকার কালেকশন সবার আগে দেখতে হোয়াটসঅ্যাপে মেসেজ করুন। আমাদের হোয়াটসঅ্যাপ নম্বর শীঘ্রই আসছে — ততদিন অনলাইনে অর্ডার করুন, আমরা ফোন করে নিশ্চিত করবো।</p>
     <button class="btn-gold" onclick="waCart()">💬 হোয়াটসঅ্যাপ করুন</button>
   </div>
+</section>
+
+<section class="services reveal" id="servicesSec" aria-label="আমাদের সেবা"><h2 class="visually-hidden">আমাদের সেবা</h2>
+  <div class="sv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2.5" y="6" width="19" height="12" rx="2.5"/><circle cx="12" cy="12" r="2.8"/><path d="M5.8 9.2h.01M18.2 14.8h.01" stroke-width="2.6"/></svg></div><h3>ক্যাশ অন ডেলিভারি</h3><p>পণ্য হাতে পেয়ে টাকা দিন, অগ্রিম লাগবে না।</p></div>
+  <div class="sv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 11.2 12 4l8 7.2"/><path d="M6.2 9.6V20h11.6V9.6"/><path d="M9.8 20v-5h4.4v5"/></svg></div><h3>হোম ডেলিভারি</h3><p>ঢাকায় ৳৬০, বাইরে ৳১২০ — সারা দেশে পৌঁছে দেওয়া হয়।</p></div>
+  <div class="sv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M13.2 6.2 10.4 11h2.3l-1.1 4.3 3.4-5.1h-2.4l.6-4Z"/></svg></div><h3>বিকাশ ও নগদ</h3><p>সেন্ড মানি করেও পেমেন্ট করা যাবে। নম্বর শীঘ্রই আসছে।</p></div>
+  <div class="sv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5.5 8h13l-1.1 12.2a1.8 1.8 0 0 1-1.8 1.6H8.4a1.8 1.8 0 0 1-1.8-1.6L5.5 8Z"/><path d="M9 10.5V6.8a3 3 0 0 1 6 0v3.7"/><path d="m9.6 15 1.8 1.8 3.2-3.4"/></svg></div><h3>সহজ অর্ডার</h3><p>কয়েক মিনিটে অর্ডার করুন, ফোনে নিশ্চিত করি।</p></div>
 </section>
 
 <footer>
