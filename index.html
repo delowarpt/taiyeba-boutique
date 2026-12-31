@@ -3299,7 +3299,7 @@ let deferredInstall=null;
 window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();deferredInstall=e;const b=$("installBtn");if(b)b.style.display="flex";});
 async function installApp(){if(!deferredInstall){toast("ব্রাউজারের মেনু থেকে 'হোম স্ক্রিনে যোগ করুন' চাপুন");return}
  deferredInstall.prompt();try{await deferredInstall.userChoice}catch(e){}deferredInstall=null;const b=$("installBtn");if(b)b.style.display="none";}
-if("serviceWorker" in navigator){window.addEventListener("load",function(){var reg=function(){navigator.serviceWorker.register("sw.js?v=15",{updateViaCache:"none"}).catch(function(){});};if(window.requestIdleCallback)requestIdleCallback(reg,{timeout:3000});else setTimeout(reg,800);});}
+if("serviceWorker" in navigator){window.addEventListener("load",function(){var reg=function(){navigator.serviceWorker.register("sw.js?v=16",{updateViaCache:"none"}).catch(function(){});};if(window.requestIdleCallback)requestIdleCallback(reg,{timeout:3000});else setTimeout(reg,800);});}
 applyWaChat();
 
 // premium-zoom: magnifier lens (desktop) + pinch / double-tap / press-hold (touch) on detail photo
@@ -3785,7 +3785,7 @@ function checkDeliveryArea(silent){fillAreaList();const v=$("areaInput")?$("area
  coArea=r.charge;co.areaName=v.trim();
  if(out)out.innerHTML='<div class="area-big"><div class="area-big-top"><span>✓ '+esc(v.trim())+'</span><small>'+(r.inside?"ঢাকার ভিতরে":"ঢাকার বাইরে")+'</small></div><div class="area-big-grid"><div><small>ডেলিভারি চার্জ</small><b>'+money(r.charge)+'</b></div><div><small>পৌঁছাতে সময়</small><b>'+(r.inside?"১–২ দিন":"২–৪ দিন")+'</b></div></div><p>ক্যাশ অন ডেলিভারি — পণ্য হাতে পেয়ে টাকা দিন।</p></div>';
  if(!silent)toast("ডেলিভারি চার্জ "+money(r.charge)+" বসানো হয়েছে ✓");return r}
-function showAreaSuggest(){const inp=$("areaInput"),box=$("areaSuggest");if(!inp||!box)return;const q=inp.value.trim().toLowerCase();const all=DHAKA_AREAS.concat(OUTSIDE_AREAS);const seen={};let list=all.filter(a=>{const k=a.toLowerCase();if(seen[k])return false;seen[k]=1;return !q||k.includes(q)}).slice(0,8);if(!list.length){box.innerHTML='<div class="area-sug-empty">এই নামে এলাকা পাওয়া যায়নি — তবু যাচাই করুন চাপুন</div>';box.classList.add("open");return}box.innerHTML=list.map(a=>{const r=deliveryForArea(a);return '<button type="button" class="area-sug" onclick="pickAreaSuggest(\''+esc(a).replace(/'/g,"\\'")+'\')"><span>'+esc(a)+'</span><small>'+(r.inside?"ঢাকার ভিতরে":"ঢাকার বাইরে")+' · '+money(r.charge)+'</small></button>'}).join("");box.classList.add("open")}
+function showAreaSuggest(){const inp=$("areaInput"),box=$("areaSuggest");if(!inp||!box)return;const q=inp.value.trim().toLowerCase();const all=DHAKA_AREAS.concat(OUTSIDE_AREAS);const seen={};let list=all.filter(a=>{const k=a.toLowerCase();if(seen[k])return false;seen[k]=1;return !q||k.includes(q)});list.sort((a,b)=>{const ka=a.toLowerCase(),kb=b.toLowerCase();const sa=ka.startsWith(q)?0:1,sb=kb.startsWith(q)?0:1;return sa-sb||ka.localeCompare(kb)});list=list.slice(0,8);if(!list.length){box.innerHTML='<div class="area-sug-empty">এই নামে এলাকা পাওয়া যায়নি — তবু যাচাই করুন চাপুন</div>';box.classList.add("open");return}box.innerHTML=list.map(a=>{const r=deliveryForArea(a);const label=/^[a-z ]+$/.test(a)?a.replace(/\b\w/g,c=>c.toUpperCase()):a;return '<button type="button" class="area-sug" onclick="pickAreaSuggest(\''+esc(a).replace(/'/g,"\\'")+'\')"><span>'+esc(label)+'</span><small>'+(r.inside?"ঢাকার ভিতরে":"ঢাকার বাইরে")+' · '+money(r.charge)+'</small></button>'}).join("");box.classList.add("open")}
 function pickAreaSuggest(a){const inp=$("areaInput");if(inp)inp.value=a;hideAreaSuggest();checkDeliveryArea()}
 function hideAreaSuggest(){const box=$("areaSuggest");if(box)box.classList.remove("open")}
 document.addEventListener("click",function(e){if(!e.target.closest||!e.target.closest(".area-search"))hideAreaSuggest()});
@@ -5091,5 +5091,15 @@ html[data-theme="dark"] #areaSuggest .area-sug{background:#161616!important;colo
 @media(max-width:640px){#deliverySec .area-search{width:100%}#deliverySec .area-search #areaInput{font-size:19px!important}#areaSuggest .area-sug{padding:16px!important;font-size:18px!important}}
 </style>
 <!-- areaSuggestBigLive -->
+<style id="tbAreaSuggestCenter">
+#deliverySec .area-search #areaInput{font-size:16px!important;text-align:center!important}
+#areaSuggest{left:50%!important;right:auto!important;width:min(520px,100%)!important;transform:translateX(-50%)!important;border:1px solid #ddd!important;border-radius:14px!important;box-shadow:0 14px 34px rgba(0,0,0,.16)!important;max-height:320px!important}
+#areaSuggest.open{animation:none!important}
+html body #deliverySec #areaSuggest button.area-sug{justify-content:center!important;text-align:center!important;padding:11px 14px!important;font-size:15px!important;font-weight:700!important;gap:10px!important}
+#areaSuggest .area-sug small{font-size:12.5px!important}
+.area-sug-empty{text-align:center!important;font-size:14px!important;padding:12px!important}
+@media(max-width:640px){#deliverySec .area-search #areaInput{font-size:16px!important}#areaSuggest{width:100%!important}html body #deliverySec #areaSuggest button.area-sug{padding:11px 12px!important;font-size:15px!important}}
+</style>
+<!-- areaSuggestCenterLive -->
 </body>
 </html>
