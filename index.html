@@ -1139,6 +1139,217 @@ html[data-theme="dark"] .cats button.on{background:linear-gradient(120deg,#0a6b4
 #faqBtn:focus-visible,#waChat:focus-visible,#installBtn:focus-visible,#backTop:focus-visible{outline:2px solid #d4af37;outline-offset:2px}
 @media(max-width:640px){#faqBtn svg,#waChat svg,#installBtn svg,#backTop svg{width:19px;height:19px}}
 </style>
+<style id="hoverBarLive">
+/* hoverbar: small symbols only, hidden until hover/tap, smooth staggered slide */
+.card .ph{position:relative}
+.hoverbar{position:absolute;top:12px;right:10px;z-index:5;display:flex;flex-direction:column;gap:8px}
+.hoverbar button{width:40px;height:40px;border-radius:50%;border:1px solid rgba(212,175,55,.55);background:rgba(255,255,255,.96);color:#064e3b;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 8px 20px rgba(4,56,42,.20);position:relative;opacity:0;transform:translateX(26px) scale(.85);transition:opacity .34s cubic-bezier(.22,1,.36,1),transform .34s cubic-bezier(.22,1,.36,1),background .22s,color .22s;pointer-events:none}
+.hoverbar button svg{width:19px;height:19px;pointer-events:none}
+.hoverbar button::after{content:attr(data-tip);position:absolute;right:calc(100% + 9px);top:50%;transform:translate(6px,-50%);background:#04382a;color:#ffe9b8;font-size:11.5px;font-weight:700;padding:5px 9px;border-radius:999px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .22s,transform .22s}
+.hoverbar button:hover{background:#064e3b;color:#ffe9b8}
+.hoverbar button:hover::after{opacity:1;transform:translate(0,-50%)}
+.hoverbar button.wished{background:#c21847;border-color:#c21847;color:#fff}
+.hoverbar button.wished svg{fill:#fff}
+.hoverbar button:active{transform:scale(.92)!important}
+@media(hover:hover) and (pointer:fine){
+ .card:hover .hoverbar button,.card:focus-within .hoverbar button{opacity:1;transform:translateX(0) scale(1);pointer-events:auto}
+ .card:hover .hoverbar button:nth-child(1){transition-delay:.02s}
+ .card:hover .hoverbar button:nth-child(2){transition-delay:.09s}
+ .card:hover .hoverbar button:nth-child(3){transition-delay:.16s}
+}
+@media(hover:none){
+ .hoverbar{top:8px;right:8px;gap:6px}
+ .hoverbar button{width:34px;height:34px;opacity:.92;transform:none;pointer-events:auto;background:rgba(255,255,255,.88)}
+ .hoverbar button svg{width:16px;height:16px}
+ .hoverbar button::after{display:none}
+}
+@media(prefers-reduced-motion:reduce){.hoverbar button{transition:none}}
+</style>
+<style id="hoverBarPremium">
+/* extra premium: gold glow, shine sweep, heart pop, image zoom */
+.card .ph img{transition:transform .9s cubic-bezier(.22,1,.36,1)!important}
+@media(hover:hover) and (pointer:fine){.card:hover .ph img{transform:scale(1.08)}}
+.hoverbar button{overflow:visible}
+.hoverbar button::before{content:"";position:absolute;inset:0;border-radius:50%;background:linear-gradient(115deg,transparent 30%,rgba(255,233,184,.85) 50%,transparent 70%);transform:translateX(-120%);transition:transform .55s cubic-bezier(.22,1,.36,1);pointer-events:none}
+.hoverbar button:hover::before{transform:translateX(120%)}
+.hoverbar button:hover{box-shadow:0 10px 26px rgba(4,56,42,.28),0 0 0 3px rgba(212,175,55,.35),0 0 22px rgba(212,175,55,.55)}
+.hoverbar button.wished{box-shadow:0 10px 26px rgba(194,24,71,.35),0 0 20px rgba(194,24,71,.45)}
+@keyframes hbPop{0%{transform:scale(1)}35%{transform:scale(1.35) rotate(-8deg)}65%{transform:scale(.9)}100%{transform:scale(1)}}
+.hoverbar button.pop svg{animation:hbPop .45s cubic-bezier(.22,1,.36,1)}
+@keyframes hbRing{0%{box-shadow:0 0 0 0 rgba(194,24,71,.5)}100%{box-shadow:0 0 0 16px rgba(194,24,71,0)}}
+.hoverbar button.pop{animation:hbRing .5s ease-out}
+</style>
+
+<style id="hoverbarClearSmooth">
+/* clearer, bigger, smoother hover bar */
+.hoverbar{top:14px;right:12px;gap:10px}
+.hoverbar button{width:48px;height:48px;border:2px solid #d4af37;background:#ffffff;color:#04382a;box-shadow:0 12px 28px rgba(4,56,42,.34),0 2px 8px rgba(0,0,0,.18);opacity:0;transform:translate3d(34px,0,0) scale(.82);transition:opacity .5s cubic-bezier(.16,1,.3,1),transform .55s cubic-bezier(.16,1,.3,1),background .25s ease,color .25s ease,box-shadow .25s ease;will-change:transform,opacity;backface-visibility:hidden}
+.hoverbar button svg{width:24px;height:24px;stroke-width:2.4}
+.hoverbar button::after{font-size:13px;padding:7px 12px;background:#04382a;color:#fff3c4;border:1px solid rgba(212,175,55,.7);box-shadow:0 8px 20px rgba(4,56,42,.3);transition:opacity .3s cubic-bezier(.16,1,.3,1),transform .35s cubic-bezier(.16,1,.3,1)}
+.hoverbar button:hover{background:#064e3b;color:#ffe9b8;box-shadow:0 16px 34px rgba(4,56,42,.4),0 0 0 4px rgba(212,175,55,.4),0 0 28px rgba(212,175,55,.65)}
+@media(hover:hover){
+ .card:hover .hoverbar button,.card:focus-within .hoverbar button{opacity:1;transform:translate3d(0,0,0) scale(1)}
+ .card:hover .hoverbar button:nth-child(1){transition-delay:.03s}
+ .card:hover .hoverbar button:nth-child(2){transition-delay:.11s}
+ .card:hover .hoverbar button:nth-child(3){transition-delay:.19s}
+ .card .ph img,.card img{transition:transform .8s cubic-bezier(.16,1,.3,1)!important;will-change:transform}
+}
+@media(hover:none){
+ .hoverbar{top:10px;right:10px;gap:8px}
+ .hoverbar button{width:42px;height:42px;opacity:.97;transform:none;background:#ffffff}
+ .hoverbar button svg{width:21px;height:21px}
+}
+@media(prefers-reduced-motion:reduce){.hoverbar button{transition:none}}
+</style>
+<style id="hoverbarHiddenUntilHover">
+/* Icons stay completely hidden until desktop hover/focus or a first tap on touch devices. */
+.hoverbar{visibility:hidden;pointer-events:none}
+.hoverbar button{
+  --hb-delay:0s;
+  --hb-visibility-delay:.55s;
+  opacity:0!important;
+  visibility:hidden;
+  transform:translate3d(58px,0,0) scale(.82)!important;
+  pointer-events:none!important;
+  transition:
+    opacity .45s cubic-bezier(.16,1,.3,1) var(--hb-delay),
+    transform .55s cubic-bezier(.16,1,.3,1) var(--hb-delay),
+    visibility 0s linear var(--hb-visibility-delay),
+    background .25s ease,
+    color .25s ease,
+    box-shadow .25s ease!important;
+}
+.hoverbar button::after{opacity:0!important}
+.card:focus-within .hoverbar,
+.card.hb-open .hoverbar{visibility:visible}
+.card:focus-within .hoverbar button,
+.card.hb-open .hoverbar button{
+  --hb-visibility-delay:0s;
+  opacity:1!important;
+  visibility:visible;
+  transform:translate3d(0,0,0) scale(1)!important;
+  pointer-events:auto!important;
+}
+.card:focus-within .hoverbar button:nth-child(1),
+.card.hb-open .hoverbar button:nth-child(1){--hb-delay:.03s}
+.card:focus-within .hoverbar button:nth-child(2),
+.card.hb-open .hoverbar button:nth-child(2){--hb-delay:.11s}
+.card:focus-within .hoverbar button:nth-child(3),
+.card.hb-open .hoverbar button:nth-child(3){--hb-delay:.19s}
+@media(hover:hover) and (pointer:fine){
+  .card:hover .hoverbar{visibility:visible}
+  .card:hover .hoverbar button{
+    --hb-visibility-delay:0s;
+    opacity:1!important;
+    visibility:visible;
+    transform:translate3d(0,0,0) scale(1)!important;
+    pointer-events:auto!important;
+  }
+  .card:hover .hoverbar button:nth-child(1){--hb-delay:.03s}
+  .card:hover .hoverbar button:nth-child(2){--hb-delay:.11s}
+  .card:hover .hoverbar button:nth-child(3){--hb-delay:.19s}
+  .hoverbar button:hover::after{opacity:1!important}
+}
+@media(hover:none),(pointer:coarse){
+  .hoverbar{top:10px;right:10px;gap:8px}
+  .hoverbar button{width:42px;height:42px;background:#ffffff}
+  .hoverbar button svg{width:21px;height:21px}
+  .hoverbar button::after{display:none!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .hoverbar button{--hb-delay:0s;--hb-visibility-delay:0s;transition:none!important}
+}
+</style>
+<style id="hoverbarSymbolsOnly">
+/* MensWorld-style: small bare symbols only — no circle, border, background or shadow box. */
+.hoverbar{top:10px;right:8px;gap:2px}
+.hoverbar button{
+  width:30px!important;height:30px!important;
+  border:none!important;border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  color:#ffffff;
+  padding:0;
+}
+.hoverbar button svg{
+  width:18px;height:18px;stroke-width:2;
+  filter:drop-shadow(0 1px 3px rgba(0,0,0,.65)) drop-shadow(0 0 6px rgba(0,0,0,.35));
+  transition:transform .3s cubic-bezier(.16,1,.3,1),color .25s ease;
+}
+.hoverbar button::before,.hoverbar button::after{display:none!important;content:none!important}
+.hoverbar button:hover{background:transparent!important;box-shadow:none!important;color:#ffd873}
+.hoverbar button:hover svg{transform:scale(1.18)}
+.hoverbar button.wished{background:transparent!important;color:#ff4d6d}
+.hoverbar button.wished svg{fill:#ff4d6d}
+.hoverbar button.pop{animation:none!important}
+@media(hover:none),(pointer:coarse){
+  .hoverbar{top:8px;right:6px;gap:2px}
+  .hoverbar button{width:32px!important;height:32px!important;background:transparent!important}
+  .hoverbar button svg{width:19px;height:19px}
+}
+</style>
+<style id="hoverbarPremiumSmoothFinal">
+/* Final polish: bare small symbols, silky staggered slide, soft right veil (no box/border/circle). */
+.card .ph::after{
+  content:"";position:absolute;top:0;right:0;bottom:0;width:72px;z-index:3;pointer-events:none;
+  background:linear-gradient(to left,rgba(3,38,28,.42),rgba(3,38,28,.16) 55%,transparent);
+  opacity:0;transition:opacity .55s cubic-bezier(.22,1,.36,1);
+}
+.card:focus-within .ph::after,.card.hb-open .ph::after{opacity:1}
+@media(hover:hover) and (pointer:fine){.card:hover .ph::after{opacity:1}}
+.hoverbar{top:42%;right:9px;gap:6px;z-index:6;transform:translateY(-50%)}
+.hoverbar button{
+  width:32px!important;height:32px!important;
+  border:none!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;
+  color:#fff;cursor:pointer;-webkit-tap-highlight-color:transparent;
+  transform:translate3d(20px,0,0) scale(.86)!important;
+  transition:
+    opacity .5s cubic-bezier(.22,1,.36,1) var(--hb-delay),
+    transform .65s cubic-bezier(.22,1,.36,1) var(--hb-delay),
+    visibility 0s linear var(--hb-visibility-delay),
+    color .25s ease!important;
+}
+/* leaving: cascade out bottom-first */
+.hoverbar button:nth-child(1){--hb-delay:.10s}
+.hoverbar button:nth-child(2){--hb-delay:.05s}
+.hoverbar button:nth-child(3){--hb-delay:0s}
+.hoverbar button svg{
+  width:20px;height:20px;stroke-width:2.1;
+  filter:drop-shadow(0 1px 2px rgba(0,0,0,.55)) drop-shadow(0 2px 8px rgba(0,0,0,.35));
+  transition:transform .35s cubic-bezier(.22,1,.36,1),filter .3s ease;
+}
+.hoverbar button::before,.hoverbar button::after{display:none!important;content:none!important}
+/* entering: cascade in top-first, silky */
+.card:focus-within .hoverbar button,.card.hb-open .hoverbar button{transform:translate3d(0,0,0) scale(1)!important}
+.card:focus-within .hoverbar button:nth-child(1),.card.hb-open .hoverbar button:nth-child(1){--hb-delay:.02s}
+.card:focus-within .hoverbar button:nth-child(2),.card.hb-open .hoverbar button:nth-child(2){--hb-delay:.09s}
+.card:focus-within .hoverbar button:nth-child(3),.card.hb-open .hoverbar button:nth-child(3){--hb-delay:.16s}
+@media(hover:hover) and (pointer:fine){
+  .card:hover .hoverbar button{transform:translate3d(0,0,0) scale(1)!important}
+  .card:hover .hoverbar button:nth-child(1){--hb-delay:.02s}
+  .card:hover .hoverbar button:nth-child(2){--hb-delay:.09s}
+  .card:hover .hoverbar button:nth-child(3){--hb-delay:.16s}
+  .card .ph img{transition:transform 1s cubic-bezier(.22,1,.36,1)!important}
+  .card:hover .ph img{transform:scale(1.06)}
+}
+.hoverbar button:hover,.hoverbar button:focus-visible{color:#ffd873;background:transparent!important;box-shadow:none!important;outline:none}
+.hoverbar button:hover svg,.hoverbar button:focus-visible svg{
+  transform:scale(1.24) translateX(-1px);
+  filter:drop-shadow(0 1px 2px rgba(0,0,0,.5)) drop-shadow(0 0 9px rgba(255,216,115,.85));
+}
+.hoverbar button:active svg{transform:scale(.9)}
+.hoverbar button.wished{color:#ff5c7a;background:transparent!important}
+.hoverbar button.wished svg{fill:#ff5c7a;filter:drop-shadow(0 1px 2px rgba(0,0,0,.5)) drop-shadow(0 0 8px rgba(255,92,122,.8))}
+.hoverbar button.pop svg{animation:hbPop .45s cubic-bezier(.22,1,.36,1)}
+@media(hover:none),(pointer:coarse){
+  .hoverbar{top:42%;right:7px;gap:6px;transform:translateY(-50%)}
+  .hoverbar button{width:36px!important;height:36px!important;background:transparent!important}
+  .hoverbar button svg{width:21px;height:21px}
+}
+@media(prefers-reduced-motion:reduce){
+  .hoverbar button,.hoverbar button svg,.card .ph::after,.card .ph img{transition:none!important;animation:none!important}
+}
+</style>
 </head>
 <body>
 <div class="announce"><div class="marquee"><span>✦ সারা বাংলাদেশে ক্যাশ অন ডেলিভারি</span><span>✦ হোম ডেলিভারি</span><span>✦ নতুন কালেকশন এসেছে</span><span>✦ প্রিমিয়াম কোয়ালিটি, সৎ দাম</span><span>✦ সারা বাংলাদেশে ক্যাশ অন ডেলিভারি</span><span>✦ হোম ডেলিভারি</span><span>✦ নতুন কালেকশন এসেছে</span><span>✦ প্রিমিয়াম কোয়ালিটি, সৎ দাম</span></div></div>
@@ -1451,8 +1662,14 @@ let _catsSig="";function cats(){const names=["All","Saree","Three-Piece","Two-Pi
  $("cats").innerHTML=names.map(n=>{const c=n==="All"?P.length:P.filter(p=>p.cat===n).length;
  return `<button class="${cat===n?'on':''}" onclick="cat='${n}';render()">${catLabel(n)} (${bnNum(c)})</button>`}).join("")}
 function imgW(u,w){if(!u||typeof u!=="string")return u;if(u.includes("/cdn/shop/")||u.includes("cdn.shopify.com"))return u+(u.includes("?")?"&":"?")+"width="+w;return u}
+/* hoverbar: wishlist / share / quick view */
+let tbWish=[];try{tbWish=JSON.parse(localStorage.getItem("tb_wishlist")||"[]")}catch(e){tbWish=[]}
+function tbWishSave(){try{localStorage.setItem("tb_wishlist",JSON.stringify(tbWish))}catch(e){}}
+function toggleWish(id,btn){const i=tbWish.indexOf(id);if(i>=0){tbWish.splice(i,1);if(btn)btn.classList.remove("wished");toast("পছন্দ থেকে সরানো হয়েছে")}else{tbWish.push(id);if(btn){btn.classList.add("wished");btn.classList.remove("pop");void btn.offsetWidth;btn.classList.add("pop")}toast("পছন্দের তালিকায় যোগ হয়েছে ♥")}tbWishSave()}
+async function shareProduct(id){const p=P.find(x=>x.id===id);if(!p)return;const url=location.href.split("#")[0];const text=p.name+" — "+money(p.price)+" ("+p.code+")\nতাইয়েবা বুটিক";try{if(navigator.share){await navigator.share({title:"তাইয়েবা বুটিক",text:text,url:url});return}}catch(e){if(e&&e.name==="AbortError")return}try{await navigator.clipboard.writeText(text+"\n"+url);toast("লিংক কপি হয়েছে ✓")}catch(e){toast(text)}}
+function hoverBar(p){const w=tbWish.includes(p.id)?" wished":"";return `<div class="hoverbar" aria-label="পণ্যের অপশন"><button type="button" class="hb-wish${w}" data-tip="পছন্দ" aria-label="পছন্দের তালিকায় রাখুন" onclick="event.stopPropagation();toggleWish(${p.id},this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.7C6.4 17 3 13.6 3 9.9 3 7.2 5 5 7.6 5c1.7 0 3.3.9 4.4 2.4C13.1 5.9 14.7 5 16.4 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7.1-9 10.8Z"/></svg></button><button type="button" data-tip="শেয়ার" aria-label="শেয়ার করুন" onclick="event.stopPropagation();shareProduct(${p.id})"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="12" r="2.6"/><circle cx="17.5" cy="5.5" r="2.6"/><circle cx="17.5" cy="18.5" r="2.6"/><path d="m8.3 10.8 6.9-4M8.3 13.2l6.9 4"/></svg></button><button type="button" data-tip="দ্রুত দেখুন" aria-label="দ্রুত দেখুন" onclick="event.stopPropagation();openDetail(${p.id})"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></svg></button></div>`}
 function card(p,idx){const out=p.stock!==undefined&&p.stock!==null&&+p.stock<=0;return `<article class="card reveal" onclick="openDetail(${p.id})">
- <div class="ph" style="background:linear-gradient(150deg,${p.c1},${p.c2});${out?'filter:grayscale(1);opacity:.75':''}">${p.sample===false?'':'<span class="badge">নমুনা</span>'}<span class="cod">${out?'স্টকে নাই':'ক্যাশ অন ডেলিভারি'}</span><span class="ph-letter" aria-hidden="true">${p.name[0]}</span>${p.img?`<img decoding="async" src="${imgW(p.img,600)}" srcset="${imgW(p.img,300)} 300w, ${imgW(p.img,600)} 600w" alt="${esc(p.name)}" loading="${idx<4?'eager':'lazy'}"${idx<4?' fetchpriority="high"':''} width="600" height="800" sizes="(max-width:640px) 50vw, 300px" referrerpolicy="no-referrer" onerror="this.remove()">`:p.name[0]}</div>
+ <div class="ph" style="background:linear-gradient(150deg,${p.c1},${p.c2});${out?'filter:grayscale(1);opacity:.75':''}">${p.sample===false?'':'<span class="badge">নমুনা</span>'}<span class="cod">${out?'স্টকে নাই':'ক্যাশ অন ডেলিভারি'}</span><span class="ph-letter" aria-hidden="true">${p.name[0]}</span>${p.img?`<img decoding="async" src="${imgW(p.img,600)}" srcset="${imgW(p.img,300)} 300w, ${imgW(p.img,600)} 600w" alt="${esc(p.name)}" loading="${idx<4?'eager':'lazy'}"${idx<4?' fetchpriority="high"':''} width="600" height="800" sizes="(max-width:640px) 50vw, 300px" referrerpolicy="no-referrer" onerror="this.remove()">`:p.name[0]}${hoverBar(p)}</div>
  <div class="info"><h3>${p.name}</h3><div class="fabric">${catLabel(p.cat)} · কাপড়: ${p.fabric} · ${p.quality}</div>
  <span class="price">${money(p.price)}</span>${p.old?`<span class="old">${money(p.old)}</span>`:""}${p.stock!==undefined&&p.stock!==null&&+p.stock<=0?'<div style="color:#b3261e;font-weight:700;font-size:13px">স্টকে নাই</div>':""}
  <div class="code">${p.code}</div><div class="colordots" aria-hidden="true"><i style="background:${p.c1}"></i><i style="background:${p.c2}"></i><i style="background:#28418c"></i></div><button class="comparebtn" data-compare-id="${p.id}" onclick="event.stopPropagation();toggleCompare(${p.id})">⚖️ তুলনা করুন</button>${out?'':`<button class="quickadd" onclick="event.stopPropagation();quickAdd(${p.id})" aria-label="ব্যাগে যোগ করুন" title="ব্যাগে যোগ করুন"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 8h14l-1.2 12.2a1.8 1.8 0 0 1-1.8 1.6H8a1.8 1.8 0 0 1-1.8-1.6L5 8Z"/><path d="M8.5 10V6.5a3.5 3.5 0 0 1 7 0V10"/></svg><span>ADD TO BAG</span></button>`}</div></article>`}
@@ -3790,5 +4007,63 @@ fillAreaList();renderFlash();recordVisit();
 </script>
 
 
+<script id="hoverbarTouchReveal">
+(function(){
+  function isTouchLike(){
+    return !!(window.matchMedia && window.matchMedia("(hover: none), (pointer: coarse)").matches);
+  }
+  function makeCardsFocusable(root){
+    (root || document).querySelectorAll(".card:not([tabindex])").forEach(function(card){
+      card.setAttribute("tabindex","0");
+    });
+  }
+  function closeHoverBars(except){
+    document.querySelectorAll(".card.hb-open").forEach(function(card){
+      if(card !== except){
+        card.classList.remove("hb-open");
+        if(card.contains(document.activeElement)) document.activeElement.blur();
+      }
+    });
+  }
+
+  makeCardsFocusable(document);
+  if(window.MutationObserver){
+    new MutationObserver(function(){ makeCardsFocusable(document); })
+      .observe(document.body,{childList:true,subtree:true});
+  }
+
+  /* Touch: first tap on a card only slides the icons in; a second tap opens the product. */
+  document.addEventListener("click",function(event){
+    var target = event.target;
+    var card = target && target.closest ? target.closest(".card") : null;
+    if(!card){
+      closeHoverBars(null);
+      return;
+    }
+    if(!isTouchLike()) return;
+    if(target.closest("button,a,input,select,textarea")) return;
+    if(!card.classList.contains("hb-open")){
+      event.preventDefault();
+      event.stopPropagation();
+      closeHoverBars(card);
+      card.classList.add("hb-open");
+    }
+  },true);
+
+  document.addEventListener("keydown",function(event){
+    if(event.key === "Escape"){
+      closeHoverBars(null);
+      if(document.activeElement && document.activeElement.closest &&
+         document.activeElement.closest(".card")) document.activeElement.blur();
+      return;
+    }
+    var card = event.target && event.target.closest ? event.target.closest(".card") : null;
+    if(card && event.target === card && (event.key === "Enter" || event.key === " ")){
+      event.preventDefault();
+      card.click();
+    }
+  });
+})();
+</script>
 </body>
 </html>
