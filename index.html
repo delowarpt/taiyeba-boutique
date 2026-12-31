@@ -3684,7 +3684,7 @@ function setHeroTiles(){
  const names=['Saree','Three-Piece','Two-Piece','Burqa'];
  $('tiles').innerHTML=names.map(n=>{const c=P.filter(p=>p.cat===n).length;
   const imgs=P.filter(p=>p.cat===n&&p.img).map(p=>p.img);
-  return `<button class="tile" onclick="pickCat('${n}')"><img decoding="async" src="${imgW(imgs[0]||'',400)}" data-fallback="${imgW(imgs[1]||'',400)}" alt="${catLabel(n)} কালেকশন" loading="eager" width="800" height="600" referrerpolicy="no-referrer" onerror="if(this.dataset.fallback){this.src=this.dataset.fallback;this.dataset.fallback=''}else this.remove()"><span class="tlabel"><span>${c}টি পণ্য · ${c} Pieces</span><b>${catLabel(n)}</b></span></button>`}).join('');
+  return `<button class="tile" onclick="pickCat('${n}')"><img decoding="async" src="${imgW(imgs[0]||'',400)}" data-fallback="${imgW(imgs[1]||'',400)}" alt="${catLabel(n)} কালেকশন" loading="eager" width="600" height="800" referrerpolicy="no-referrer" onerror="if(this.dataset.fallback){this.src=this.dataset.fallback;this.dataset.fallback=''}else this.remove()"><span class="tlabel"><span>${c}টি পণ্য · ${c} Pieces</span><b>${catLabel(n)}</b></span></button>`}).join('');
  observeReveal();
 }
 function observeReveal(){
@@ -4887,6 +4887,16 @@ html body .cats button.on:not(#tbTCx):not(#tbTCy){
  border-bottom:2px solid #111111!important;box-shadow:none!important}
 html body .cats .cat-count{font-size:11px!important;font-weight:600!important;color:#999999!important;margin-left:5px!important;vertical-align:2px}
 html body .cats button.on .cat-count{color:#555555!important}
+</style>
+<style id="tbTileNoCropHead">
+/* Category tiles: portrait 3:4, photo anchored to top so head is never cropped */
+html body .tiles{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+html body .tile:not(#tbNCx):not(#tbNCy){aspect-ratio:3/4!important}
+html body .tile:not(#tbNCx):not(#tbNCy) img{
+ object-fit:cover!important;object-position:center top!important;transform-origin:center top!important;
+ width:100%!important;height:100%!important}
+@media(hover:hover) and (pointer:fine){
+ html body .tile:hover img{transform:scale(1.04)!important;object-position:center top!important}}
 </style>
 </body>
 </html>
