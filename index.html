@@ -5202,5 +5202,80 @@ html body .card .hoverbar button.wished:not(#tbPWx):not(#tbPWy):not(#tbPWz):focu
  color:#ffffff!important;fill:#ffffff!important}
 </style>
 <!-- hoverPureWhiteLive -->
+<style id="tbHoverPureWhiteMotion">
+/* Pure-white MensWorld-style boxes, more beautiful: silky staggered slide+fade+scale,
+   soft shadow, gentle lift + black/white invert on icon hover. No gold/cream/glass/blur. */
+html body .card .hoverbar:not(#tbPWMx):not(#tbPWMy):not(#tbPWMz){
+ top:42%!important;right:10px!important;gap:10px!important;transform:translateY(-50%)!important}
+html body .card .hoverbar button:not(#tbPWMx):not(#tbPWMy):not(#tbPWMz){
+ width:48px!important;height:48px!important;border-radius:16px!important;
+ background:#ffffff!important;background-color:#ffffff!important;background-image:none!important;
+ color:#000000!important;border:1px solid #e8e8e8!important;
+ box-shadow:0 8px 24px rgba(0,0,0,.13),0 2px 6px rgba(0,0,0,.08)!important;
+ -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+ opacity:0!important;visibility:hidden!important;pointer-events:none!important;
+ filter:none!important;animation:none!important;will-change:transform,opacity;
+ transform:translate3d(26px,0,0) scale(.86)!important;
+ transition:opacity .38s cubic-bezier(.22,1,.36,1) var(--pw-out,0s),
+  transform .58s cubic-bezier(.22,1.18,.36,1) var(--pw-out,0s),
+  visibility 0s linear .62s,
+  background-color .26s ease,color .26s ease,border-color .26s ease,box-shadow .34s ease!important}
+html body .card .hoverbar button:nth-child(1):not(#tbPWMx):not(#tbPWMy):not(#tbPWMz){--pw-out:.09s}
+html body .card .hoverbar button:nth-child(2):not(#tbPWMx):not(#tbPWMy):not(#tbPWMz){--pw-out:.045s}
+html body .card .hoverbar button:nth-child(3):not(#tbPWMx):not(#tbPWMy):not(#tbPWMz){--pw-out:0s}
+html body .card:hover .hoverbar button:not(#tbPWMx):not(#tbPWMy):not(#tbPWMz),
+html body .card:focus-within .hoverbar button:not(#tbPWMx):not(#tbPWMy):not(#tbPWMz),
+html body .card.hb-open .hoverbar button:not(#tbPWMx):not(#tbPWMy):not(#tbPWMz){
+ opacity:1!important;visibility:visible!important;pointer-events:auto!important;
+ transform:translate3d(0,0,0) scale(1)!important}
+html body .card:hover .hoverbar button:nth-child(1):not(#tbPWMx):not(#tbPWMy):not(#tbPWMz),
+html body .card:focus-within .hoverbar button:nth-child(1):not(#tbPWMx):not(#tbPWMy):not(#tbPWMz),
+html body .card.hb-open .hoverbar button:nth-child(1):not(#tbPWMx):not(#tbPWMy):not(#tbPWMz){
+ transition-delay:.02s,.02s,0s,0s,0s,0s,0s!important}
+html body .card:hover .hoverbar button:nth-child(2):not(#tbPWMx):not(#tbPWMy):not(#tbPWMz),
+html body .card:focus-within .hoverbar button:nth-child(2):not(#tbPWMx):not(#tbPWMy):not(#tbPWMz),
+html body .card.hb-open .hoverbar button:nth-child(2):not(#tbPWMx):not(#tbPWMy):not(#tbPWMz){
+ transition-delay:.10s,.10s,0s,0s,0s,0s,0s!important}
+html body .card:hover .hoverbar button:nth-child(3):not(#tbPWMx):not(#tbPWMy):not(#tbPWMz),
+html body .card:focus-within .hoverbar button:nth-child(3):not(#tbPWMx):not(#tbPWMy):not(#tbPWMz),
+html body .card.hb-open .hoverbar button:nth-child(3):not(#tbPWMx):not(#tbPWMy):not(#tbPWMz){
+ transition-delay:.18s,.18s,0s,0s,0s,0s,0s!important}
+html body .card .hoverbar button:not(#tbPWMx):not(#tbPWMy):not(#tbPWMz)::before,
+html body .card .hoverbar button:not(#tbPWMx):not(#tbPWMy):not(#tbPWMz)::after{
+ content:none!important;display:none!important;background:none!important;animation:none!important;box-shadow:none!important}
+html body .card .hoverbar button:not(#tbPWMx):not(#tbPWMy):not(#tbPWMz) svg{
+ width:23px!important;height:23px!important;stroke-width:2!important;color:#000000!important;
+ background:transparent!important;background-color:transparent!important;
+ transition:transform .42s cubic-bezier(.22,1.35,.36,1),color .26s ease!important;animation:none!important}
+html body .card .hoverbar button:not(#tbPWMx):not(#tbPWMy):not(#tbPWMz):hover,
+html body .card .hoverbar button:not(#tbPWMx):not(#tbPWMy):not(#tbPWMz):focus-visible{
+ background:#000000!important;background-color:#000000!important;background-image:none!important;
+ color:#ffffff!important;border-color:#000000!important;
+ box-shadow:0 14px 32px rgba(0,0,0,.26),0 3px 8px rgba(0,0,0,.14)!important;
+ transform:translate3d(-3px,0,0) scale(1.05)!important;transition-delay:0s!important;animation:none!important}
+html body .card .hoverbar button:not(#tbPWMx):not(#tbPWMy):not(#tbPWMz):hover svg,
+html body .card .hoverbar button:not(#tbPWMx):not(#tbPWMy):not(#tbPWMz):focus-visible svg{
+ color:#ffffff!important;transform:scale(1.13)!important;animation:none!important}
+html body .card .hoverbar button:not(#tbPWMx):not(#tbPWMy):not(#tbPWMz):active{
+ background:#000000!important;background-color:#000000!important;color:#ffffff!important;
+ transform:translate3d(-2px,0,0) scale(.94)!important;transition-delay:0s!important}
+html body .card .hoverbar button.wished:not(#tbPWMx):not(#tbPWMy):not(#tbPWMz){
+ background:#ffffff!important;background-color:#ffffff!important;background-image:none!important;
+ color:#000000!important;border-color:#e8e8e8!important}
+html body .card .hoverbar button.wished:not(#tbPWMx):not(#tbPWMy):not(#tbPWMz) svg{color:#000000!important;fill:#000000!important}
+html body .card .hoverbar button.wished:not(#tbPWMx):not(#tbPWMy):not(#tbPWMz):hover,
+html body .card .hoverbar button.wished:not(#tbPWMx):not(#tbPWMy):not(#tbPWMz):focus-visible{
+ background:#000000!important;background-color:#000000!important;color:#ffffff!important;border-color:#000000!important}
+html body .card .hoverbar button.wished:not(#tbPWMx):not(#tbPWMy):not(#tbPWMz):hover svg,
+html body .card .hoverbar button.wished:not(#tbPWMx):not(#tbPWMy):not(#tbPWMz):focus-visible svg{color:#ffffff!important;fill:#ffffff!important}
+@media(hover:none),(pointer:coarse){
+ html body .card .hoverbar button:not(#tbPWMx):not(#tbPWMy):not(#tbPWMz){
+  width:46px!important;height:46px!important;border-radius:15px!important}}
+@media(prefers-reduced-motion:reduce){
+ html body .card .hoverbar button:not(#tbPWMx):not(#tbPWMy):not(#tbPWMz),
+ html body .card .hoverbar button:not(#tbPWMx):not(#tbPWMy):not(#tbPWMz) svg{
+  transition:none!important;animation:none!important}}
+</style>
+<!-- hoverPureWhiteMotionLive -->
 </body>
 </html>
