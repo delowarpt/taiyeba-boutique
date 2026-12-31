@@ -3279,7 +3279,7 @@ let deferredInstall=null;
 window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();deferredInstall=e;const b=$("installBtn");if(b)b.style.display="flex";});
 async function installApp(){if(!deferredInstall){toast("ব্রাউজারের মেনু থেকে 'হোম স্ক্রিনে যোগ করুন' চাপুন");return}
  deferredInstall.prompt();try{await deferredInstall.userChoice}catch(e){}deferredInstall=null;const b=$("installBtn");if(b)b.style.display="none";}
-if("serviceWorker" in navigator){window.addEventListener("load",function(){var reg=function(){navigator.serviceWorker.register("sw.js?v=10",{updateViaCache:"none"}).catch(function(){});};if(window.requestIdleCallback)requestIdleCallback(reg,{timeout:3000});else setTimeout(reg,800);});}
+if("serviceWorker" in navigator){window.addEventListener("load",function(){var reg=function(){navigator.serviceWorker.register("sw.js?v=11",{updateViaCache:"none"}).catch(function(){});};if(window.requestIdleCallback)requestIdleCallback(reg,{timeout:3000});else setTimeout(reg,800);});}
 applyWaChat();
 
 // premium-zoom: magnifier lens (desktop) + pinch / double-tap / press-hold (touch) on detail photo
@@ -4897,6 +4897,48 @@ html body .tile:not(#tbNCx):not(#tbNCy) img{
  width:100%!important;height:100%!important}
 @media(hover:hover) and (pointer:fine){
  html body .tile:hover img{transform:scale(1.04)!important;object-position:center top!important}}
+</style>
+<style id="tbNoGoldBars">
+/* No gold square bars/borders: three-dot menu rows, header row and beside the logo.
+   Plain black symbols/text on white only. Category pills: no underline/border,
+   hover changes colour only. */
+html body header:not(#tbNGx),html body #siteHeader:not(#tbNGx),html body .announce:not(#tbNGx){
+ border:none!important;box-shadow:none!important;background:#ffffff!important;background-image:none!important}
+html body header .hamburger:not(#tbNGx):not(#tbNGy),
+html body header .hnav button:not(#tbNGx):not(#tbNGy),
+html body header .brand:not(#tbNGx):not(#tbNGy),
+html body header .iconbtn:not(#tbNGx):not(#tbNGy),
+html body header .langbtn:not(#tbNGx):not(#tbNGy),
+html body header .themebtn:not(#tbNGx):not(#tbNGy),
+html body header .acctbtn:not(#tbNGx):not(#tbNGy),
+html body header .cartbtn:not(#tbNGx):not(#tbNGy),
+html body .menu-drawer .menu-close:not(#tbNGx):not(#tbNGy),
+html body .menu-drawer .menu-search button:not(#tbNGx):not(#tbNGy),
+html body .menu-list button:not(#tbNGx):not(#tbNGy){
+ border:none!important;outline:none!important;box-shadow:none!important;border-radius:0!important;
+ background:transparent!important;background-color:transparent!important;background-image:none!important;
+ color:#111111!important}
+html body header .brand .logo-anim:not(#tbNGx),
+html body header .brand .logo-img:not(#tbNGx),
+html body header .brand img:not(#tbNGx){
+ border:none!important;outline:none!important;box-shadow:none!important;border-radius:0!important;
+ background:#ffffff!important;background-image:none!important;padding:0!important}
+html body header .hamburger:hover,html body header .hnav button:hover,
+html body header .iconbtn:hover,html body .menu-list button:hover{
+ background:transparent!important;background-image:none!important;border:none!important;box-shadow:none!important;color:#000000!important}
+html body .menu-list .mi:not(#tbNGx):not(#tbNGy){
+ border:none!important;outline:none!important;box-shadow:none!important;border-radius:0!important;
+ background:transparent!important;background-color:transparent!important;background-image:none!important;color:#111111!important}
+html body .menu-drawer .menu-sep:not(#tbNGx){
+ border:none!important;background:transparent!important;background-image:none!important;box-shadow:none!important;height:8px!important}
+html body .cats button:not(#tbNGx):not(#tbNGy),
+html body .cats button.on:not(#tbNGx):not(#tbNGy){
+ border:none!important;border-bottom:none!important;outline:none!important;box-shadow:none!important;
+ background:transparent!important;background-image:none!important;text-decoration:none!important;color:#777777!important}
+html body .cats button:not(#tbNGx):not(#tbNGy)::after,
+html body .cats button.on:not(#tbNGx):not(#tbNGy)::after{content:none!important;display:none!important}
+html body .cats button:not(#tbNGx):not(#tbNGy):hover{color:#000000!important;background:transparent!important;border:none!important;box-shadow:none!important}
+html body .cats button.on:not(#tbNGx):not(#tbNGy){color:#111111!important;font-weight:800!important}
 </style>
 </body>
 </html>
