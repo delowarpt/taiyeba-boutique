@@ -1392,6 +1392,41 @@ html[data-theme="dark"] #faqSec .faq-item .plus{background:transparent;color:#ff
  #detailSheet.open #detailPanel,#detailSheet.closing #detailPanel{animation:none}
 }
 </style>
+
+<style id="faq2Col">
+/* faq2Col: alternative FAQ — 2-column cards desktop, compact mobile, emerald/gold */
+#faqSec{padding-top:30px;padding-bottom:34px}
+#faqSec .sec-head{margin-bottom:16px}
+#faqSec .faq{max-width:1060px;margin:0 auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start;counter-reset:faqn}
+#faqSec .faq-item{border-radius:18px;box-shadow:0 4px 16px rgba(4,56,42,.07)}
+#faqSec .faq-item::before{left:16px;top:16px;width:27px;height:27px;font-size:13px;background:linear-gradient(145deg,#0a6b4f,#04382a);box-shadow:0 4px 10px rgba(4,56,42,.28),inset 0 0 0 1px rgba(212,175,55,.55)}
+#faqSec .faq-q{padding:17px 16px 17px 56px;font-size:15.5px;min-height:62px}
+#faqSec .faq-a{padding:0 18px 0 56px;font-size:14px}
+#faqSec .faq-item.open .faq-a{max-height:280px;padding:0 18px 17px 56px}
+#faqSec .faq-item.open{box-shadow:0 14px 30px rgba(4,56,42,.14)}
+@media(hover:hover){#faqSec .faq-item:hover{transform:translateY(-2px)}}
+/* 6th help card balances the 2x3 grid */
+#faqSec .faq-help{counter-increment:none;background:linear-gradient(150deg,#0a6b4f,#04382a);border-color:rgba(212,175,55,.65)}
+#faqSec .faq-help::before{content:"?";background:linear-gradient(145deg,#e8c766,#b8862f);color:#04382a}
+#faqSec .faq-help .faq-q{color:#ffe9b8}
+#faqSec .faq-help .plus{border-color:rgba(255,233,184,.65);color:#ffe9b8;background:rgba(255,255,255,.08)}
+#faqSec .faq-help.open .plus{background:#ffe9b8;color:#04382a}
+#faqSec .faq-help .faq-a{color:#e6f2ea}
+#faqSec .faq-help .faq-chat-btn{margin-top:4px;background:linear-gradient(145deg,#e8c766,#c9a13c);color:#04382a;border:none;border-radius:999px;padding:9px 18px;font:inherit;font-size:13.5px;font-weight:800;cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,.22)}
+html[data-theme="dark"] #faqSec .faq-help{background:linear-gradient(150deg,#0d4a38,#06231b)}
+html[data-theme="dark"] #faqSec .faq-help .faq-q{color:#ffe9b8}
+html[data-theme="dark"] #faqSec .faq-help .faq-a{color:#e6f2ea}
+@media(max-width:760px){
+ #faqSec{padding-top:22px;padding-bottom:26px}
+ #faqSec .faq{grid-template-columns:1fr;gap:8px;max-width:560px}
+ #faqSec .faq-item{border-radius:14px}
+ #faqSec .faq-item::before{left:11px;top:11px;width:23px;height:23px;font-size:11.5px}
+ #faqSec .faq-q{padding:12px 12px 12px 45px;font-size:14px;min-height:0}
+ #faqSec .faq-a{padding:0 14px 0 45px;font-size:13.5px}
+ #faqSec .faq-item.open .faq-a{padding:0 14px 13px 45px}
+}
+@media(prefers-reduced-motion:reduce){#faqSec .faq-item{transition:none!important}}
+</style>
 </head>
 <body>
 <div class="announce"><div class="marquee"><span>✦ সারা বাংলাদেশে ক্যাশ অন ডেলিভারি</span><span>✦ হোম ডেলিভারি</span><span>✦ নতুন কালেকশন এসেছে</span><span>✦ প্রিমিয়াম কোয়ালিটি, সৎ দাম</span><span>✦ সারা বাংলাদেশে ক্যাশ অন ডেলিভারি</span><span>✦ হোম ডেলিভারি</span><span>✦ নতুন কালেকশন এসেছে</span><span>✦ প্রিমিয়াম কোয়ালিটি, সৎ দাম</span></div></div>
@@ -1578,6 +1613,7 @@ html[data-theme="dark"] #faqSec .faq-item .plus{background:transparent;color:#ff
     <div class="faq-item"><button class="faq-q" aria-expanded="false" onclick="toggleFaq(this)">টাকা কিভাবে দেবো?<span class="plus">+</span></button><div class="faq-a">ক্যাশ অন ডেলিভারিতে পণ্য হাতে পেয়ে টাকা দিতে পারবেন। চাইলে বিকাশ বা নগদে সেন্ড মানি করেও পেমেন্ট করা যাবে।</div></div>
     <div class="faq-item"><button class="faq-q" aria-expanded="false" onclick="toggleFaq(this)">পণ্যে সমস্যা থাকলে কি করবো?<span class="plus">+</span></button><div class="faq-a">ডেলিভারির সময় পণ্য দেখে নিন। ত্রুটি বা ভুল পণ্য হলে ডেলিভারি ম্যানের সামনেই জানান, আমরা ব্যবস্থা নেবো।</div></div>
     <div class="faq-item"><button class="faq-q" aria-expanded="false" onclick="toggleFaq(this)">সাইজ কিভাবে বুঝবো?<span class="plus">+</span></button><div class="faq-a">প্রতিটি পণ্যের বিস্তারিতে সাইজ ও মাপ লেখা আছে। সন্দেহ হলে অর্ডারের আগে আমাদের জিজ্ঞেস করুন, আমরা সাহায্য করবো।</div></div>
+    <div class="faq-item faq-help"><button class="faq-q" aria-expanded="false" onclick="toggleFaq(this)">আরো কিছু জানতে চান?<span class="plus">+</span></button><div class="faq-a">নিচের প্রশ্ন বোতামে চাপ দিলেই সঙ্গে সঙ্গে উত্তর পাবেন।<br><button class="faq-chat-btn" onclick="toggleFaqChat(true)">প্রশ্ন করুন</button></div></div>
   </div>
 </section>
 <section class="wa-cta reveal">
@@ -3849,7 +3885,7 @@ const I18N=[
 ["আমার এলাকায় ডেলিভারি চার্জ কত?","What is the delivery charge in my area?"],
 ["আপনার এলাকা বা জেলার নাম লিখুন, চার্জ ও সময় জেনে নিন।","Type your area or district to see the charge and time."],
 ["যাচাই করুন","Check"],["যা জানতে চান","What you want to know"],
-["কিভাবে অর্ডার করবো?","How do I order?"],["ডেলিভারি চার্জ কত?","What is the delivery charge?"],
+["কিভাবে অর্ডার করবো?","How do I order?"],["আরো কিছু জানতে চান?","Want to know more?"],["নিচের প্রশ্ন বোতামে চাপ দিলেই সঙ্গে সঙ্গে উত্তর পাবেন।","Tap the question button below for an instant answer."],["ডেলিভারি চার্জ কত?","What is the delivery charge?"],
 ["টাকা কিভাবে দেবো?","How do I pay?"],["পণ্যে সমস্যা থাকলে কি করবো?","What if there is a problem with the product?"],
 ["সাইজ কিভাবে বুঝবো?","How do I choose my size?"],
 ["সাথে থাকুন","Stay with us"],["প্রতি সপ্তাহে","Every week"],["নতুন পণ্য","new products"],["আসে","arrive"],
