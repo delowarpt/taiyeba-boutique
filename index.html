@@ -1709,7 +1709,7 @@ let _catsSig="";function cats(){const names=["All","Saree","Three-Piece","Two-Pi
  const sig=cat+"|"+P.length+"|"+names.map(n=>P.filter(p=>p.cat===n).length).join(",");
  if(sig===_catsSig&&$("cats").children.length)return;_catsSig=sig;
  $("cats").innerHTML=names.map(n=>{const c=n==="All"?P.length:P.filter(p=>p.cat===n).length;
- return `<button class="${cat===n?'on':''}" onclick="cat='${n}';render()">${catLabel(n)} (${bnNum(c)})</button>`}).join("")}
+ return `<button class="${cat===n?'on':''}" onclick="cat='${n}';render()">${catLabel(n)}<span class="cat-count">${bnNum(c)}</span></button>`}).join("")}
 function imgW(u,w){if(!u||typeof u!=="string")return u;if(u.includes("/cdn/shop/")||u.includes("cdn.shopify.com"))return u+(u.includes("?")?"&":"?")+"width="+w;return u}
 /* hoverbar: wishlist / share / quick view */
 let tbWish=[];try{tbWish=JSON.parse(localStorage.getItem("tb_wishlist")||"[]")}catch(e){tbWish=[]}
@@ -4866,5 +4866,27 @@ html body .card .hoverbar button.wished:not(#tbF1):not(#tbF2):not(#tbF3):not(#tb
  background:transparent!important;background-color:transparent!important;color:#ffffff!important;fill:#ffffff!important}
 </style>
 <!-- hoverPureWhiteFinalLive -->
+<style id="tbTilesCatsClean">
+/* Category tiles: no circle/square border or inner frame, straight clean photo.
+   Category pills: clean text only, count as small muted number, no box. */
+html body .tile:not(#tbTCx):not(#tbTCy){
+ border:none!important;outline:none!important;box-shadow:none!important;border-radius:0!important;background:#ffffff!important}
+html body .tile:not(#tbTCx):not(#tbTCy)::before{content:none!important;display:none!important;border:none!important}
+html body .tile:not(#tbTCx):not(#tbTCy) img{border:none!important;border-radius:0!important}
+html body .topsearch:not(#tbTCx),html body .topsearch .shopbar:not(#tbTCx){
+ border:none!important;box-shadow:none!important;background:#ffffff!important;background-image:none!important}
+html body .cats{gap:2px!important;padding:4px 2px!important}
+html body .cats button:not(#tbTCx):not(#tbTCy){
+ border:none!important;box-shadow:none!important;background:transparent!important;background-image:none!important;
+ border-radius:0!important;color:#777777!important;font-weight:600!important;letter-spacing:.2px!important;
+ padding:8px 12px!important;transform:none!important;transition:color .2s ease!important}
+html body .cats button:not(#tbTCx):not(#tbTCy)::after{content:none!important;display:none!important}
+html body .cats button:not(#tbTCx):not(#tbTCy):hover{color:#111111!important;background:transparent!important;box-shadow:none!important;transform:none!important}
+html body .cats button.on:not(#tbTCx):not(#tbTCy){
+ color:#111111!important;font-weight:800!important;background:transparent!important;
+ border-bottom:2px solid #111111!important;box-shadow:none!important}
+html body .cats .cat-count{font-size:11px!important;font-weight:600!important;color:#999999!important;margin-left:5px!important;vertical-align:2px}
+html body .cats button.on .cat-count{color:#555555!important}
+</style>
 </body>
 </html>
