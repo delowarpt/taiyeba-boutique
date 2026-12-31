@@ -1373,6 +1373,23 @@ html[data-theme="dark"] #faqSec .faq-item .plus{background:transparent;color:#ff
 @media(max-width:640px){#faqSec{padding-top:26px;padding-bottom:30px}#faqSec .faq-q{font-size:14px;padding:12px 12px 12px 46px}#faqSec .faq-item::before{left:11px;top:11px;width:22px;height:22px;font-size:11.5px}#faqSec .faq-a{padding-left:46px;font-size:13.5px}#faqSec .faq-item.open .faq-a{padding:0 14px 13px 46px}}
 @media(prefers-reduced-motion:reduce){#faqSec .faq-item,#faqSec .faq-a,#faqSec .faq-item .plus{transition:none!important}}
 </style>
+<style id="detailOutsideCloseStyle">
+/* detailOutsideClose: tap/click outside product detail closes it smoothly */
+#detailSheet{cursor:pointer}
+#detailPanel{cursor:auto;border-radius:22px}
+#detailPanel .top{border-radius:22px 22px 0 0}
+#detailSheet.open #detailPanel{animation:detailPanelIn .38s cubic-bezier(.2,.8,.25,1)}
+#detailSheet.closing{pointer-events:none}
+#detailSheet.closing #detailPanel{animation:detailPanelOut .28s cubic-bezier(.4,0,.7,.2) forwards}
+@keyframes detailPanelIn{from{opacity:0;transform:translateY(34px) scale(.985)}to{opacity:1;transform:none}}
+@keyframes detailPanelOut{to{opacity:0;transform:translateY(34px) scale(.985)}}
+@media(max-width:799px){
+ #detailPanel{width:calc(100% - 20px);margin:10px auto;min-height:calc(100% - 20px)}
+}
+@media(prefers-reduced-motion:reduce){
+ #detailSheet.open #detailPanel,#detailSheet.closing #detailPanel{animation:none}
+}
+</style>
 </head>
 <body>
 <div class="announce"><div class="marquee"><span>✦ সারা বাংলাদেশে ক্যাশ অন ডেলিভারি</span><span>✦ হোম ডেলিভারি</span><span>✦ নতুন কালেকশন এসেছে</span><span>✦ প্রিমিয়াম কোয়ালিটি, সৎ দাম</span><span>✦ সারা বাংলাদেশে ক্যাশ অন ডেলিভারি</span><span>✦ হোম ডেলিভারি</span><span>✦ নতুন কালেকশন এসেছে</span><span>✦ প্রিমিয়াম কোয়ালিটি, সৎ দাম</span></div></div>
@@ -4086,6 +4103,59 @@ fillAreaList();renderFlash();recordVisit();
       card.click();
     }
   });
+})();
+</script>
+<script id="detailOutsideClose">
+(function(){
+  var sheet=document.getElementById("detailSheet");
+  if(!sheet)return;
+  var timer=null,downOnBackdrop=false,downX=0,downY=0,downT=0;
+  window.closeDetailSmooth=function(){
+    if(!sheet.classList.contains("open")||sheet.classList.contains("closing"))return;
+    sheet.classList.add("closing");
+    clearTimeout(timer);
+    timer=setTimeout(function(){
+      sheet.classList.remove("open","closing");
+      if(!document.querySelector(".sheet.open")){
+        document.body.classList.remove("sheet-open");
+        document.body.style.overflow="";
+      }
+    },290);
+  };
+  /* reopening cancels a pending smooth close */
+  var origOpen=window.openSheet;
+  if(typeof origOpen==="function"){
+    window.openSheet=function(id){
+      if(id==="detailSheet"){clearTimeout(timer);sheet.classList.remove("closing");}
+      return origOpen(id);
+    };
+  }
+  sheet.addEventListener("pointerdown",function(e){
+    downOnBackdrop=(e.target===sheet);
+    downX=e.clientX;downY=e.clientY;downT=Date.now();
+  });
+  sheet.addEventListener("pointerup",function(e){
+    if(e.target!==sheet||!downOnBackdrop)return;
+    var moved=Math.hypot(e.clientX-downX,e.clientY-downY);
+    if(moved<14&&Date.now()-downT<700)window.closeDetailSmooth();
+  });
+  sheet.addEventListener("click",function(e){
+    if(e.target===sheet&&downOnBackdrop)window.closeDetailSmooth();
+    downOnBackdrop=false;
+  });
+  /* cross button and Escape also close smoothly (no need to hunt for the cross) */
+  document.addEventListener("click",function(e){
+    var x=e.target&&e.target.closest?e.target.closest("#detailPanel .x"):null;
+    if(x){e.preventDefault();e.stopPropagation();window.closeDetailSmooth();}
+  },true);
+  document.addEventListener("keydown",function(e){
+    if(e.key!=="Escape")return;
+    var viewer=document.getElementById("viewer");
+    if(viewer&&viewer.classList.contains("open"))return;
+    if(sheet.classList.contains("open")){
+      e.stopPropagation();window.closeDetailSmooth();
+    }
+  },true);
 })();
 </script>
 </body>
