@@ -5624,5 +5624,62 @@ html[data-theme="dark"] .brand img.logo-img,html[data-theme="dark"] img.logo-img
 @media(max-width:640px){html body header#siteHeader:not(#tbLSx){column-gap:2px!important;padding:10px 5px!important}html body header#siteHeader .hleft{gap:1px!important}html body header#siteHeader .hamburger{width:30px!important;height:34px!important;font-size:17px!important;padding:0!important}html body header#siteHeader .hnav{gap:0!important}html body header#siteHeader .hnav button:not(#tbLSx):not(#tbLSy):not(#tbLSz){font-size:10.5px!important;padding:7px 3px!important;letter-spacing:0!important}html body header#siteHeader .brand,html body header#siteHeader .brand .logo-anim{width:112px!important}html body header#siteHeader .brand .logo-anim img{height:64px!important}html body header#siteHeader .brand .logo-name{font-size:18px!important;margin-top:3px!important}html body header#siteHeader .brand .logo-sub{font-size:8px!important}html body header#siteHeader .hright{gap:0!important}html body header#siteHeader .iconbtn{padding:6px 2px!important}html body header#siteHeader .cartbtn{width:36px!important;height:38px!important}}
 @media(max-width:380px){html body header#siteHeader .brand,html body header#siteHeader .brand .logo-anim{width:102px!important}html body header#siteHeader .brand .logo-anim img{height:58px!important}html body header#siteHeader .brand .logo-name{font-size:16.5px!important}html body header#siteHeader .hnav button{font-size:10px!important;padding:7px 2px!important}}
 </style>
+<style id="tbHeaderRightRestoreFinal">
+/* FINAL: top-right EN + dark + account + bag restored, visible on mobile AND
+   desktop, all in ONE row: three-dot -> cats -> logo -> EN/dark/account/bag.
+   Sizes shrink on small screens so nothing is hidden or pushed off-screen. */
+html body header#siteHeader:not(#tbHRx):not(#tbHRy){
+  display:flex!important;flex-wrap:nowrap!important;align-items:center!important;
+  overflow:visible!important;max-width:100%!important;box-sizing:border-box!important}
+html body header#siteHeader .hleft:not(#tbHRx):not(#tbHRy){
+  display:flex!important;flex-wrap:nowrap!important;align-items:center!important;min-width:0!important}
+html body header#siteHeader .hright:not(#tbHRx):not(#tbHRy){
+  display:flex!important;flex-wrap:nowrap!important;align-items:center!important;
+  flex:none!important;gap:2px!important;margin-left:auto!important;overflow:visible!important}
+html body header#siteHeader .hright .langbtn:not(#tbHRx):not(#tbHRy),
+html body header#siteHeader .hright .themebtn:not(#tbHRx):not(#tbHRy),
+html body header#siteHeader .hright .acctbtn:not(#tbHRx):not(#tbHRy),
+html body header#siteHeader .hright .cartbtn:not(#tbHRx):not(#tbHRy){
+  display:inline-flex!important;visibility:visible!important;opacity:1!important;
+  align-items:center!important;justify-content:center!important;flex:none!important;
+  position:relative!important;box-sizing:border-box!important}
+html body header#siteHeader .brand:not(#tbHRx){flex:none!important}
+@media(max-width:860px){
+  html body header#siteHeader .brand,html body header#siteHeader .brand .logo-anim{width:168px!important}
+  html body header#siteHeader .brand .logo-anim img{height:64px!important}
+  html body header#siteHeader .brand .logo-name{font-size:20px!important}
+  html body header#siteHeader .hright .iconbtn{width:32px!important;height:34px!important;min-width:32px!important;padding:0!important}
+  html body header#siteHeader .hright .iconbtn svg{width:19px!important;height:19px!important}
+  html body header#siteHeader .hright .langbtn{font-size:10px!important}
+}
+@media(max-width:640px){
+  html body header#siteHeader:not(#tbHRx){column-gap:2px!important;padding:9px 4px!important}
+  html body header#siteHeader .hleft{gap:1px!important}
+  html body header#siteHeader .hamburger{width:27px!important;height:34px!important;font-size:16px!important;padding:0!important;flex:none!important}
+  html body header#siteHeader .hnav{gap:0!important}
+  html body header#siteHeader .hnav button:not(#tbHRx):not(#tbHRy):not(#tbHRz){
+    font-size:9.5px!important;padding:7px 2.5px!important;letter-spacing:0!important}
+  html body header#siteHeader .brand,html body header#siteHeader .brand .logo-anim{width:82px!important}
+  html body header#siteHeader .brand .logo-anim img{height:52px!important}
+  html body header#siteHeader .brand .logo-name{font-size:14px!important;margin-top:2px!important}
+  html body header#siteHeader .brand .logo-sub{font-size:7px!important;margin-top:2px!important}
+  html body header#siteHeader .hright{gap:0!important}
+  html body header#siteHeader .hright .iconbtn{width:25px!important;height:32px!important;min-width:25px!important;padding:0!important}
+  html body header#siteHeader .hright .iconbtn svg{width:17px!important;height:17px!important}
+  html body header#siteHeader .hright .langbtn{font-size:9px!important;letter-spacing:0!important}
+  html body header#siteHeader .hright .cartbtn{width:28px!important}
+}
+@media(max-width:380px){
+  html body header#siteHeader .hamburger{width:24px!important}
+  html body header#siteHeader .hnav button:not(#tbHRx):not(#tbHRy):not(#tbHRz){
+    font-size:9px!important;padding:7px 1.5px!important}
+  html body header#siteHeader .brand,html body header#siteHeader .brand .logo-anim{width:72px!important}
+  html body header#siteHeader .brand .logo-anim img{height:47px!important}
+  html body header#siteHeader .brand .logo-name{font-size:12.5px!important}
+  html body header#siteHeader .hright .iconbtn{width:23px!important;min-width:23px!important}
+  html body header#siteHeader .hright .iconbtn svg{width:16px!important;height:16px!important}
+  html body header#siteHeader .hright .cartbtn{width:26px!important}
+}
+</style>
 </body>
 </html>
