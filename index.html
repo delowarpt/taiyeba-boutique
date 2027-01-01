@@ -5681,5 +5681,28 @@ html body header#siteHeader .brand:not(#tbHRx){flex:none!important}
   html body header#siteHeader .hright .cartbtn{width:26px!important}
 }
 </style>
+<style id="tbHeaderRightBeautifulFinal">
+/* Exactly like before, more beautiful: EN/dark/account/bag top-right with
+   smooth black-oval hover/touch, same shape language as cats and menu. */
+html body header#siteHeader .hright .iconbtn:not(#tbHBx):not(#tbHBy){
+  border:none!important;border-radius:999px!important;background:transparent!important;
+  color:#111111!important;box-shadow:none!important;outline:none!important;
+  transition:background-color .35s ease,color .35s ease,transform .45s cubic-bezier(.22,1.35,.36,1)!important;
+  -webkit-tap-highlight-color:transparent!important}
+html body header#siteHeader .hright .iconbtn:not(#tbHBx):not(#tbHBy):hover,
+html body header#siteHeader .hright .iconbtn:not(#tbHBx):not(#tbHBy):focus-visible,
+html body header#siteHeader .hright .iconbtn:not(#tbHBx):not(#tbHBy):active{
+  background:#111111!important;background-color:#111111!important;color:#ffffff!important;
+  transform:translateY(-1px) scale(1.06)!important}
+html body header#siteHeader .hright .iconbtn:hover svg,
+html body header#siteHeader .hright .iconbtn:active svg{color:#ffffff!important;stroke:#ffffff!important}
+html[data-theme="dark"] body header#siteHeader .hright .iconbtn{color:#ffffff!important}
+html[data-theme="dark"] body header#siteHeader .hright .iconbtn:hover,
+html[data-theme="dark"] body header#siteHeader .hright .iconbtn:active{
+  background:#ffffff!important;background-color:#ffffff!important;color:#111111!important}
+html[data-theme="dark"] body header#siteHeader .hright .iconbtn:hover svg{color:#111111!important;stroke:#111111!important}
+@media(prefers-reduced-motion:reduce){
+  html body header#siteHeader .hright .iconbtn{transition:none!important;transform:none!important}}
+</style>
 </body>
 </html>
